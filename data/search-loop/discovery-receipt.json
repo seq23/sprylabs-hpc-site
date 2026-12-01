@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "billionairehighperformancecoach.com",
-  "week": "2026-W48",
-  "generated_at": "2026-11-23T22:54:59.517Z",
+  "week": "2026-W49",
+  "generated_at": "2026-12-01T00:21:10.761Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
     "searchconsole.googleapis.com": {
-      "calls": 1,
-      "ok": 1,
+      "calls": 2,
+      "ok": 2,
       "failed": 0,
       "cost_usd": 0
     },
@@ -19,52 +19,59 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 5,
-      "ok": 5,
+      "calls": 0,
+      "ok": 0,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 142 rows",
-    "bing_webmaster": "ok: 39 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "search_console": "ok: 164 rows",
+    "comparison_pull": "ok: 42 row(s) (6 already above position 8, left alone)",
+    "bing_webmaster": "ok: 46 rows",
+    "easy_wins": "ok: 5 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 25 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 54 of 140 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "seeds": {
-    "planned": 163,
-    "asked": 40,
+    "planned": 172,
+    "asked": 77,
     "topics": 11,
     "topics_asked": 11,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 163 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 172 planned questions asked)"
   ],
-  "competition": "ok: 5 top-10 read(s) via brave",
+  "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
+  "comparison": {
+    "pulled": "ok: 42 row(s) (6 already above position 8, left alone)",
+    "candidates": 14,
+    "confirmed": 0,
+    "queued": []
+  },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 4,
-    "striking": 21,
+    "can_be_one": 12,
+    "striking": 42,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -73,9 +80,9 @@
     }
   },
   "counts": {
-    "candidates": 263,
-    "targets": 25,
-    "strengthen_candidates": 36,
-    "dropped_shared_audience": 0
+    "candidates": 195,
+    "targets": 54,
+    "strengthen_candidates": 33,
+    "dropped_shared_audience": 1
   }
 }
