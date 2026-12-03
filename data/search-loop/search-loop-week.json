@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "billionairehighperformancecoach.com",
-  "generated_at": "2026-12-02T09:25:20.247Z",
+  "generated_at": "2026-12-03T13:50:23.499Z",
   "state": "slow",
-  "published": 1,
+  "published": 3,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 1008,
+  "ai_bot_hits": 1314,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -162,17 +162,16 @@
   ],
   "cap": {
     "max_live_pages": 46,
-    "live": 38,
-    "room": 8,
+    "live": 40,
+    "room": 6,
     "why": "up from 41 to 46: Google impressions 1686 in the last 28 days beat 1316 in the 28 before"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS does not know billionairehighperformancecoach.com (HTTP 404)); could not tell this run",
-    "BUILD: \"overwhelmed cognitive load\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD distinct gate: 12 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 3: 2 draft(s) failed the gate and were dropped; 1 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-29"
+    "BUILD gate notes (not blocking): 2 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "CHECK runs weekly in mode=slow; last ran 2026-11-29",
+    "IndexNow: 2 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -180,13 +179,13 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 9,
+      "pages": 10,
       "measured": 6,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
-      "pages": 29,
+      "pages": 30,
       "measured": 14,
       "top3": 0,
       "hit_rate": 0
@@ -217,5 +216,5 @@
     "queued": []
   },
   "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/46850669396"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47119785536"
 }

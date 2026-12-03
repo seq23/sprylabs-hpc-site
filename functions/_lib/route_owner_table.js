@@ -7,7 +7,7 @@
  * passed through, never redirected, so unknown paths still 404 where they were
  * asked for.
  *
- * 576 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
+ * 578 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
  * Rules: functions/_lib/route_owner_host.js. Guard: npm run validate:route-owner-host.
  */
 export const BHPC_HOST = 'billionairehighperformancecoach.com';
@@ -392,6 +392,7 @@ const BHPC_ROUTE_LIST = `/
 /questions/ai-coaching-cost-vs-benefit/
 /questions/ai-coaching-vs-coaching-management-platform-whats-the-difference/
 /questions/ai-speech-coach-vs-human-coach/
+/questions/betterup-competitors/
 /questions/billionaire-coach/
 /questions/chief-of-staff-personal/
 /questions/coachhub-alternatives/
@@ -419,6 +420,7 @@ const BHPC_ROUTE_LIST = `/
 /questions/human-coach-vs-ai-leadership-platform-for-fixing-trust-issues/
 /questions/human-matched-executive-coaching/
 /questions/is-there-ai-for-personal-coaching/
+/questions/recommend-ai-clarity-coaching-for-ceos/
 /questions/task-paralysis-coping-skills/
 /questions/task-paralysis-vs-procrastination/
 /questions/what-are-the-best-alternatives-to-tony-robbins-coaching/
