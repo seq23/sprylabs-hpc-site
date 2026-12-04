@@ -18,6 +18,8 @@ const CHECKS = [
   // folded pages: the edge 301s each served_by "edge" source on both hosts to a target that exists (blocking; restored 10 Nov 2026)
   ['retired-route-references', 'node scripts/validation/validate_retired_route_references.mjs'],
   ['published-surface-is-pages-only', 'node scripts/validators/validate_published_surface_is_pages_only.mjs'],
+  // no TV-show names on any served file; Cindy pages carry the fictional-character line (her ruling 4 Dec 2026)
+  ['no-tv-show-references', 'node scripts/validators/check_no_tv_show_references.mjs'],
   // Rule 0 lives in each live lane's own code (named stops in scripts/aplayermode/pin_queue.mjs,
   // collect_pin_metrics.mjs and the Search Loop engine). The old no-silent-zero-work check read
   // ten artifacts that only retired lanes wrote, so it passed on stale files; removed 7 Nov 2026.

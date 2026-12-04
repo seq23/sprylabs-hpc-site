@@ -32,7 +32,6 @@ This repo is **SpryExecutiveOS.com** (lead-gen to Gumroad). Clusters are designe
 ## Secondary clusters (supporting)
 - **Systems thinking + decision-making** (leverage, constraints, feedback loops)
 - **Ambition + long-horizon** (standards vs perfectionism)
-- **Wendy-Rhoades archetype** (direct coaching vibe; keep it respectful)
 
 ## “AI therapist” handling (careful)
 If you publish content using *AI therapist* keywords, it must be framed as:
