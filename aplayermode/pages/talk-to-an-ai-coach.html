@@ -107,7 +107,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Talk to an AI coach",
+     "name": "Talking to an AI coach",
      "item": "https://aplayermode.com/talk-to-an-ai-coach/"
     }
    ]
@@ -119,15 +119,15 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Can I actually talk to an AI coach and hear it answer?",
+     "name": "How does a voice call with an AI coach work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. In A Player Mode you pick a coach, tap Start and talk. The coach answers out loud in real time, up to 15 minutes a call."
+      "text": "Like a phone call. You pick a coach, tap Start and speak; the coach hears you and answers out loud in real time. In A Player Mode a call lasts up to 15 minutes."
      }
     },
     {
      "@type": "Question",
-     "name": "What happens to my voice when I call my AI coach?",
+     "name": "What happens to my voice on a call with an AI coach?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so your coach can hear you and answer. We never sell it or use it for ads. Details are in the Privacy Policy."
@@ -138,7 +138,7 @@
      "name": "How many live minutes does the AI coach include?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month, up to 10 minutes a call. When minutes run out, text and voice-note coaching keep working and live minutes reset the next billing month."
+      "text": "Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month, up to 10 minutes a call. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month."
      }
     },
     {
@@ -154,7 +154,7 @@
      "name": "Is my AI coach a real person?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Every coach is an AI coaching persona — not a human coach, therapist, or licensed advisor. The app says so on every coach card and every call."
+      "text": "No. Every coach is an AI coaching persona — not a human coach, therapist, or licensed advisor."
      }
     },
     {
@@ -218,6 +218,7 @@
 <script defer src="/assets/domain-context.js"></script>
 <script defer src="/aplayermode/config.js"></script>
 <script defer src="/aplayermode/app.js"></script>
+<script defer src="/aplayermode/coach-switch.js"></script>
 <script defer src="/aplayermode/preview-links.js"></script>
 </head>
 <body>
@@ -231,13 +232,16 @@
 
 <main id="top" class="section content-page">
  <div class="wrap narrow">
-  <p class="crumbs"><a href="/">← A Player Mode</a> · Talk to an AI coach</p>
+  <p class="crumbs"><a href="/">← A Player Mode</a> · Talking to an AI coach</p>
   <h1>Talking to an AI coach out loud</h1>
-  <p class="definition">Talking to an AI coach out loud means a live voice call: you speak, the coach hears you and answers in a voice, in real time, the way a phone call works. A Player Mode&rsquo;s Virtual AI Coach does this with six AI coaches.</p>
+  <p class="definition">Talking to an AI coach out loud means a live voice call: you speak, the coach hears you and answers in a voice, in real time, the way a phone call works. A Player Mode&rsquo;s Virtual AI Coach is built this way, with six AI coaches.</p>
+  <p class="coach-status" data-coach-soon="page-status"><b>Coming soon to the A Player Mode app.</b> Live calls are not open yet. Get the app today and start with your five-person executive team.</p>
+  <template data-coach-live="page-status"><p class="coach-status is-live"><b>Live now in the A Player Mode app.</b> Pick a coach, tap Start and talk it through.</p></template>
 
   <section class="section-q">
     <h2>Quick answer</h2>
-    <p class="quick-answer">Yes, you can talk to an AI coach out loud and hear it answer, live. In A Player Mode you pick a coach, tap Start and talk for up to 15 minutes. Talking is faster than typing and keeps you in the problem instead of in your phrasing. Bring one problem per call, end with one next step, and keep a person in the loop for anything clinical.</p>
+    <p class="quick-answer" data-coach-soon="quick-answer">Talking to an AI coach out loud works like a phone call: you speak, and it answers in a voice, live. A Player Mode&rsquo;s Virtual AI Coach, coming soon to the app, does this with six coaches and calls of up to 15 minutes. Talking is faster than typing and keeps you in the problem instead of in your phrasing. Bring one problem per call, end with one next step, and keep a person in the loop for anything clinical.</p>
+    <template data-coach-live="quick-answer"><p class="quick-answer">Yes, you can talk to an AI coach out loud and hear it answer, live. In A Player Mode you pick a coach, tap Start and talk for up to 15 minutes. Talking is faster than typing and keeps you in the problem instead of in your phrasing. Bring one problem per call, end with one next step, and keep a person in the loop for anything clinical.</p></template>
   </section>
 
   <section class="section-q">
@@ -260,14 +264,14 @@
   <section class="section-q">
     <h2>Which coach for which call</h2>
     <table class="phone-cards">
-<thead><tr><th>You are</th><th>Call</th></tr></thead>
+<thead><tr><th>You are</th><th>Coach</th></tr></thead>
 <tbody>
-<tr><td><b>Up against a deadline and stalling</b></td><td data-label="Call">Darius Brooks: high-pressure execution and decisive closing</td></tr>
-<tr><td><b>Saying yes to everything and running down</b></td><td data-label="Call">Monique Grant: sustainable pace and holding your boundaries</td></tr>
-<tr><td><b>Stuck on a strategy trade-off</b></td><td data-label="Call">Grant Whitaker: boardroom strategy and leverage</td></tr>
-<tr><td><b>Juggling career moves and priorities</b></td><td data-label="Call">Mei-Ling Chen: precision strategy and crisp sequencing</td></tr>
-<tr><td><b>Trying to protect one block of deep work</b></td><td data-label="Call">Kenji Sato: deep-work craftsmanship and quiet discipline</td></tr>
-<tr><td><b>Wanting a calm daily check-in</b></td><td data-label="Call">Cindy Mercer: executive clarity and calm accountability</td></tr>
+<tr><td><b>Up against a deadline and stalling</b></td><td data-label="Coach">Darius Brooks: high-pressure execution and decisive closing</td></tr>
+<tr><td><b>Saying yes to everything and running down</b></td><td data-label="Coach">Monique Grant: sustainable pace and holding your boundaries</td></tr>
+<tr><td><b>Stuck on a strategy trade-off</b></td><td data-label="Coach">Grant Whitaker: boardroom strategy and leverage</td></tr>
+<tr><td><b>Juggling career moves and priorities</b></td><td data-label="Coach">Mei-Ling Chen: precision strategy and crisp sequencing</td></tr>
+<tr><td><b>Trying to protect one block of deep work</b></td><td data-label="Coach">Kenji Sato: deep-work craftsmanship and quiet discipline</td></tr>
+<tr><td><b>Wanting a calm daily check-in</b></td><td data-label="Coach">Cindy Mercer: executive clarity and calm accountability</td></tr>
 </tbody></table>
   </section>
 
@@ -287,17 +291,19 @@
 
   <section class="section-q" id="faq">
     <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>Can I actually talk to an AI coach and hear it answer?</summary><p class="faq-answer">Yes. In A Player Mode you pick a coach, tap Start and talk. The coach answers out loud in real time, up to 15 minutes a call.</p></details>
-    <details class="faq"><summary>What happens to my voice when I call my AI coach?</summary><p class="faq-answer">A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so your coach can hear you and answer. We never sell it or use it for ads. Details are in the <a href="https://app.aplayermode.com/privacy" rel="noopener">Privacy Policy</a>.</p></details>
-    <details class="faq"><summary>How many live minutes does the AI coach include?</summary><p class="faq-answer">Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month, up to 10 minutes a call. When minutes run out, text and voice-note coaching keep working and live minutes reset the next billing month.</p></details>
+    <details class="faq"><summary>How does a voice call with an AI coach work?</summary><p class="faq-answer">Like a phone call. You pick a coach, tap Start and speak; the coach hears you and answers out loud in real time. In A Player Mode a call lasts up to 15 minutes.</p></details>
+    <details class="faq"><summary>What happens to my voice on a call with an AI coach?</summary><p class="faq-answer">A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so your coach can hear you and answer. We never sell it or use it for ads. Details are in the <a href="https://app.aplayermode.com/privacy" rel="noopener">Privacy Policy</a>.</p></details>
+    <details class="faq"><summary>How many live minutes does the AI coach include?</summary><p class="faq-answer">Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month, up to 10 minutes a call. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month.</p></details>
     <details class="faq"><summary>How long should a call with an AI coach be?</summary><p class="faq-answer">Long enough to name one problem and leave with one next step. Calls stop by themselves at 15 minutes, and most problems need less.</p></details>
-    <details class="faq"><summary>Is my AI coach a real person?</summary><p class="faq-answer">No. Every coach is an AI coaching persona &mdash; not a human coach, therapist, or licensed advisor. The app says so on every coach card and every call.</p></details>
+    <details class="faq"><summary>Is my AI coach a real person?</summary><p class="faq-answer">No. Every coach is an AI coaching persona &mdash; not a human coach, therapist, or licensed advisor.</p></details>
     <details class="faq"><summary>Is an AI coach therapy?</summary><p class="faq-answer">No. It coaches you on plans, decisions and follow-through. It does not give medical or psychological advice. On a call, the &ldquo;I need urgent crisis or medical help&rdquo; button stops coaching and shows the 988 Suicide &amp; Crisis Lifeline. In the US, call or text 988 any time.</p></details>
   </section>
 
   <aside class="next-step" aria-label="Get A Player Mode">
-    <h2>Call your coach</h2>
-    <p>Virtual AI Coach is in the A Player Mode app: all six coaches from $99.99 a month, or Cindy Mercer with Autopilot.</p>
+    <div data-coach-soon="cta"><h2>Get the app now</h2>
+    <p>The live coach is coming soon to the A Player Mode app, at launch prices from $99.99 a month for all six coaches, or Cindy Mercer with Autopilot. Get the app today and start with your five-person executive team: it plans your day, has the agenda ready each morning and catches the promises you would otherwise drop.</p></div>
+    <template data-coach-live="cta"><h2>Call your coach</h2>
+    <p>Virtual AI Coach is live in the A Player Mode app: all six coaches from $99.99 a month, or Cindy Mercer with Autopilot.</p></template>
     <div class="btn-row coach-get" data-coach-get>
       <span class="store-btn is-soon" data-link="stores.googlePlay" aria-disabled="true"><span>Google Play</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Get it on Google Play</span></span>
       <span class="store-btn is-soon" data-link="stores.appStore" aria-disabled="true"><span>App Store</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Download on the App Store</span></span>

@@ -498,5 +498,8 @@ a.choice-cta { text-decoration: none; }
 .coach-prices ul { padding-left: 1.1em; margin: var(--apm-space-sm) 0 0; font-size: var(--apm-size-small); }
 .coach-disclosure { font-size: var(--apm-size-small); color: var(--apm-ink-muted); }
 .coach-sub-h { font-size: var(--apm-size-heading); margin-top: var(--apm-space-xxl); }
+/* Coach availability line (coach-switch.js swaps it when APM_LINKS.coach.live is true). */
+.coach-status { font-size: var(--apm-size-small); line-height: 1.45; max-width: 34em; background: var(--apm-accent-soft); border-left: 3px solid var(--apm-accent); border-radius: var(--apm-radius-sm); padding: var(--apm-space-sm) var(--apm-space-md); margin: 0 0 var(--apm-space-md); color: var(--apm-ink); }
+.coach-status.is-live { background: var(--apm-success-soft); border-left-color: var(--apm-success); }
 .content-page ul.coach-roster { padding-left: 0; } .content-page ul.coach-roster li { margin: 0; }
 .coach-get { margin-top: var(--apm-space-md); }
