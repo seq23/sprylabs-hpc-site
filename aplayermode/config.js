@@ -18,7 +18,7 @@ window.APM_LINKS = Object.freeze({
   }),
   stores: Object.freeze({
     appStore: '',      // Apple App Store listing (awaiting store approval).
-    googlePlay: '',    // Google Play listing (awaiting store approval).
+    googlePlay: 'https://play.google.com/store/apps/details?id=com.aplayermode.app', // Google Play listing (live; read from Play 4 Dec 2026).
   }),
   legal: Object.freeze({
     terms: 'https://app.aplayermode.com/terms',     // Terms of Service (static page in seq23/aplayer-mode apps/mobile/public/terms).
