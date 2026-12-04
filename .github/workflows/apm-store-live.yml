@@ -1,0 +1,48 @@
+name: aplayermode App Store switch
+# Her words 4 Dec 2026: "apple isnt live yet but we have switch to flip it on right when apple is live?"
+# and "every day makes more sense". Once a day this reads Apple's public lookup
+# (bundleId com.aplayermode.app, US store). When Apple returns our app, it writes the https App Store
+# URL into aplayermode/config.js stores.appStore, only ever from '' to the URL, commits it so Pages
+# ships it, and redeploys the aplayermode.com Worker so its live check runs. Google Play is already set.
+# Every run prints `OUTPUT <0|1> app_store_url_written` and `APPLE: <state>`.
+# Named stops (red): APPLE_LOOKUP_UNREADABLE, APPLE_LOOKUP_UNEXPECTED, CONFIG_SHAPE_CHANGED.
+# Logic and proof: scripts/aplayermode/store_live_switch.mjs, tests/aplayermode/store_live_switch.test.mjs.
+on:
+  schedule:
+    - cron: "0 14 * * *"  # daily 08:00 CST (09:00 in summer); UTC like every workflow here
+  workflow_dispatch:
+env:
+  PUSH_RETRY_ATTEMPTS: 5
+  GITHUB_TOKEN: ${{ github.token }}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: main-automation
+  cancel-in-progress: false
+jobs:
+  switch:
+    if: github.ref == 'refs/heads/main'
+    environment: reviewed-main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - name: Self-test (live, not live, down, wrong country)
+        run: node scripts/aplayermode/store_live_switch.mjs --self-test
+      - name: Read Apple's lookup and flip the App Store button if live
+        id: switch
+        run: node scripts/aplayermode/store_live_switch.mjs
+      - name: Commit the App Store URL
+        if: steps.switch.outputs.written == '1'
+        env:
+          WORKFLOW_ARGV: node scripts/aplayermode/store_live_switch.mjs
+        run: ./.github/scripts/commit_and_push_if_changed.sh "aplayermode.com - App Store is live, its button switches on" apm-store-live
+      - name: Redeploy the aplayermode.com Worker (runs its live check)
+        if: steps.switch.outputs.written == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-aplayermode-worker.yml --ref main
