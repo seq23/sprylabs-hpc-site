@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Player Mode | Your five-person executive team</title>
-<meta name="description" content="Reduce cognitive load with your five-person executive team: the A Player Mode app runs your day, or install the same five jobs into the AI you already use.">
+<title>A Player Mode | Your AI coach and five-person executive team</title>
+<meta name="description" content="Virtual AI Coach: six AI coaches, each with their own voice, plus a five-person executive team that runs your day. Coach launch price $99.99 a month.">
 <!-- Indexable since 10 Oct 2026 (owner): index, follow on its own domain. It stays out of the
      guide indexes, citation registries and sitemaps of the two sites that share this repo through
      config/index_exclusions.json, not through a robots meta. -->
@@ -19,15 +19,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A Player Mode">
 <meta property="og:url" content="https://aplayermode.com/">
-<meta property="og:title" content="A Player Mode | Your five-person executive team">
-<meta property="og:description" content="Reduce cognitive load with your five-person executive team: the A Player Mode app runs your day, or install the same five jobs into the AI you already use.">
+<meta property="og:title" content="A Player Mode | Your AI coach and five-person executive team">
+<meta property="og:description" content="Virtual AI Coach: six AI coaches, each with their own voice, plus a five-person executive team that runs your day. Coach launch price $99.99 a month.">
 <meta property="og:image" content="https://aplayermode.com/aplayermode/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A Player Mode: your five-person executive team, two ways to get it. The app on a phone next to the Billionaire High Performance Coach book.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A Player Mode | Your five-person executive team">
-<meta name="twitter:description" content="Reduce cognitive load with your five-person executive team: the A Player Mode app runs your day, or install the same five jobs into the AI you already use.">
+<meta name="twitter:title" content="A Player Mode | Your AI coach and five-person executive team">
+<meta name="twitter:description" content="Virtual AI Coach: six AI coaches, each with their own voice, plus a five-person executive team that runs your day. Coach launch price $99.99 a month.">
 <meta name="twitter:image" content="https://aplayermode.com/aplayermode/img/og.png">
 <script type="application/ld+json">
 {
@@ -62,8 +62,8 @@
    "@type": "WebPage",
    "@id": "https://aplayermode.com/#webpage",
    "url": "https://aplayermode.com/",
-   "name": "A Player Mode | Your five-person executive team",
-   "description": "Reduce cognitive load with your five-person executive team: the A Player Mode app runs your day, or install the same five jobs into the AI you already use.",
+   "name": "A Player Mode | Your AI coach and five-person executive team",
+   "description": "Virtual AI Coach: six AI coaches, each with their own voice, plus a five-person executive team that runs your day. Coach launch price $99.99 a month.",
    "isPartOf": {
     "@id": "https://aplayermode.com/#website"
    },
@@ -208,6 +208,9 @@
     "@id": "https://aplayermode.com/#webpage"
    },
    "mainEntity": [
+    {"@type": "Question", "name": "What happens to my voice on a call with an AI coach?", "acceptedAnswer": {"@type": "Answer", "text": "A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so your coach can hear you and answer. We never sell it or use it for ads. Details are in the Privacy Policy."}},
+    {"@type": "Question", "name": "How many live minutes does the AI coach include?", "acceptedAnswer": {"@type": "Answer", "text": "Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month."}},
+    {"@type": "Question", "name": "Can I cancel the AI coach?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Settings, then Manage subscription in the app. Cancelling stops the next renewal; you keep access until the end of the period you paid for."}},
     {
      "@type": "Question",
      "name": "What's the difference between the app and the digital product?",
@@ -253,7 +256,7 @@
      "name": "When is the app in the stores?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Coming soon: the App Store and Google Play versions are awaiting store approval, and the store buttons above switch on the day they are approved. You do not have to wait: the web app and the Android download are live now, with card payments."
+      "text": "A Player Mode is live on Google Play now. The App Store version is awaiting Apple's approval, and its button switches on the day it is approved. The web app works today in any browser, with card payments."
      }
     },
     {
@@ -386,12 +389,87 @@
 <main id="top">
 
 <!-- ===================================================================
-     1. HERO: the only h1, then the two-product chooser. Nothing that sells
-     the digital product may come before the h1 (the validator checks).
+     0. THE VIRTUAL AI COACH (4 Dec 2026, owner: the coach is the biggest selling
+     point). The page's only h1. Claims match seq23/aplayer-mode packages/policy
+     (personas.ts COACH_PERSONAS + COACH_MEDIA_LIMITS, index.ts coach prices).
+     Live calls are VOICE: no video or "face to face" claim until the app has it.
+     =================================================================== -->
+<section class="coach-hero" id="ai-coach" data-coach-hero>
+  <div class="wrap">
+    <div class="coach-layout">
+      <div>
+        <p class="kicker">Virtual AI Coach</p>
+        <h1>Six AI coaches. Each one talks back.</h1>
+        <p class="lede">Each coach has their own voice and way of pushing you. Say what is on your mind and your coach answers out loud, in real time. If you use the planner, they already know your main goal and what you are working on.</p>
+        <p class="coach-status" data-coach-soon="hero-status"><b>Coming soon to the A Player Mode app.</b> Live calls are not open yet. Get the app today and start with your five-person executive team.</p>
+        <template data-coach-live="hero-status"><p class="coach-status is-live"><b>Live now in the A Player Mode app.</b> Pick a coach, tap Start and talk it through.</p></template>
+        <div class="btn-row hero-ctas">
+          <a class="btn btn-primary" href="#get-the-app">Get the app</a>
+          <a class="btn btn-ghost" href="/ai-coach/">See what the coach does</a>
+        </div>
+        <p class="small muted">Launch price: $99.99/month for all six coaches, or Cindy Mercer is included in Autopilot.</p>
+      </div>
+      <figure class="call-card" data-coach-demo aria-label="An example of a call with a coach">
+        <div class="call-top"><span class="call-pill">Example call</span><span class="small muted">Up to 15 min a call</span></div>
+        <div class="call-who"><span class="coach-mono" aria-hidden="true">DB</span><span><b>Darius Brooks</b><span>High-pressure execution</span></span></div>
+        <p class="call-line you">&ldquo;I have the investor call at 2 and I haven&rsquo;t touched the deck.&rdquo;</p>
+        <p class="call-line">&ldquo;Then the deck is the only thing before 2. Which three slides do they ask about every time? Start there.&rdquo;</p>
+        <figcaption class="call-note">An example of how a call goes, not a recording. AI coaching persona &mdash; not a human coach, therapist, or licensed advisor.</figcaption>
+      </figure>
+    </div>
+    <h2 class="coach-sub-h">Pick who you want in your corner</h2>
+    <ul class="coach-roster wide">
+      <li><span class="coach-mono" aria-hidden="true">CM</span><span><b>Cindy Mercer</b><span>Executive clarity and calm accountability</span></span></li>
+      <li><span class="coach-mono" aria-hidden="true">MG</span><span><b>Monique Grant</b><span>Sustainable power and holding your boundaries</span></span></li>
+      <li><span class="coach-mono" aria-hidden="true">DB</span><span><b>Darius Brooks</b><span>High-pressure execution and decisive closing</span></span></li>
+      <li><span class="coach-mono" aria-hidden="true">GW</span><span><b>Grant Whitaker</b><span>Boardroom strategy and leverage</span></span></li>
+      <li><span class="coach-mono" aria-hidden="true">MC</span><span><b>Mei-Ling Chen</b><span>Precision strategy and crisp sequencing</span></span></li>
+      <li><span class="coach-mono" aria-hidden="true">KS</span><span><b>Kenji Sato</b><span>Deep-work craftsmanship and quiet discipline</span></span></li>
+    </ul>
+    <p class="coach-disclosure">Every coach is an AI coaching persona &mdash; not a human coach, therapist, or licensed advisor. Not for emergencies: in the US, call or text 988.</p>
+    <h2 class="coach-sub-h">Launch prices</h2>
+    <p class="small muted" data-coach-soon="prices-note">What the coach will cost when it opens in the app.</p>
+    <template data-coach-live="prices-note"><p class="small muted">What the coach costs in the app.</p></template>
+    <div class="coach-prices">
+      <div class="card">
+        <h3>Virtual AI Coach</h3>
+        <p class="price">$99.99<span class="small muted">/month</span></p>
+        <p class="small muted">or $999.99/year. On its own, or added to any plan.</p>
+        <ul><li>All 6 coaches</li><li>60 live voice minutes a month, up to 15 minutes a call</li><li>Up to 25 voice notes a day</li></ul>
+      </div>
+      <div class="card">
+        <h3>Autopilot + Virtual AI Coach</h3>
+        <p class="price">$149.99<span class="small muted">/month</span></p>
+        <p class="small muted">or $1,499.99/year. $29.99 a month less than buying both.</p>
+        <ul><li>Everything in Autopilot</li><li>All 6 coaches, with the same 60 live minutes and 25 voice notes</li></ul>
+      </div>
+      <div class="card">
+        <h3>Autopilot</h3>
+        <p class="price">$79.99<span class="small muted">/month</span></p>
+        <p class="small muted">or $799.99/year. Includes one coach.</p>
+        <ul><li>Cindy Mercer only</li><li>15 live voice minutes a month, up to 10 minutes a call</li><li>Up to 10 voice notes a day</li></ul>
+      </div>
+    </div>
+    <p class="small muted">Plans renew until you cancel. Cancel any time from Settings &rarr; Manage subscription in the app; you keep access until the end of the period you paid for.</p>
+    <details class="faq"><summary>What happens to my voice on a call with an AI coach?</summary><p>A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so your coach can hear you and answer. We never sell it or use it for ads. Details are in the <a href="https://app.aplayermode.com/privacy" rel="noopener">Privacy Policy</a>.</p></details>
+    <details class="faq"><summary>How many live minutes does the AI coach include?</summary><p>Virtual AI Coach and the Autopilot + Virtual AI Coach bundle include 60 live voice minutes a month, up to 15 minutes a call, and up to 25 voice notes a day. Autopilot includes Cindy Mercer with 15 live minutes a month. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month. If a call drops, the minutes you did not use go back to your balance.</p></details>
+    <details class="faq"><summary>Can I cancel the AI coach?</summary><p>Yes. Settings &rarr; Manage subscription in the app. Cancelling stops the next renewal; you keep access until the end of the period you paid for.</p></details>
+    <h2 class="coach-sub-h">Get the app</h2>
+    <div class="btn-row coach-get" data-coach-get>
+      <span class="store-btn is-soon" data-link="stores.googlePlay" aria-disabled="true"><span>Google Play</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Get it on Google Play</span></span>
+      <span class="store-btn is-soon" data-link="stores.appStore" aria-disabled="true"><span>App Store</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Download on the App Store</span></span>
+      <span class="store-btn is-soon" data-link="beta.webApp" aria-disabled="true"><span>Open the web app</span><span class="sub" data-soon-label>Available soon</span><span class="sub" data-live-label hidden>Works in any browser</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     1. THE TWO WAYS: the five-person team as the app or the digital product.
+     Its heading was the h1 until the coach hero (0.) took the top, 4 Dec 2026.
      =================================================================== -->
 <section class="hero hero-choose" data-hero>
   <div class="wrap">
-    <h1>Your five-person executive team. Two ways to get it.</h1>
+    <h2 class="h1">Your five-person executive team. Two ways to get it.</h2>
     <p class="hero-def" id="what-is-a-player-mode" data-definition>A Player Mode is a five-role executive team that carries your plans, priorities and follow-through. Get it two ways: the A Player Mode app runs your day for you on a monthly plan, or the one-time Billionaire High Performance Coach OS installs those roles into the AI you already use. For founders, operators, parents and anyone carrying too much.</p>
     <p class="hero-cos" data-hero-cos>An AI chief of staff for founders and anyone carrying too much: it plans, follows up and keeps you on track.</p>
     <p class="hero-lead" data-hero-lead><strong class="hero-lead-big">Reduce your cognitive load.</strong> <span>Stop holding every project, role, rule and reset in your head. Five roles carry it with you:</span></p>
@@ -1166,7 +1244,7 @@
       <h2>Get A Player Mode</h2>
 
       <h3>Get the app now</h3>
-      <p class="small muted">The web app and the Android download are live today, with secure card checkout (Stripe). The iPhone and store apps are coming soon.</p>
+      <p class="small muted">Live today: Google Play, the web app and the Android download (the web app uses secure card checkout through Stripe). The iPhone App Store version is coming soon.</p>
       <div class="grid grid-3">
         <div class="card route">
           <span class="store-btn is-soon" data-link="beta.webApp" aria-disabled="true"><span>Open the web app</span><span class="sub" data-soon-label>Available soon</span><span class="sub" data-live-label hidden>Works in any phone or computer browser</span></span>
@@ -1253,7 +1331,7 @@
     <details class="faq" data-faq="free-trial"><summary>Is there a free trial?</summary><p>No, but the app has an intro price. The first 100 members get Executive Roundtable at <span data-price="founding100.monthly">$9.99</span>/mo for as long as they stay subscribed. After that, Executive Roundtable is <span data-price="introductory.monthly">$9.99</span>/mo for your first 3 months, then <span data-price="introductory.then">$24.99</span>/mo. The digital product is a one-time purchase.</p></details>
     <details class="faq" data-faq="cancel"><summary>Can I cancel?</summary><p>Yes. Cancel anytime from Settings &rarr; Manage subscription in the app. Cancelling stops the next renewal; you keep access until the end of the period you paid for.</p></details>
     <details class="faq" data-faq="refund"><summary>Can I get a refund on the digital product?</summary><p>All sales are final, except where the law gives you a right to cancel. Contact us through Gumroad if you have an issue.</p></details>
-    <details class="faq" data-faq="stores"><summary>When is the app in the stores?</summary><p>Coming soon: the App Store and Google Play versions are awaiting store approval, and the store buttons above switch on the day they are approved. You do not have to wait: the web app and the Android download are live now, with card payments.</p></details>
+    <details class="faq" data-faq="stores"><summary>When is the app in the stores?</summary><p>A Player Mode is live on Google Play now. The App Store version is awaiting Apple's approval, and its button switches on the day it is approved. The web app works today in any browser, with card payments.</p></details>
     <details class="faq" data-faq="alternatives"><summary>Is this an alternative to BetterUp, Hone or Culture Amp?</summary><p>Yes. Those sell scheduled coaching programs, usually bought by employers. Here there are no sessions to book: your AI, or the app, holds the structure every day.</p></details>
     <details class="faq" data-faq="need-app"><summary>Do I need the app to use the digital product?</summary><p>No. The digital product runs inside your AI chat after setup. No other app needed.</p></details>
     <details class="faq" data-faq="meaning"><summary>What does A-player mode actually mean?</summary><p>A-player mode is the state this product is designed to help you enter. It means operating with clearer priorities, cleaner execution, faster recovery after imperfect days, and less self-renegotiation. It is having a system that keeps you moving when motivation, mood, and pressure fluctuate. Billionaire High Performance Coach OS is the product. A-player mode is the operating state it helps you practice.</p></details>
@@ -1290,7 +1368,7 @@
     <!-- routines:start (written by scripts/aplayermode/build_routine_pages.mjs) -->
     <nav class="routines-nav" aria-label="Routines"><p><b>Routines:</b> <a href="/routines/adhd-morning-routine/">ADHD morning routine</a> · <a href="/routines/weekly-planning-routine/">Weekly planning routine</a> · <a href="/routines/time-blocking-for-busy-days/">Time blocking for busy days</a> · <a href="/routines/minimum-day-after-a-bad-day/">Minimum day</a> · <a href="/routines/family-weekly-reset/">Family weekly reset</a> · <a href="/routines/founder-daily-routine/">Founder daily routine</a></p></nav>
     <!-- routines:end -->
-    <nav class="routines-nav" aria-label="Guides"><p><b>Guides:</b> <a href="/coaching/">AI coaching for one person</a> · <a href="/accountability-app/">Accountability app</a> · <a href="/alternatives/motion/">Motion alternative</a> · <a href="/alternatives/daily-planners/">Daily planner alternatives</a> · <a href="/real-estate-agents/">For real estate agents</a> · <a href="/questions/">Questions people ask</a></p></nav>
+    <nav class="routines-nav" aria-label="Guides"><p><b>Guides:</b> <a href="/ai-coach/">Virtual AI Coach</a> · <a href="/talk-to-an-ai-coach/">Talking to an AI coach out loud</a> · <a href="/coaching/">AI coaching for one person</a> · <a href="/accountability-app/">Accountability app</a> · <a href="/alternatives/motion/">Motion alternative</a> · <a href="/alternatives/daily-planners/">Daily planner alternatives</a> · <a href="/real-estate-agents/">For real estate agents</a> · <a href="/questions/">Questions people ask</a></p></nav>
     <nav aria-label="Legal" class="legal-links"><a href="https://app.aplayermode.com/terms">Terms of Service</a><a href="https://app.aplayermode.com/privacy">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a></nav>
     <div class="legal-disclaimer" id="legal-disclaimer" data-legal-disclaimer>
       <h2 class="legal-h">Legal Disclaimer</h2>
@@ -1306,5 +1384,6 @@
 <script src="/aplayermode/config.js"></script>
 <script src="/aplayermode/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="/aplayermode/app.js"></script>
+<script src="/aplayermode/coach-switch.js"></script>
 </body>
 </html>

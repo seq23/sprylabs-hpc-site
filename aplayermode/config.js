@@ -18,7 +18,7 @@ window.APM_LINKS = Object.freeze({
   }),
   stores: Object.freeze({
     appStore: '',      // Apple App Store listing (awaiting store approval).
-    googlePlay: '',    // Google Play listing (awaiting store approval).
+    googlePlay: 'https://play.google.com/store/apps/details?id=com.aplayermode.app', // Google Play listing (live; read from Play 4 Dec 2026).
   }),
   legal: Object.freeze({
     terms: 'https://app.aplayermode.com/terms',     // Terms of Service (static page in seq23/aplayer-mode apps/mobile/public/terms).
@@ -40,4 +40,9 @@ window.APM_LINKS = Object.freeze({
   // The Billionaire High Performance Coach digital product (Gumroad checkout),
   // the same listing download.html links to.
   gumroad: 'https://sprylabs.gumroad.com/l/billionaire-high-performance-coach',
+  // The Virtual AI Coach switch. false: every coach surface says the live coach is
+  // coming to the app. true: coach-switch.js swaps in the "live now" copy on every
+  // page at once (aplayermode.com home, /ai-coach/, /talk-to-an-ai-coach/, BHPC home).
+  // Flip it only when live calls work in the store builds.
+  coach: Object.freeze({ live: false }),
 });
