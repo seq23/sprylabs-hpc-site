@@ -465,3 +465,36 @@ a.choice-cta { text-decoration: none; }
 .roundtable-shot { margin: var(--apm-space-md) 0 0; max-width: 390px; }
 .roundtable-shot img { display: block; width: 100%; height: auto; }
 .roundtable-shot figcaption { margin-top: var(--apm-space-xs); color: var(--apm-ink-muted); }
+
+/* Virtual AI Coach (4 Dec 2026): the coach hero on the home page, /ai-coach/ and the
+   voice pages. Tokens only (design-a-player-mode). Coaches show as monograms, as in the
+   app, until real portraits exist. */
+.coach-hero { padding: var(--apm-space-xxl) 0 var(--apm-section-pad); }
+.coach-hero h1 { max-width: 16ch; }
+.coach-hero .lede { font-size: 18px; line-height: 1.5; max-width: 34em; color: var(--apm-ink); margin: 0 0 var(--apm-space-md); }
+.coach-layout { display: grid; gap: var(--apm-space-xl); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .coach-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.call-card { background: var(--apm-surface); border: 1px solid var(--apm-line); border-radius: var(--apm-radius-xl); padding: var(--apm-space-lg); box-shadow: 0 10px 30px color-mix(in srgb, var(--apm-shadow) 10%, transparent); margin: 0; max-width: 420px; }
+.call-top { display: flex; justify-content: space-between; align-items: center; gap: var(--apm-space-sm); margin-bottom: var(--apm-space-lg); }
+.call-pill { font-size: var(--apm-size-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--apm-on-accent); background: var(--apm-accent); border-radius: var(--apm-radius-pill); padding: 4px 10px; }
+.call-who { display: flex; align-items: center; gap: var(--apm-space-md); margin-bottom: var(--apm-space-md); }
+.call-who b { display: block; font-family: var(--apm-font-display); font-size: 22px; line-height: 1.2; }
+.call-who span { color: var(--apm-ink-muted); font-size: var(--apm-size-small); }
+.call-line { border-left: 3px solid var(--apm-brass); padding: 2px 0 2px var(--apm-space-sm); margin: 0 0 var(--apm-space-sm); }
+.call-line.you { border-left-color: var(--apm-line-strong); color: var(--apm-ink-muted); }
+.call-note { font-size: var(--apm-size-label); color: var(--apm-ink-muted); margin: var(--apm-space-md) 0 0; }
+.coach-mono { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--apm-primary); color: var(--apm-on-primary); font-family: var(--apm-font-display); font-weight: 600; font-size: 18px; letter-spacing: 0.04em; box-shadow: 0 0 0 3px var(--apm-bg), 0 0 0 5px var(--apm-brass); }
+.coach-roster { list-style: none; padding: 0; margin: var(--apm-space-md) 0; display: grid; gap: var(--apm-space-sm); grid-template-columns: 1fr; }
+@media (min-width: 560px) { .coach-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .coach-roster.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.coach-roster li { display: flex; gap: var(--apm-space-sm); align-items: center; background: var(--apm-surface); border: 1px solid var(--apm-line); border-radius: var(--apm-radius-lg); padding: var(--apm-space-sm) var(--apm-space-md); }
+.coach-roster .coach-mono { width: 44px; height: 44px; font-size: 15px; box-shadow: none; }
+.coach-roster b { display: block; font-family: var(--apm-font-display); font-weight: 600; }
+.coach-roster span { display: block; font-size: var(--apm-size-small); line-height: 1.35; color: var(--apm-ink-muted); }
+.coach-prices { display: grid; gap: var(--apm-space-sm); grid-template-columns: 1fr; margin: var(--apm-space-md) 0; }
+@media (min-width: 760px) { .coach-prices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.coach-prices .card h3 { font-size: 18px; }
+.coach-prices .price { font-family: var(--apm-font-display); font-size: 26px; font-weight: 600; margin: 0 0 var(--apm-space-xxs); }
+.coach-prices ul { padding-left: 1.1em; margin: var(--apm-space-sm) 0 0; font-size: var(--apm-size-small); }
+.coach-disclosure { font-size: var(--apm-size-small); color: var(--apm-ink-muted); }
+.coach-sub-h { font-size: var(--apm-size-heading); margin-top: var(--apm-space-xxl); }
