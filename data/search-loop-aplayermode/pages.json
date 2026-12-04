@@ -512,6 +512,22 @@
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.pewresearch.org/short-reads/2023/04/13/in-economically-equal-marriages-husbands-spend-more-time-on-leisure-while-wives-focus-more-on-housework/ (HTTP 404); https://www.health.harvard.edu/blog/the-mental-load-its-real-and-it-takes-a-heavy-toll-202403213028 (HTTP 404)"
       ]
+    },
+    {
+      "query": "minimal day",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nih.gov/ (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "daily routine app for students",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
     }
   ],
   "redirected": []
