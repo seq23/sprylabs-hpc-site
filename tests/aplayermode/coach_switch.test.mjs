@@ -43,8 +43,9 @@ const NOW_CLAIMS = [
   /\bon\s+a\s+live\s+call\b/i,
 ];
 
-const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&lsquo;/g, "'")
-  .replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '-').replace(/&rarr;/g, '->').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+// &amp; is decoded last, so "&amp;rsquo;" stays the literal text "&rsquo;" (no double unescaping).
+const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
+  .replace(/&mdash;/g, '-').replace(/&rarr;/g, '->').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 /** What a reader or crawler gets while the switch is false: templates are inert. */
 function renderedSoon(html, section) {
