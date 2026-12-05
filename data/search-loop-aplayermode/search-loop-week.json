@@ -2,27 +2,35 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-04T20:32:59.493Z",
+  "generated_at": "2026-12-05T20:15:35.357Z",
   "state": "running",
-  "published": 0,
-  "indexed": 0,
+  "published": 1,
+  "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 333,
+  "ai_bot_hits": 344,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
-  "redirected": [],
+  "redirected": [
+    {
+      "query": "accountability app for iphone free",
+      "strengthen": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-05"
+    }
+  ],
   "cap": {
     "max_live_pages": 25,
-    "live": 0,
-    "room": 25,
+    "live": 1,
+    "room": 24,
     "why": "up from 22 to 25: Google impressions 414 in the last 28 days beat 117 in the 28 before"
   },
   "notes": [
-    "BUILD published 0 of quota 10: 2 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -36,7 +44,7 @@
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 0,
+      "pages": 1,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
@@ -96,5 +104,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47412851534"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47559908477"
 }
