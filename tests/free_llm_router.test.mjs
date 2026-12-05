@@ -163,5 +163,5 @@ test('probe: the run names the plan lane and model that answered, in the observa
   assert.equal(r.code, 0, r.out);
   assert.equal(r.doc?.runs?.at(-1)?.observations?.[0]?.lane, 'openrouter_free', r.out);
   assert.deepEqual(r.doc?.latest_summary?.answered_by, [{ lane: 'openrouter_free', model: FREE[0] }]);
-  assert.match(r.out, new RegExp(`RECEIPT: free router, 1 answered, plan lanes and models: openrouter_free ${FREE[0].replace(/[/.]/g, '\\$&')}, cost_usd=0`));
+  assert.ok(r.out.includes(`RECEIPT: free router, 1 answered, plan lanes and models: openrouter_free ${FREE[0]}, cost_usd=0`), r.out);
 });
