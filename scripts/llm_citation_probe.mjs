@@ -26,7 +26,8 @@
  * measurement, not an absent one, and it must not pass quietly.
  *
  * Cost policy (owner, 11 Oct 2026: "nothing should be paid"): knowledge mode
- * asks only the $0/$0 models in config/llm_routing.json via the free router;
+ * asks only the model plan's $0 lanes (boss-os chains.json, kind 3) via the free
+ * router;
  * grounded mode is billed per request by the web plugin whatever the model, so
  * it refuses with DISABLED_BY_OWNER_POLICY unless CONFIRM_PAID=true (set only by
  * a workflow_dispatch with confirm_paid: true). The Gemini path is removed.
@@ -36,7 +37,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { WEB_PLUGIN as webPlugin, citationUrls } from './lib/openrouter_web_citations.mjs';
-import { freeChat, paidLaneAllowed, paidLaneStopMessage, DISABLED_STATE, loadRouting } from './lib/free_llm_router.mjs';
+import { freeChat, keyInfo, paidLaneAllowed, paidLaneStopMessage, DISABLED_STATE } from './lib/free_llm_router.mjs';
 
 const ROOT = process.cwd();
 const argv = process.argv.slice(2);
@@ -86,8 +87,7 @@ if (!queries.length) { console.error('citation probe: no queries found'); proces
 
 const orKey = process.env.OPENROUTER_API_KEY || '';
 const PROVIDER = 'openrouter';
-// Knowledge mode: the free router decides the model, from config/llm_routing.json.
-const OR_MODELS = loadRouting(ROOT).free_models.map((m) => m.id);
+// Knowledge mode: the free router decides the model, from the model plan.
 
 // Free models are heavily shared and some hang. A timed-out model is recorded as
 // an error against that model, not as an absence of citations.
@@ -129,12 +129,10 @@ async function askOpenRouterGrounded(query, model) {
 
 // Knowledge (FREE). Every call goes through the free router; no paid fallback.
 let routerStop = null;
-let keyLabelPrinted = false;
 let lastKeyLabel = null;
 async function askFree(query) {
-  const r = await freeChat({ messages: [{ role: 'user', content: query }], maxTokens: 1200, timeoutMs: REQUEST_TIMEOUT_MS, apiKey: orKey });
-  if (!keyLabelPrinted) { keyLabelPrinted = true; console.log(`  [free-router] key_label ${JSON.stringify(r.key_label)}`); lastKeyLabel = r.key_label; }
-  for (const a of r.attempts) console.log(`  [free-router] ${a.model} -> ${a.status}${a.elapsed_ms != null ? ` after ${a.elapsed_ms}ms` : ''}${a.error ? ` (${a.error.slice(0, 80)})` : ''}`);
+  const r = await freeChat({ messages: [{ role: 'user', content: query }], maxTokens: 1200, timeoutMs: REQUEST_TIMEOUT_MS });
+  for (const a of r.attempts) console.log(`  [free-router] ${a.lane} ${a.model || ''} -> ${String(a.status).slice(0, 80)}`);
   if (!r.ok) { routerStop = r; return { ok: false, error: `${r.stop}: ${r.reason}`, stop: r.stop }; }
   return { ok: true, answer: r.answer, uris: [], model: r.model };
 }
@@ -156,14 +154,17 @@ if (GROUNDED && !paidLaneAllowed(process.env.CONFIRM_PAID)) {
   console.log(msg);
   process.exit(0);
 }
-if (!orKey || DRY) {
+// Knowledge mode needs no OpenRouter key of its own: the free reader uses whichever $0
+// lane has a key, and with none it returns FREE_MODEL_KEY_MISSING (recorded below).
+if ((GROUNDED && !orKey) || DRY) {
   // Named stop, recorded rather than only printed.
-  const reason = DRY ? 'dry_run' : 'OPENROUTER_API_KEY is not set; free routing needs an enabled key with a $0 limit';
+  const reason = DRY ? 'dry_run' : 'OPENROUTER_API_KEY is not set; the grounded lane needs it';
   recordSkip(reason, DRY ? 'DRY_RUN' : 'NAMED_STOP_CREDENTIAL_REFUSED');
   console.log(`citation probe: SKIPPED (named) - ${reason}; mode=${MODE}; ${queries.length} queries ready, owned domains: ${OWNED.join(', ')}`);
   process.exit(0);
 }
 
+if (orKey) { lastKeyLabel = await keyInfo(orKey); console.log(`  [free-router] key_label ${JSON.stringify(lastKeyLabel)}`); }
 const observations = [];
 // Grounded mode (paid, confirm_paid only) bills per search; one model keeps it
 // in cents. Knowledge mode is one free-router call per query.
@@ -175,7 +176,12 @@ for (const q of queries) {
   let r;
   try {
     r = GROUNDED ? await askOpenRouterGrounded(q, engineModel) : await askFree(q);
-  } catch (e) { r = { ok: false, error: String(e.message || e) }; }
+  } catch (e) {
+    // A reported cost, or an answer from a model off the plan, is a policy breach: it
+    // fails the run loudly, never a provider error the loop walks past.
+    if (e?.code === 'PAID_COST_REPORTED') throw e;
+    r = { ok: false, error: String(e.message || e) };
+  }
   if (!r.ok && r.stop) break;
   if (!r.ok) {
     observations.push({ query: q, engine: `${PROVIDER}:${engineModel}`, mode: MODE, observed_at: now, status: 'provider_error', error: r.error });

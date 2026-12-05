@@ -3,72 +3,12 @@
   "policy": {
     "owner_instruction": "nothing should be paid ... cut the probes and make them free (owner, 11 Oct 2026)",
     "max_cost_usd": 0,
-    "provider": "openrouter",
-    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
     "fallback_to_paid": false,
-    "on_no_free_model": "NAMED_STOP_NO_FREE_MODEL: exit 0 with a receipt, nothing generated",
-    "on_nonzero_cost": "FAIL_LOUD: a response reporting usage.cost > 0 throws and the run exits non-zero",
+    "on_no_free_model": "the free reader's named stop (NO_FREE_MODEL, FREE_MODEL_KEY_MISSING, MODEL_PLAN_UNREADABLE): exit 0 with a receipt, nothing generated",
+    "on_nonzero_cost": "FAIL_LOUD: a reported usage.cost > 0, or an answer from a model off the plan, throws PaidCostError and the run exits non-zero",
     "router": "scripts/lib/free_llm_router.mjs",
-    "guard": "npm run validate:zero-paid-llm"
-  },
-  "pricing_snapshot": {
-    "source": "GET https://openrouter.ai/api/v1/models (unauthenticated)",
-    "taken_at": "2026-11-01",
-    "selection_rule": "pricing.prompt == \"0\" && pricing.completion == \"0\" (and request/web_search absent or \"0\"), context_length >= 32000, text output, general instruct model; meta-routers (openrouter/free) excluded because they choose the model for us",
-    "free_models_seen": 19,
-    "selection_note": "2026-10-16: thinkingmachines/inkling:free dropped (403 'only available on agentic harnesses' on Daily Citation Intelligence run 38932788448, same reason the siblings dropped it on 11 Oct 2026), google/gemma-4-26b-a4b-it:free added as the fourth fallback | 2026-11-01: nemotron-3-super dropped (404), nemotron-3.5-lightning first, dots-3-note-preview added as fifth fallback; snapshot re-read from GET /api/v1/models."
-  },
-  "free_models": [
-    {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "why": "2026-11-01: replaces nvidia/nemotron-3-super-120b-a12b:free, which answered HTTP 404 (no longer listed by GET /api/v1/models) on Search Loop run 41313341863; listed free (0/0), 1M context",
-      "context_length": 1000000,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "why": "strongest free model in the snapshot, but returned an empty answer on 24/25 queries in run 38154936131 (reasoning consumed the token budget)",
-      "context_length": 1000000,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "why": "non-reasoning instruct model; HTTP 429 (upstream rate limit) on 24/25 in run 38154936131",
-      "context_length": 262144,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "why": "fourth fallback, as in the sibling repos (approvalprep, dream-wedding-builder, p-n-p, 11 Oct 2026): a smaller non-reasoning Gemma whose upstream rate limit is separate from gemma-4-31b's",
-      "context_length": 262144,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "dots-studio/dots-3-note-preview:free",
-      "why": "2026-11-01: fifth fallback so one upstream's 429s do not empty the roster (all three Gemma/Nemotron fallbacks 429'd or answered empty on run 41313341863)",
-      "context_length": 512000,
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    }
-  ],
-  "excluded_models": {
-    "_rule": "Ids here may never appear in free_models; validate:zero-paid-llm enforces it.",
-    "thinkingmachines/inkling:free": "HTTP 403 'only available on agentic harnesses' for chat-completions callers (siblings 11 Oct 2026; this repo run 38932788448, 16 Oct 2026)",
-    "nvidia/nemotron-3-super-120b-a12b:free": "HTTP 404 on 2026-11-01 (run 41313341863): no longer offered"
+    "guard": "npm run validate:zero-paid-llm",
+    "models_from": "boss-os src/shared/models/chains.json kind 3 (reading), read by search-loop/free-reader; this file lists no models and a list here is refused"
   },
   "paid_lanes": {
     "_rule": "A lane listed here costs money on every call (OpenRouter's web plugin bills per request whatever the model). It is off every schedule and runs only on workflow_dispatch with confirm_paid: true; otherwise its script records DISABLED_BY_OWNER_POLICY and exits 0 having called nothing.",
