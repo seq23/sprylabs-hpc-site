@@ -41,8 +41,9 @@ model-provider secret; the `zero-paid-llm` check fails the build if that changes
 
 **One scheduled exception (1 Nov 2026):** the shared search loop (`.github/workflows/search-loop.yml`,
 owner ruling "writing model: each site's existing $0 model route") writes its daily pages with the engine's
-free lanes. The `zero-paid-llm` check allows it only in this exact shape: the job calls the pinned
-`seq23/search-loop/.github/workflows/search-loop.yml@v1`, `OPENROUTER_API_KEY` is the only provider secret
+free lanes. The `zero-paid-llm` check allows it only in this exact shape: every job calls
+`seq23/search-loop/.github/workflows/search-loop.yml` at `@v1`, a full commit sha, or an exact release
+`@v1.18.0` or later (then every `engine_ref` names that same release; today both jobs run `v1.18.0`), `OPENROUTER_API_KEY` is the only provider secret
 and is passed only in that call's `secrets:` block, and no engine config (`search-loop.config.json`,
 `search-loop.aplayermode.config.json`) names an `llm.routing_file`: the engine's models come from the
 model plan (search-loop v1.18.0 and later), never from a list a config points at. The engine fails
