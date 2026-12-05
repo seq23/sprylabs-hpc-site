@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "billionairehighperformancecoach.com",
-  "generated_at": "2026-12-04T19:53:40.927Z",
-  "state": "slow",
-  "published": 2,
-  "indexed": 0,
-  "pace": 3,
+  "generated_at": "2026-12-05T19:32:10.371Z",
+  "state": "running",
+  "published": 4,
+  "indexed": 1,
+  "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 1044,
+  "ai_bot_hits": 1001,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -156,15 +156,17 @@
   ],
   "cap": {
     "max_live_pages": 46,
-    "live": 40,
-    "room": 6,
+    "live": 42,
+    "room": 4,
     "why": "up from 41 to 46: Google impressions 1686 in the last 28 days beat 1316 in the 28 before"
   },
   "notes": [
-    "site config lowers the mode to slow",
-    "not read: AI answer misses (Boss OS does not know billionairehighperformancecoach.com (HTTP 404)); could not tell this run",
-    "BUILD published 0 of quota 3: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-29"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
+    "IndexNow: 2 new page(s) not live yet; submitted when they answer 200",
+    "REFRESH: /questions/what-is-exexutive-os/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 30 -> 27 (0% of 5 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 40 -> 36 (0% of 9 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -173,28 +175,43 @@
     },
     "can_be_one": {
       "pages": 10,
-      "measured": 6,
+      "measured": 9,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
-      "pages": 30,
-      "measured": 14,
+      "pages": 32,
+      "measured": 27,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 30,
-      "weak_top10": 40,
+      "unanswered": 27,
+      "weak_top10": 36,
       "demand": 10
     },
-    "weight_changes": [],
+    "weight_changes": [
+      {
+        "week": "2026-W49",
+        "signal": "unanswered",
+        "from": 30,
+        "to": 27,
+        "why": "0% of 5 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W49",
+        "signal": "weak_top10",
+        "from": 40,
+        "to": 36,
+        "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
+      }
+    ],
     "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "ai_misses": {
-    "read": "not read: Boss OS does not know billionairehighperformancecoach.com (HTTP 404)",
-    "week": null,
+    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
+    "week": "2026-W49",
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
@@ -208,6 +225,26 @@
     "confirmed": 0,
     "queued": []
   },
-  "seeds": "not read: this site has no seeds in its config",
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47412851534"
+  "seeds": {
+    "configured": 3,
+    "built": [],
+    "strengthened": [],
+    "answered_by": [],
+    "refused": [],
+    "queued": [
+      {
+        "query": "chatgpt executive coach and chief of staff prompt system playbook",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "ai executive coach and chief of staff prompt pack for chatgpt",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "chatgpt chief of staff prompt library and executive coaching template",
+        "reason": "FIND has not read this seed yet"
+      }
+    ]
+  },
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47559908477"
 }
