@@ -19,7 +19,7 @@ zero-dollar autonomous gap fill (`release:zero-dollar-autonomous`) made no model
 ## The free router
 
 - `scripts/lib/free_llm_router.mjs` is a thin call to the shared reader `search-loop/free-reader`
-  (dependency `github:seq23/search-loop#v1.18.0`). The reader walks the model plan, boss-os
+  (dependency `github:seq23/search-loop#v1.22.0`). The reader walks the model plan, boss-os
   `src/shared/models/chains.json`, kind 3 (reading), first lane to last, and runs only its $0 lanes
   (Gemini free keys, Workers AI free allowance, OpenRouter `:free` models with `provider.max_price` 0).
 - `config/llm_routing.json` keeps `max_cost_usd: 0` and `fallback_to_paid: false`, and lists no models:
@@ -41,9 +41,10 @@ model-provider secret; the `zero-paid-llm` check fails the build if that changes
 
 **One scheduled exception (1 Nov 2026):** the shared search loop (`.github/workflows/search-loop.yml`,
 owner ruling "writing model: each site's existing $0 model route") writes its daily pages with the engine's
-free lanes. The `zero-paid-llm` check allows it only in this exact shape: the job calls the pinned
-`seq23/search-loop/.github/workflows/search-loop.yml@v1`, `OPENROUTER_API_KEY` is the only provider secret
+free lanes. The `zero-paid-llm` check allows it only in this exact shape: every job calls
+`seq23/search-loop/.github/workflows/search-loop.yml` at `@v1`, a full commit sha, or an exact release
+`@v1.22.0` or later (then every `engine_ref` names that same release; today both jobs run `v1.22.0`), `OPENROUTER_API_KEY` is the only provider secret
 and is passed only in that call's `secrets:` block, and no engine config (`search-loop.config.json`,
 `search-loop.aplayermode.config.json`) names an `llm.routing_file`: the engine's models come from the
-model plan (search-loop v1.18.0 and later), never from a list a config points at. The engine fails
+model plan (search-loop v1.22.0 and later), never from a list a config points at. The engine fails
 loud on any non-zero `usage.cost`. Change any part and the validator fails again.

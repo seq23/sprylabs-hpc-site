@@ -34,7 +34,7 @@ for (const k of ['free_models', 'models', 'excluded_models', 'pricing_snapshot']
   let dep = '';
   try { dep = String(JSON.parse(rd('package.json'))?.dependencies?.['search-loop'] || ''); } catch { /* reported below */ }
   const m = dep.match(/^github:seq23\/search-loop#v1\.(\d+)\.\d+$/);
-  if (!m || Number(m[1]) < 18) errors.push(`package.json: dependency search-loop must be github:seq23/search-loop#v1.18.0 or a later v1 tag (the free reader), found ${JSON.stringify(dep)}`);
+  if (!m || Number(m[1]) < 18) errors.push(`package.json: dependency search-loop must be github:seq23/search-loop#v1.22.0 or a later v1 tag (the free reader), found ${JSON.stringify(dep)}`);
 }
 
 // 2. Model callers in code
@@ -84,21 +84,32 @@ const indentOf = (l) => l.match(/^\s*/)[0].length;
 // The ONE scheduled lane allowed the OpenRouter key: the shared search loop
 // (owner ruling 1 Nov 2026: daily pages, "writing model: each site's existing $0
 // model route"). It is allowed only in this exact shape, every part checked:
-//  - the job calls the engine seq23/search-loop/.github/workflows/search-loop.yml at @v1 or
-//    pinned to a full 40-character commit sha of that same repo and path (stricter than the
-//    moving tag; boss-os #574 pins callers this way). Any other repo, path or branch fails;
+//  - the job calls the engine seq23/search-loop/.github/workflows/search-loop.yml at @v1, at an
+//    exact release tag v1.22.0 or later (the model-plan reader; same floor as the package.json
+//    dependency), or pinned to a full 40-character commit sha of that same repo and path
+//    (boss-os #574). Any other repo, path, branch, short tag or older release fails. With an
+//    exact release tag every job's engine_ref names that same tag, so the engine code runs at
+//    the release the workflow is pinned to (a floating engine_ref: v1 under a pinned workflow
+//    ran whatever v1 pointed at that day);
 //  - the key is passed only in that call's `secrets:` block, and it is the only
 //    model-provider secret the file names;
 //  - search-loop.config.json, and every other config a job passes as `config:`, names no
-//    llm.routing_file: the engine's models come from the model plan (v1.18.0+) and never
+//    llm.routing_file: the engine's models come from the model plan (v1.22.0+) and never
 //    from a list a config points at. The engine refuses a non-zero usage.cost.
 // Any other scheduled exposure still fails. docs/cost/zero-paid-llm.md says the same.
-const FREE_ROUTED_CALLER = { file: 'search-loop.yml', uses: /^uses: seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@(?:v1|[0-9a-f]{40})$/, secret: 'OPENROUTER_API_KEY', config: 'search-loop.config.json' };
+const FREE_ROUTED_CALLER = { file: 'search-loop.yml', uses: /^uses: seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@(v1|v1\.(\d+)\.\d+|[0-9a-f]{40})$/, secret: 'OPENROUTER_API_KEY', config: 'search-loop.config.json' };
 function freeRoutedCallerAllows(wf, lines, i) {
   if (wf !== FREE_ROUTED_CALLER.file) return false;
   // Every job in the file calls the engine (two since 27 Nov 2026): one good `uses:` never covers another.
   const uses = lines.filter((l) => /^\s+uses:/.test(l));
-  if (!uses.length || !uses.every((l) => FREE_ROUTED_CALLER.uses.test(l.trim()))) return false;
+  const refs = uses.map((l) => l.trim().match(FREE_ROUTED_CALLER.uses));
+  if (!uses.length || !refs.every((m) => m && (m[2] === undefined || Number(m[2]) >= 18))) return false;
+  const tags = [...new Set(refs.filter((m) => m[2] !== undefined).map((m) => m[1]))];
+  if (tags.length > 1 || (tags.length === 1 && refs.some((m) => m[1] !== tags[0]))) return false;
+  if (tags.length === 1) {
+    const engineRefs = lines.filter((l) => /^\s+engine_ref:/.test(l)).map((l) => l.match(/^\s+engine_ref:\s*["']?([^"'\s#]+)/)?.[1]);
+    if (engineRefs.length !== uses.length || engineRefs.some((r) => r !== tags[0])) return false;
+  }
   const names = lines.filter((l) => SECRET.test(l) && !/^\s*#/.test(l)).map((l) => l.match(SECRET)[0]);
   if (names.some((n) => n !== `secrets.${FREE_ROUTED_CALLER.secret}`)) return false;
   let j = i - 1; while (j >= 0 && (!lines[j].trim() || indentOf(lines[j]) >= indentOf(lines[i]))) j--;
