@@ -44,7 +44,7 @@ test('engine at @v1 still passes', () => {
 const ENGINE = 'seq23/search-loop/.github/workflows/search-loop.yml';
 test('this repo as it is: both jobs at the exact release v1.18.0 with engine_ref v1.18.0 passes', () => {
   const wf = fs.readFileSync(path.join(ROOT, WF), 'utf8');
-  assert.equal(wf.match(new RegExp(`${ENGINE.replace(/[./]/g, '\\$&')}@v1\\.18\\.0\\s*$`, 'gm'))?.length, 2);
+  assert.equal(wf.split('\n').filter((l) => l.trim() === `uses: ${ENGINE}@v1.18.0`).length, 2);
   assert.equal(wf.match(/^\s+engine_ref: v1\.18\.0\s*$/gm)?.length, 2);
   const r = run(null);
   assert.equal(r.code, 0, r.out);
