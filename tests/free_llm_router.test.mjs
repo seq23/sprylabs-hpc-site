@@ -138,6 +138,8 @@ test('probe: every lane down records the named stop NO_FREE_MODEL and exits 0', 
   assert.equal(r.code, 0, r.out);
   assert.equal(r.doc?.last_skip?.state, 'NO_FREE_MODEL', r.out);
   assert.match(r.out, /NAMED STOP NO_FREE_MODEL/);
+  assert.deepEqual(r.doc?.latest_summary?.answered_by, [], 'a run no model answered names no plan lane');
+  assert.doesNotMatch(r.out, /RECEIPT/);
 });
 
 test('probe: a reported cost fails the run, never a provider error it walks past', () => {
@@ -154,4 +156,12 @@ test('probe: a $0 answer is recorded with the plan model that gave it', () => {
   assert.equal(obs?.engine, `openrouter:${FREE[0]}`, r.out);
   assert.equal(obs?.status, 'observed');
   assert.equal(obs?.self_cited, true);
+});
+
+test('probe: the run names the plan lane and model that answered, in the observation, the summary and the receipt line', () => {
+  const r = probe('answer');
+  assert.equal(r.code, 0, r.out);
+  assert.equal(r.doc?.runs?.at(-1)?.observations?.[0]?.lane, 'openrouter_free', r.out);
+  assert.deepEqual(r.doc?.latest_summary?.answered_by, [{ lane: 'openrouter_free', model: FREE[0] }]);
+  assert.ok(r.out.includes(`RECEIPT: free router, 1 answered, plan lanes and models: openrouter_free ${FREE[0]}, cost_usd=0`), r.out);
 });

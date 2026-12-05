@@ -1,28 +1,26 @@
 {
-  "checked_at": "2026-11-17T13:06:16.000Z",
-  "free_models": [
-    "nvidia/nemotron-3.5-lightning:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "google/gemma-4-31b-it:free",
-    "google/gemma-4-26b-a4b-it:free",
-    "dots-studio/dots-3-note-preview:free"
-  ],
+  "checked_at": "2026-12-05T23:07:52.631Z",
+  "models_from": "boss-os chains.json via search-loop/free-reader",
   "model_callers": [
     "scripts/llm_citation_probe.mjs"
   ],
-  "workflows_scanned": 7,
+  "workflows_scanned": 10,
   "scheduled_workflows": [
+    ".github/workflows/aplayermode-linkedin.yml",
     ".github/workflows/aplayermode-pin-drip.yml",
+    ".github/workflows/apm-store-live.yml",
     ".github/workflows/entity-backlink-watch.yml",
     ".github/workflows/search-loop.yml",
     ".github/workflows/search-measurements.yml",
     ".github/workflows/weekly-outcome-report.yml"
   ],
   "provider_secret_refs": [
-    ".github/workflows/search-loop.yml:44"
+    ".github/workflows/search-loop.yml:59",
+    ".github/workflows/search-loop.yml:89"
   ],
   "free_routed_scheduled": [
-    ".github/workflows/search-loop.yml:44"
+    ".github/workflows/search-loop.yml:59",
+    ".github/workflows/search-loop.yml:89"
   ],
   "errors": [],
   "status": "PASS"

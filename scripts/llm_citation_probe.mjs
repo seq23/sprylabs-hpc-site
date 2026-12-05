@@ -134,7 +134,7 @@ async function askFree(query) {
   const r = await freeChat({ messages: [{ role: 'user', content: query }], maxTokens: 1200, timeoutMs: REQUEST_TIMEOUT_MS });
   for (const a of r.attempts) console.log(`  [free-router] ${a.lane} ${a.model || ''} -> ${String(a.status).slice(0, 80)}`);
   if (!r.ok) { routerStop = r; return { ok: false, error: `${r.stop}: ${r.reason}`, stop: r.stop }; }
-  return { ok: true, answer: r.answer, uris: [], model: r.model };
+  return { ok: true, answer: r.answer, uris: [], model: r.model, lane: r.lane };
 }
 
 const now = new Date().toISOString();
@@ -196,6 +196,8 @@ for (const q of queries) {
   const named = OWNED.filter((o) => answerLower.includes(o) || answerLower.includes(o.split('.')[0]));
   observations.push({
     query: q, engine: `${PROVIDER}:${r.model || engineModel}`, mode: MODE, observed_at: now,
+    // The model plan lane that answered (knowledge mode); null for the grounded lane.
+    lane: r.lane ?? null,
     status: 'observed', cost_usd: GROUNDED ? null : 0,
     cited_domains: domains,
     cited_ours: ours,
@@ -226,10 +228,14 @@ const errored = observations.filter((o) => o.status === 'provider_error').length
 // observations, and with none the rate is null and the run is marked
 // NOT_MEASURED rather than zero.
 const answered = observations.filter((o) => o.status === 'observed').length;
+// Each plan lane and model that answered this run: the receipt that the probe read
+// through the model plan, not just that a workflow or key exists.
+const answeredBy = [...new Map(observations.filter((o) => o.status === 'observed' && o.lane)
+  .map((o) => [`${o.lane} ${o.engine}`, { lane: o.lane, model: o.engine.slice(PROVIDER.length + 1) }])).values()];
 prior.latest_summary = {
   run_at: now, provider: PROVIDER, engines, mode: MODE,
   queries: queries.length, observations: observations.length,
-  answered, self_cited: cited, errored,
+  answered, self_cited: cited, errored, answered_by: answeredBy,
   measurement_state: answered ? 'MEASURED' : 'NOT_MEASURED',
   _mode_note: GROUNDED
     ? 'grounded: counted when the answer was built from one of our pages'
@@ -250,5 +256,5 @@ if (!answered && routerStop) {
   console.log(`citation probe: NAMED STOP ${routerStop.stop} - ${routerStop.reason}. Nothing generated, $0 spent.`);
   process.exit(0);
 }
-if (!GROUNDED) console.log(`citation probe RECEIPT: free router, ${answered} answered, models used: ${[...new Set(observations.filter((o) => o.status === 'observed').map((o) => o.engine))].join(', ')}, cost_usd=0, key_label=${JSON.stringify(lastKeyLabel)}`);
+if (!GROUNDED) console.log(`citation probe RECEIPT: free router, ${answered} answered, plan lanes and models: ${answeredBy.map((a) => `${a.lane} ${a.model}`).join(', ')}, cost_usd=0, key_label=${JSON.stringify(lastKeyLabel)}`);
 process.exit(answered ? 0 : 1);
