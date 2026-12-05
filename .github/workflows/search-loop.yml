@@ -45,9 +45,9 @@ concurrency:
 
 jobs:
   search-loop:
-    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.18.0
+    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.22.0
     with:
-      engine_ref: v1.18.0
+      engine_ref: v1.22.0
       stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
       setup_command: npm ci --ignore-scripts
       post_build_command: bash .github/scripts/search_loop_post_build.sh
@@ -71,10 +71,10 @@ jobs:
     needs: search-loop
     # Runs when the BHPC job failed too: one site's red run never stops the other's pages.
     if: ${{ !cancelled() }}
-    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.18.0
+    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.22.0
     with:
       config: search-loop.aplayermode.config.json
-      engine_ref: v1.18.0
+      engine_ref: v1.22.0
       stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
       setup_command: npm ci --ignore-scripts
       post_build_command: bash .github/scripts/search_loop_aplayermode_post_build.sh
