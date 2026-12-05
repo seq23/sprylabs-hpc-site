@@ -55,7 +55,7 @@ test('an unreadable model plan ends in MODEL_PLAN_UNREADABLE: there is no defaul
   const r = await ask({ plan: undefined, fetchImpl: f });
   assert.equal(r.ok, false);
   assert.equal(r.stop, 'MODEL_PLAN_UNREADABLE');
-  assert.ok(f.calls.every((c) => c.url.includes('raw.githubusercontent.com')), 'only the plan was asked for');
+  assert.ok(f.calls.every((c) => new URL(c.url).hostname === 'raw.githubusercontent.com'), 'only the plan was asked for');
 });
 
 test('a reported cost throws PaidCostError', async () => {
