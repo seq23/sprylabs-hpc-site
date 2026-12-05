@@ -7,6 +7,10 @@
     "name": "Spry Labs",
     "url": "https://billionairehighperformancecoach.com/spry-labs"
   },
+  "author": {
+    "name": "S. L. Taylor",
+    "url": "https://billionairehighperformancecoach.com/about"
+  },
   "audience": "founders, operators and high performers who want structure, accountability and follow-through, often using ChatGPT or another AI as a coach",
   "voice": "plain, direct and calm; short sentences; practical systems over motivation; no hype, no income claims, no health or weight-loss promises; results are examples, not guarantees",
   "product": {
@@ -31,6 +35,20 @@
       "BHPC does not include an AI subscription: you use your own AI account.",
       "BHPC has no free version or free sample download.",
       "BHPC claims no professional, academic or client-outcome credentials."
+    ],
+    "sources": [
+      {
+        "url": "https://billionairehighperformancecoach.com/",
+        "name": "Billionaire High Performance Coach: what it is and what is inside"
+      },
+      {
+        "url": "https://billionairehighperformancecoach.com/download",
+        "name": "Billionaire High Performance Coach price and download"
+      },
+      {
+        "url": "https://billionairehighperformancecoach.com/faq",
+        "name": "Billionaire High Performance Coach FAQ, refunds and terms"
+      }
     ]
   },
   "topics": [
@@ -50,7 +68,15 @@
     "exclude_words": [
       "free download",
       "torrent",
-      "betterup login"
+      "betterup login",
+      "login",
+      "log in",
+      "west peek",
+      "weight loss",
+      "diet plan",
+      "therapist near me",
+      "make money",
+      "get rich"
     ]
   },
   "action": {
@@ -63,13 +89,13 @@
     "https://aplayermode.com",
     "https://sprylabs.gumroad.com"
   ],
-  "mode": "slow",
+  "mode": "normal",
   "cap": {
     "max_live_pages": null,
     "start_pages": 20,
     "min_pages": 10,
     "grow_share": 0.1,
-    "max_per_day": 3
+    "max_per_day": 10
   },
   "distinct": {
     "sitemap_files": [
@@ -176,7 +202,7 @@
   "ledger_dir": "data/search-loop",
   "site_words": "Billionaire High Performance Coach",
   "blitz": {
-    "status": "off since 2026-11-23",
+    "status": "off since 2026-11-23; resting state normal since 2026-12-05 (sister of aplayermode.com, her ask)",
     "how": "node scripts/search_loop_blitz.mjs on | off | status (docs/OPERATIONS.md, Search Loop blitz)",
     "days": 14,
     "ends_on": null,
@@ -191,14 +217,53 @@
       }
     },
     "off": {
-      "mode": "slow",
+      "mode": "normal",
       "cap": {
         "max_live_pages": null,
         "start_pages": 20,
         "min_pages": 10,
         "grow_share": 0.1,
-        "max_per_day": 3
+        "max_per_day": 10
       }
     }
-  }
+  },
+  "gate": {
+    "banned_patterns": [
+      "\\b(?:make|earn)\\s+\\$\\s?\\d",
+      "\\blose\\s+\\d+\\s*(?:lb|lbs|pounds|kg)\\b",
+      "\\b(?:cures?|treats?)\\s+(?:adhd|anxiety|depression)\\b",
+      "\\bguaranteed\\s+(?:results|income)\\b"
+    ],
+    "own_prices": [
+      "$49"
+    ],
+    "why": "Billionaire High Performance Coach never promises income, health or weight-loss results and never claims to treat a condition (~/Brains/spry.md Voice; the same claim guard as its sister aplayermode.com). $49 is its own one-time Gumroad price."
+  },
+  "seeds": [
+    {
+      "query": "chatgpt executive coach and chief of staff prompt system playbook",
+      "wants": [
+        "playbook",
+        "executive coach",
+        "chief of staff"
+      ]
+    },
+    {
+      "query": "ai executive coach and chief of staff prompt pack for chatgpt",
+      "wants": [
+        "prompt pack",
+        "executive coach",
+        "chief of staff"
+      ]
+    },
+    {
+      "query": "chatgpt chief of staff prompt library and executive coaching template",
+      "wants": [
+        "prompt library",
+        "executive coaching",
+        "template"
+      ]
+    }
+  ],
+  "seeds_from": "ChatGPT's own searches before it recommends a ready-made executive coach and chief of staff prompt system (OpenSEO prompt explorer, ChatGPT, captured 5 Dec 2026, the same kind of capture as aplayermode.com's seeds of 27 Nov 2026), reworded as page searches with the words 'buy' and 'product' taken out"
 }
