@@ -17,15 +17,16 @@ const APM_CONFIG = 'search-loop.aplayermode.config.json';
 
 // usesRef swaps every job's engine line; { only: n } swaps only the n-th (0-based); apmConfig edits
 // the aplayermode.com config the second job runs.
-function run(usesRef, { only = null, apmConfig = null } = {}) {
+function run(usesRef, { only = null, apmConfig = null, json = {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zpl-'));
-  for (const p of ['config', 'scripts', '.github', 'search-loop.config.json', APM_CONFIG]) fs.cpSync(path.join(ROOT, p), path.join(dir, p), { recursive: true });
+  for (const p of ['config', 'scripts', '.github', 'package.json', 'search-loop.config.json', APM_CONFIG]) fs.cpSync(path.join(ROOT, p), path.join(dir, p), { recursive: true });
   const wf = fs.readFileSync(path.join(dir, WF), 'utf8');
   assert.equal(wf.match(USES)?.length, 2, 'the caller has two engine uses: lines (BHPC and aplayermode.com)');
   assert.match(wf, /^\s+OPENROUTER_API_KEY: \$\{\{ secrets\.OPENROUTER_API_KEY \}\}/m, 'the caller passes the OpenRouter key by name');
   let n = -1;
   fs.writeFileSync(path.join(dir, WF), usesRef === null ? wf : wf.replace(USES, (m, pre) => { n += 1; return only === null || only === n ? `${pre}${usesRef}` : m; }));
   if (apmConfig) fs.writeFileSync(path.join(dir, APM_CONFIG), JSON.stringify(apmConfig(JSON.parse(fs.readFileSync(path.join(dir, APM_CONFIG), 'utf8')))));
+  for (const [file, edit] of Object.entries(json)) fs.writeFileSync(path.join(dir, file), JSON.stringify(edit(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')))));
   const r = spawnSync(process.execPath, [path.join(dir, 'scripts/validators/validate_zero_paid_llm.mjs')], { cwd: dir, encoding: 'utf8' });
   fs.rmSync(dir, { recursive: true, force: true });
   return { code: r.status, out: `${r.stdout}${r.stderr}` };
@@ -58,10 +59,33 @@ test('one job on another repo fails even when the other job is the pinned engine
   const r = run(`seq23/other-loop/.github/workflows/search-loop.yml@${SHA}`, { only: 1 });
   assert.equal(r.code, 1); assert.match(r.out, exposed);
 });
-test('the aplayermode.com config must route through this repo\'s $0 file too', () => {
+test('the aplayermode.com config may not point the engine at a model list of its own', () => {
   assert.equal(run(null).code, 0, 'as committed');
-  for (const edit of [(c) => { delete c.llm; return c; }, (c) => ({ ...c, llm: { routing_file: 'config/paid.json' } })]) {
+  for (const edit of [(c) => ({ ...c, llm: { routing_file: 'config/llm_routing.json' } }), (c) => ({ ...c, llm: { routing_file: 'config/paid.json' } })]) {
     const r = run(null, { apmConfig: edit });
     assert.equal(r.code, 1, r.out); assert.match(r.out, exposed);
   }
+});
+
+// The model plan (boss-os chains.json) is the only model list: one coming back here fails.
+test('a model list in config/llm_routing.json fails the guard', () => {
+  for (const key of ['free_models', 'models']) {
+    const r = run(null, { json: { 'config/llm_routing.json': (c) => ({ ...c, [key]: [{ id: 'vendor/model:free', pricing: { prompt: '0', completion: '0' } }] }) } });
+    assert.equal(r.code, 1, r.out); assert.match(r.out, new RegExp(`carries "${key}"`));
+  }
+});
+test('the free reader dependency must be search-loop v1.18.0 or later', () => {
+  for (const dep of ['github:seq23/search-loop#v1.17.2', 'github:other/search-loop#v1.18.0', undefined]) {
+    const r = run(null, { json: { 'package.json': (p) => ({ ...p, dependencies: { ...p.dependencies, 'search-loop': dep } }) } });
+    assert.equal(r.code, 1, `${dep}: ${r.out}`); assert.match(r.out, /dependency search-loop must be/);
+  }
+});
+test('a router that names its own model id fails the guard', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zpl-router-'));
+  for (const p of ['config', 'scripts', '.github', 'package.json', 'search-loop.config.json', APM_CONFIG]) fs.cpSync(path.join(ROOT, p), path.join(dir, p), { recursive: true });
+  const router = path.join(dir, 'scripts/lib/free_llm_router.mjs');
+  fs.appendFileSync(router, "\nexport const FALLBACK = ['vendor/model-a:free'];\n");
+  const r = spawnSync(process.execPath, [path.join(dir, 'scripts/validators/validate_zero_paid_llm.mjs')], { cwd: dir, encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.equal(r.status, 1, `${r.stdout}${r.stderr}`); assert.match(r.stderr, /names a chat endpoint or a model id of its own/);
 });
