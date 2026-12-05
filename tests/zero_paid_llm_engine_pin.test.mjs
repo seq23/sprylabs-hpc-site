@@ -45,22 +45,22 @@ const ENGINE = 'seq23/search-loop/.github/workflows/search-loop.yml';
 test('this repo as it is: both jobs at the exact release v1.22.0 with engine_ref v1.22.0 passes', () => {
   const wf = fs.readFileSync(path.join(ROOT, WF), 'utf8');
   assert.equal(wf.split('\n').filter((l) => l.trim() === `uses: ${ENGINE}@v1.22.0`).length, 2);
-  assert.equal(wf.match(/^\s+engine_ref: v1\.18\.0\s*$/gm)?.length, 2);
+  assert.equal(wf.match(/^\s+engine_ref: v1\.22\.0\s*$/gm)?.length, 2);
   const r = run(null);
   assert.equal(r.code, 0, r.out);
 });
 test('a release older than the model-plan reader (v1.17.2) or a short tag (v1.18) fails', () => {
   for (const ref of ['v1.17.2', 'v1.18', 'v2.0.0']) {
-    const r = run(`${ENGINE}@${ref}`, { wfEdit: (t) => t.replace(/engine_ref: v1\.18\.0/g, `engine_ref: ${ref}`) });
+    const r = run(`${ENGINE}@${ref}`, { wfEdit: (t) => t.replace(/engine_ref: v1\.22\.0/g, `engine_ref: ${ref}`) });
     assert.equal(r.code, 1, ref); assert.match(r.out, exposed, ref);
   }
 });
 test('a pinned release with a floating engine_ref: v1 fails', () => {
-  const r = run(null, { wfEdit: (t) => t.replace(/engine_ref: v1\.18\.0/, 'engine_ref: v1') });
+  const r = run(null, { wfEdit: (t) => t.replace(/engine_ref: v1\.22\.0/, 'engine_ref: v1') });
   assert.equal(r.code, 1); assert.match(r.out, exposed);
 });
 test('two jobs pinned to two different releases fail', () => {
-  const r = run(`${ENGINE}@v1.19.1`, { only: 1, wfEdit: (t) => { let k = 0; return t.replace(/engine_ref: v1\.18\.0/g, (m) => (k++ === 1 ? 'engine_ref: v1.19.1' : m)); } });
+  const r = run(`${ENGINE}@v1.19.1`, { only: 1, wfEdit: (t) => { let k = 0; return t.replace(/engine_ref: v1\.22\.0/g, (m) => (k++ === 1 ? 'engine_ref: v1.19.1' : m)); } });
   assert.equal(r.code, 1); assert.match(r.out, exposed);
 });
 test('the same sha in another repo fails', () => {
