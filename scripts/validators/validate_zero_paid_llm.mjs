@@ -34,7 +34,7 @@ for (const k of ['free_models', 'models', 'excluded_models', 'pricing_snapshot']
   let dep = '';
   try { dep = String(JSON.parse(rd('package.json'))?.dependencies?.['search-loop'] || ''); } catch { /* reported below */ }
   const m = dep.match(/^github:seq23\/search-loop#v1\.(\d+)\.\d+$/);
-  if (!m || Number(m[1]) < 18) errors.push(`package.json: dependency search-loop must be github:seq23/search-loop#v1.18.0 or a later v1 tag (the free reader), found ${JSON.stringify(dep)}`);
+  if (!m || Number(m[1]) < 18) errors.push(`package.json: dependency search-loop must be github:seq23/search-loop#v1.22.0 or a later v1 tag (the free reader), found ${JSON.stringify(dep)}`);
 }
 
 // 2. Model callers in code
@@ -85,7 +85,7 @@ const indentOf = (l) => l.match(/^\s*/)[0].length;
 // (owner ruling 1 Nov 2026: daily pages, "writing model: each site's existing $0
 // model route"). It is allowed only in this exact shape, every part checked:
 //  - the job calls the engine seq23/search-loop/.github/workflows/search-loop.yml at @v1, at an
-//    exact release tag v1.18.0 or later (the model-plan reader; same floor as the package.json
+//    exact release tag v1.22.0 or later (the model-plan reader; same floor as the package.json
 //    dependency), or pinned to a full 40-character commit sha of that same repo and path
 //    (boss-os #574). Any other repo, path, branch, short tag or older release fails. With an
 //    exact release tag every job's engine_ref names that same tag, so the engine code runs at
@@ -94,7 +94,7 @@ const indentOf = (l) => l.match(/^\s*/)[0].length;
 //  - the key is passed only in that call's `secrets:` block, and it is the only
 //    model-provider secret the file names;
 //  - search-loop.config.json, and every other config a job passes as `config:`, names no
-//    llm.routing_file: the engine's models come from the model plan (v1.18.0+) and never
+//    llm.routing_file: the engine's models come from the model plan (v1.22.0+) and never
 //    from a list a config points at. The engine refuses a non-zero usage.cost.
 // Any other scheduled exposure still fails. docs/cost/zero-paid-llm.md says the same.
 const FREE_ROUTED_CALLER = { file: 'search-loop.yml', uses: /^uses: seq23\/search-loop\/\.github\/workflows\/search-loop\.yml@(v1|v1\.(\d+)\.\d+|[0-9a-f]{40})$/, secret: 'OPENROUTER_API_KEY', config: 'search-loop.config.json' };

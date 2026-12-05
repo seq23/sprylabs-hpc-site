@@ -42,9 +42,9 @@ test('engine at @v1 still passes', () => {
   assert.equal(run('seq23/search-loop/.github/workflows/search-loop.yml@v1').code, 0);
 });
 const ENGINE = 'seq23/search-loop/.github/workflows/search-loop.yml';
-test('this repo as it is: both jobs at the exact release v1.18.0 with engine_ref v1.18.0 passes', () => {
+test('this repo as it is: both jobs at the exact release v1.22.0 with engine_ref v1.22.0 passes', () => {
   const wf = fs.readFileSync(path.join(ROOT, WF), 'utf8');
-  assert.equal(wf.split('\n').filter((l) => l.trim() === `uses: ${ENGINE}@v1.18.0`).length, 2);
+  assert.equal(wf.split('\n').filter((l) => l.trim() === `uses: ${ENGINE}@v1.22.0`).length, 2);
   assert.equal(wf.match(/^\s+engine_ref: v1\.18\.0\s*$/gm)?.length, 2);
   const r = run(null);
   assert.equal(r.code, 0, r.out);
@@ -96,8 +96,8 @@ test('a model list in config/llm_routing.json fails the guard', () => {
     assert.equal(r.code, 1, r.out); assert.match(r.out, new RegExp(`carries "${key}"`));
   }
 });
-test('the free reader dependency must be search-loop v1.18.0 or later', () => {
-  for (const dep of ['github:seq23/search-loop#v1.17.2', 'github:other/search-loop#v1.18.0', undefined]) {
+test('the free reader dependency must be search-loop v1.22.0 or later', () => {
+  for (const dep of ['github:seq23/search-loop#v1.17.2', 'github:other/search-loop#v1.22.0', undefined]) {
     const r = run(null, { json: { 'package.json': (p) => ({ ...p, dependencies: { ...p.dependencies, 'search-loop': dep } }) } });
     assert.equal(r.code, 1, `${dep}: ${r.out}`); assert.match(r.out, /dependency search-loop must be/);
   }
