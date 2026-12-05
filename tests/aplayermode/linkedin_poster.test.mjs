@@ -102,3 +102,22 @@ test('an empty bank is a named stop, never a quiet green', async () => {
 test('little text escapes every reserved character', () => {
   assert.equal(littleText('a (b) #c @d [e]'), 'a \\(b\\) \\#c \\@d \\[e\\]');
 });
+
+// The workflow: while the page is dormant (access none) the growth-ledger step must not run, or its
+// NO_POSTS_TO_LEDGER turns main red every weekday (it did, 25 Nov - 4 Dec 2026); once access is
+// granted it must run. Read from the workflow file itself, so a reworded condition cannot pass by
+// matching nothing: zero ledger steps found is a failure.
+test('the workflow sends ledger rows only once access is granted, reading the same posted file', () => {
+  const wf = fs.readFileSync(path.join(path.dirname(LEDGER_FILE), '../../../.github/workflows/aplayermode-linkedin.yml'), 'utf8');
+  const steps = wf.split(/\n(?=      - )/);
+  const ledger = steps.filter((s) => s.includes('/.github/actions/ledger-rows@'));
+  assert.equal(ledger.length, 1, `expected exactly one ledger-rows step, found ${ledger.length}`);
+  const cond = ledger[0].match(/\n {8}if: (.+)/)?.[1] ?? '';
+  assert.match(cond, /steps\.access\.outputs\.granted == 'true'/, `ledger step runs while dormant: if: ${cond || '(none)'}`);
+  assert.match(ledger[0], /file: aplayermode\/data\/linkedin\/posted\.json/);
+  const access = steps.filter((s) => /\n {8}id: access\n/.test(s));
+  assert.equal(access.length, 1, 'no step with id: access');
+  assert.ok(access[0].includes("readFileSync('aplayermode/data/linkedin/posted.json'"), 'access step reads a different file');
+  assert.ok(access[0].includes(".access === 'granted'"), 'access step does not test for granted');
+  assert.ok(steps.indexOf(access[0]) < steps.indexOf(ledger[0]), 'access is read after the ledger step');
+});
