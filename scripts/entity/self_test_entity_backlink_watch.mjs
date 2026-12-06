@@ -41,7 +41,27 @@ if (!out.sameAs.some((u) => u === 'https://pending.example.org/spry')) fails.pus
 if (out.profiles_pending.length) fails.push('the promoted profile is still pending');
 if (!out.sameAs.some((u) => u === 'https://sprylabs.gumroad.com/')) fails.push('an unverifiable (JS-rendered) profile was removed');
 if (rep.profiles.find((p) => p.url === 'https://sprylabs.gumroad.com/')?.state !== 'unverifiable') fails.push('Gumroad was not classed unverifiable');
-if (!rep.named_stops.some((s) => s.includes('nolink.example.org'))) fails.push('a profile with no link-back was not a named stop');
+const stopHasUrl = (stop, targetUrl) => {
+  const want = new URL(targetUrl);
+  for (const token of String(stop).split(/\s+/)) {
+    let cleaned = token;
+    while (cleaned.length > 0 && '.,;:!?)\'"'.includes(cleaned[cleaned.length - 1])) {
+      cleaned = cleaned.slice(0, -1);
+    }
+    if (!cleaned.startsWith('http://') && !cleaned.startsWith('https://')) continue;
+    try {
+      const parsed = new URL(cleaned);
+      if (parsed.origin === want.origin && parsed.pathname === want.pathname) return true;
+    } catch {
+      // Not a valid URL token; keep scanning remaining tokens.
+    }
+  }
+  return false;
+};
+
+if (!rep.named_stops.some((s) => stopHasUrl(s, 'https://nolink.example.org/apm'))) fails.push('a profile with no link-back was not a named stop');
+if (stopHasUrl('Profile https://evil.example.net/?u=https://nolink.example.org/apm missing link', 'https://nolink.example.org/apm')) fails.push('stopHasUrl accepted a query-string spoof');
+if (stopHasUrl('Profile https://nolink.example.org.evil.net/apm missing link', 'https://nolink.example.org/apm')) fails.push('stopHasUrl accepted a suffix-spoofed host');
 if (rep.members[0]?.state !== 'ok') fails.push('a member declaring parentOrganization was not recognised');
 // Rule 0: a config with nothing to examine must fail.
 const empty = { ...structuredClone(real), sameAs: [], profiles_pending: [], members: [], sites: Object.fromEntries(Object.entries(real.sites).map(([k, v]) => [k, { ...v, sameAs: [], profiles_pending: [] }])) };
