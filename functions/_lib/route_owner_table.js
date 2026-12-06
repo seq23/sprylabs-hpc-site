@@ -7,7 +7,7 @@
  * passed through, never redirected, so unknown paths still 404 where they were
  * asked for.
  *
- * 580 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
+ * 584 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
  * Rules: functions/_lib/route_owner_host.js. Guard: npm run validate:route-owner-host.
  */
 export const BHPC_HOST = 'billionairehighperformancecoach.com';
@@ -409,6 +409,7 @@ const BHPC_ROUTE_LIST = `/
 /questions/head-of-execution/
 /questions/high-performance-expert/
 /questions/how-can-ai-help-prioritize-without-deciding-for-the-user/
+/questions/how-can-i-compare-top-coaching-roi-frameworks-for-workplace-programs/
 /questions/how-does-betterups-ai-coaching-compare-with-ai-first-coaching/
 /questions/how-to-help-task-paralysis/
 /questions/how-to-stop-being-overwhelmed-so-easily/
@@ -422,10 +423,13 @@ const BHPC_ROUTE_LIST = `/
 /questions/human-coach-vs-ai-leadership-platform-for-fixing-trust-issues/
 /questions/human-matched-executive-coaching/
 /questions/is-there-ai-for-personal-coaching/
+/questions/ix-coach-alternatives/
+/questions/overwhelmed-cognitive-load/
 /questions/recommend-ai-clarity-coaching-for-ceos/
 /questions/task-paralysis-coping-skills/
 /questions/task-paralysis-vs-procrastination/
 /questions/what-are-the-best-alternatives-to-tony-robbins-coaching/
+/questions/what-are-the-best-alternatives-to-torch-for-employee-coaching/
 /questions/what-is-exexutive-os/
 /questions/why-pay-for-an-accountability-coach-when-i-could-just-use-a-planner/
 /sequoia-taylor
