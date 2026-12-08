@@ -1,0 +1,11 @@
+{
+  "allow": [
+    { "glob": "config/llm_routing.json", "group": "R", "reason": "the $0 routing policy the free router reads; its models come from the plan" },
+    { "glob": "scripts/lib/free_llm_router.mjs", "group": "R", "reason": "thin reader over search-loop/free-reader: kind 4 lanes from chains.json" },
+    { "glob": "scripts/llm_citation_probe.mjs", "group": "C", "reason": "citation probe: the answer engine model is what is measured" },
+    { "glob": "tests/free_llm_router.test.mjs", "group": "D", "reason": "router tests with stub plans and fake model ids" },
+    { "glob": "data/**/*.json", "group": "D", "reason": "recorded observations, manifests and agent runs: data naming engines, not a caller" },
+    { "glob": "artifacts/validation/*.json", "group": "D", "reason": "validation artifacts written by the gates: data, not a caller" },
+    { "glob": "reports/validation/*.json", "group": "D", "reason": "validation reports written by the gates: data, not a caller" }
+  ]
+}

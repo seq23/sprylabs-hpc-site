@@ -4,7 +4,7 @@ name: aplayermode LinkedIn posts
 # for the apps that have a linkedin page". Noelle (Boss OS) banks the posts in
 # aplayermode/data/linkedin/posts.json. Dormant until aplayermode/data/linkedin/posted.json says
 # "access": "granted" (LinkedIn's Community Management API): until then every run prints
-# NAMED STOP [LINKEDIN_NO_ACCESS], posts nothing and exits 0. Named stops (red):
+# NAMED STOP [LINKEDIN_NO_ACCESS], posts nothing, skips the growth-ledger step and exits 0. Named stops (red):
 # SECRET_MISSING_LINKEDIN_APLAYERMODE_ACCESS_TOKEN, LINKEDIN_TOKEN_REFUSED, LINKEDIN_POST_REFUSED,
 # LINKEDIN_PHRASE_BLOCKED, LINKEDIN_BANK_EMPTY. Every run prints `OUTPUT: posted N, waiting M`.
 # Logic and proof: scripts/aplayermode/linkedin_poster.mjs, tests/aplayermode/linkedin_poster.test.mjs.
@@ -32,6 +32,9 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-node@v7
         with: {node-version: 24, cache: npm}
+      - name: Read whether LinkedIn has granted page access
+        id: access
+        run: echo "granted=$(node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync('aplayermode/data/linkedin/posted.json','utf8')).access === 'granted'))")" >> "$GITHUB_OUTPUT"
       - name: Post today's LinkedIn post
         timeout-minutes: 5
         env:
@@ -43,7 +46,10 @@ jobs:
           WORKFLOW_ARGV: node scripts/aplayermode/linkedin_poster.mjs
         run: ./.github/scripts/commit_and_push_if_changed.sh "aplayermode.com LinkedIn - posted ledger" aplayermode-linkedin
       - name: Send confirmed receipts to the growth ledger
-        if: ${{ always() && !cancelled() }}
+        # Dormant (access none): nothing can have posted, so there is no receipt to send and the
+        # ledger's NO_POSTS_TO_LEDGER turned main red every weekday (25 Nov - 4 Dec 2026). Once access
+        # is granted, a week with no posted receipt is red again, as it should be.
+        if: ${{ always() && !cancelled() && steps.access.outputs.granted == 'true' }}
         uses: seq23/boss-os/.github/actions/ledger-rows@ef7270e2e758acb8dd166db4143e93c3563e228a
         with:
           business: a-player-mode

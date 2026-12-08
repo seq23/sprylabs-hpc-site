@@ -98,8 +98,8 @@ test('finite publishing policy catches future generated variants and preserves o
   assert.equal(isRetiredFile('aplayermode/index.html'),false);
   for (const r of keepers) assert.equal(isRetiredFile(fileFor(r)),false,r);
   const loop = JSON.parse(fs.readFileSync('search-loop.config.json'));
-  // slow, or the two-week blitz with its end date set (tests/search_loop_blitz.test.mjs)
-  assert.ok(loop.mode === 'slow' || (loop.mode === 'normal' && /^\d{4}-\d{2}-\d{2}$/.test(loop.blitz?.ends_on || '')), loop.mode);
+  // at rest (blitz.off), or the two-week blitz with its end date set (tests/search_loop_blitz.test.mjs)
+  assert.ok(loop.mode === loop.blitz?.off?.mode || (loop.mode === 'normal' && /^\d{4}-\d{2}-\d{2}$/.test(loop.blitz?.ends_on || '')), loop.mode);
 });
 
 test('engine admission preserves retirement and requires a live, sourced publication record', () => {
@@ -222,16 +222,20 @@ test('historical GSC winners remain published, including established sibling own
   assert.deepEqual(selection.kept.map(p => p.route).sort(), [...keepers].filter(r=>!enginePages.some(p=>p.route===r)).sort());
   // Read the measurements, not just the editorial decision ledger. Discarded
   // provider rows, historical losses and search-loop GSC signals also count.
-  const observed = new Set();
-  function collect(value) {
-    if (Array.isArray(value)) { value.forEach(collect); return; }
+  const observed = new Map(); // route -> files that measured it
+  function collect(value, file) {
+    if (Array.isArray(value)) { value.forEach(v => collect(v, file)); return; }
     if (!value || typeof value !== 'object') return;
     const positive = Object.entries(value).some(([key, count]) =>
       (/impression/i.test(key) || ['prev', 'cur', 'delta'].includes(key)) && typeof count === 'number' && count > 0);
     if (positive) for (const url of Object.values(value)) {
-      if (typeof url === 'string' && url.startsWith(HOST + '/')) observed.add(new URL(url).pathname.replace(/\.html$/, ''));
+      if (typeof url === 'string' && url.startsWith(HOST + '/')) {
+        const route = new URL(url).pathname.replace(/\.html$/, '');
+        if (!observed.has(route)) observed.set(route, new Set());
+        observed.get(route).add(file);
+      }
     }
-    Object.values(value).forEach(collect);
+    Object.values(value).forEach(v => collect(v, file));
   }
   // Discover observations independently: a newly committed GSC export must not
   // disappear merely because the editorial ledger omitted its source file.
@@ -243,10 +247,32 @@ test('historical GSC winners remain published, including established sibling own
   }
   const sources = new Set(jsonFiles('data'));
   assert.ok(sources.size > 0, 'no GSC evidence files examined');
-  for (const file of sources) collect(JSON.parse(fs.readFileSync(file)));
+  for (const file of sources) collect(JSON.parse(fs.readFileSync(file)), file);
   assert.ok(observed.size > 0, 'GSC files contained zero measured pages');
   const recorded = new Set(selection.measured_routes.map(row => row.route));
-  for (const route of observed) assert.ok(recorded.has(route), `${route}: observation omitted from selection`);
+  // A URL already 301'd by the rescue can still be shown by Google for a while.
+  // Such a residual is not a historical winner only when it is recorded by name,
+  // every file that measured it started measuring after the rescue review, and
+  // the 301 lands on a kept, built page. Anything else must stay published.
+  const residuals = new Map((selection.post_retirement_residuals || []).map(row => [row.route, row]));
+  for (const [route, row] of residuals) {
+    // It may age out of the rolling GSC window; a new file measuring it must be reviewed.
+    assert.equal(recorded.has(route), false, `${route}: both a winner and a residual`);
+    for (const file of observed.get(route) || []) assert.ok(row.sources.includes(file), `${route}: ${file} measured it but is not a recorded source`);
+    for (const file of row.sources) {
+      const start = JSON.parse(fs.readFileSync(file)).start_date;
+      assert.match(String(start), /^\d{4}-\d{2}-\d{2}$/, `${file}: no measurement window, so ${route} cannot be shown to be post-retirement`);
+      assert.ok(start > selection.reviewed_on, `${route}: ${file} measured from ${start}, before the ${selection.reviewed_on} review`);
+    }
+    assert.equal(isRetiredRoute(route), true, `${route}: residual is not retired`);
+    const res = spryRescueResponse(new Request(HOST + route));
+    assert.equal(res?.status, 301, `${route}: residual is not redirected`);
+    const target = new URL(res.headers.get('location'));
+    assert.equal(target.origin + target.pathname, HOST + row.redirects_to, `${route}: residual redirects somewhere other than recorded`);
+    assert.ok(keepers.has(row.redirects_to), `${route}: residual target ${row.redirects_to} is not kept`);
+    assert.ok(fs.existsSync(fileFor(row.redirects_to)), `${route}: residual target not built`);
+  }
+  for (const route of observed.keys()) assert.ok(recorded.has(route) || residuals.has(route), `${route}: observation omitted from selection`);
 
   for (const row of selection.measured_routes) {
     assert.ok(row.sources.length > 0, `${row.route}: no evidence`);

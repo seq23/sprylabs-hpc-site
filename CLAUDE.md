@@ -8,21 +8,23 @@ This repository publishes two public hosts from one Cloudflare Pages deployment:
 
 ## Company brain
 
-Read `~/Brains/spry.md` before any work (business facts, priorities, voice, settled decisions). New business facts go to the brain via Boss OS, not into this repo or memory. Repo how-tos stay in `docs/`.
+Read `~/Brains/a-player-mode.md` (this app's facts, priorities, voice and settled decisions) and `~/Brains/spry.md` (what every Spry Labs app shares) before any work. New business facts go to the brain via Boss OS, not into this repo or memory. Repo how-tos stay in `docs/`.
 
 ## Nothing paid
 
 **Nothing paid.** No lane in this repository spends money: every model call goes through the free
 router at `$0`, and nothing on a schedule can reach a model-provider secret except the shared
-search loop (`search-loop.yml`), which gets the OpenRouter key only through the pinned engine
-and only routed through `config/llm_routing.json` (owner ruling 1 Nov 2026).
+search loop (`search-loop.yml`), which gets the OpenRouter key only through the pinned engine,
+with no model list of its own in either engine config (owner ruling 1 Nov 2026).
 
 The policy, the inventory of what used to be paid, and the named stops are in
 [`docs/cost/zero-paid-llm.md`](docs/cost/zero-paid-llm.md). It lives in code in
-`config/llm_routing.json` (`max_cost_usd: 0`, `fallback_to_paid: false`), is read by
-`scripts/lib/free_llm_router.mjs`, and is enforced by `zero-paid-llm` in `npm run validate`
-(the merge gate). A non-zero `usage.cost` on any response throws `FAIL_LOUD` and
-fails the run; no free model answering is a named stop, never a paid retry.
+`config/llm_routing.json` (`max_cost_usd: 0`, `fallback_to_paid: false`, and no model list), is
+read by `scripts/lib/free_llm_router.mjs`, and is enforced by `zero-paid-llm` in `npm run validate`
+(the merge gate). Which models run is the model plan (boss-os `src/shared/models/chains.json`),
+read through the shared reader `search-loop/free-reader`; never add a model list here. A non-zero
+`usage.cost`, or an answer from a model off the plan, throws `PaidCostError` and fails the run; no
+free model answering is a named stop, never a paid retry.
 
 A paid lane runs only when a human ticks `confirm_paid` on a manual workflow dispatch.
 

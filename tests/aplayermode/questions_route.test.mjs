@@ -152,7 +152,7 @@ test('the config names the same site as the sitemap and the index, with the shar
   assert.equal(cfg.template.footer_html, FOOTER_HTML);
   for (const href of ['https://app.aplayermode.com/terms', 'https://app.aplayermode.com/privacy', '/disclaimer/']) assert.ok(FOOTER_HTML.includes(`href="${href}"`), href);
   assert.ok(cfg.protected_paths.includes('aplayermode/index.html') && cfg.protected_paths.includes('aplayermode/pages'), 'the engine never edits hand-built pages');
-  assert.equal(cfg.llm.routing_file, 'config/llm_routing.json');
+  assert.equal(cfg.llm?.routing_file, undefined, 'models come from the model plan, never a list the config points at');
   assert.ok(cfg.seeds.length === 5 && cfg.product.facts.length > 0);
 });
 

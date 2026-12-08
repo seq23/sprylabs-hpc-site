@@ -26,7 +26,8 @@
  * measurement, not an absent one, and it must not pass quietly.
  *
  * Cost policy (owner, 11 Oct 2026: "nothing should be paid"): knowledge mode
- * asks only the $0/$0 models in config/llm_routing.json via the free router;
+ * asks only the model plan's $0 lanes (boss-os chains.json, kind 3) via the free
+ * router;
  * grounded mode is billed per request by the web plugin whatever the model, so
  * it refuses with DISABLED_BY_OWNER_POLICY unless CONFIRM_PAID=true (set only by
  * a workflow_dispatch with confirm_paid: true). The Gemini path is removed.
@@ -36,7 +37,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { WEB_PLUGIN as webPlugin, citationUrls } from './lib/openrouter_web_citations.mjs';
-import { freeChat, paidLaneAllowed, paidLaneStopMessage, DISABLED_STATE, loadRouting } from './lib/free_llm_router.mjs';
+import { freeChat, keyInfo, paidLaneAllowed, paidLaneStopMessage, DISABLED_STATE } from './lib/free_llm_router.mjs';
 
 const ROOT = process.cwd();
 const argv = process.argv.slice(2);
@@ -86,8 +87,7 @@ if (!queries.length) { console.error('citation probe: no queries found'); proces
 
 const orKey = process.env.OPENROUTER_API_KEY || '';
 const PROVIDER = 'openrouter';
-// Knowledge mode: the free router decides the model, from config/llm_routing.json.
-const OR_MODELS = loadRouting(ROOT).free_models.map((m) => m.id);
+// Knowledge mode: the free router decides the model, from the model plan.
 
 // Free models are heavily shared and some hang. A timed-out model is recorded as
 // an error against that model, not as an absence of citations.
@@ -129,14 +129,12 @@ async function askOpenRouterGrounded(query, model) {
 
 // Knowledge (FREE). Every call goes through the free router; no paid fallback.
 let routerStop = null;
-let keyLabelPrinted = false;
 let lastKeyLabel = null;
 async function askFree(query) {
-  const r = await freeChat({ messages: [{ role: 'user', content: query }], maxTokens: 1200, timeoutMs: REQUEST_TIMEOUT_MS, apiKey: orKey });
-  if (!keyLabelPrinted) { keyLabelPrinted = true; console.log(`  [free-router] key_label ${JSON.stringify(r.key_label)}`); lastKeyLabel = r.key_label; }
-  for (const a of r.attempts) console.log(`  [free-router] ${a.model} -> ${a.status}${a.elapsed_ms != null ? ` after ${a.elapsed_ms}ms` : ''}${a.error ? ` (${a.error.slice(0, 80)})` : ''}`);
+  const r = await freeChat({ messages: [{ role: 'user', content: query }], maxTokens: 1200, timeoutMs: REQUEST_TIMEOUT_MS });
+  for (const a of r.attempts) console.log(`  [free-router] ${a.lane} ${a.model || ''} -> ${String(a.status).slice(0, 80)}`);
   if (!r.ok) { routerStop = r; return { ok: false, error: `${r.stop}: ${r.reason}`, stop: r.stop }; }
-  return { ok: true, answer: r.answer, uris: [], model: r.model };
+  return { ok: true, answer: r.answer, uris: [], model: r.model, lane: r.lane };
 }
 
 const now = new Date().toISOString();
@@ -156,14 +154,17 @@ if (GROUNDED && !paidLaneAllowed(process.env.CONFIRM_PAID)) {
   console.log(msg);
   process.exit(0);
 }
-if (!orKey || DRY) {
+// Knowledge mode needs no OpenRouter key of its own: the free reader uses whichever $0
+// lane has a key, and with none it returns FREE_MODEL_KEY_MISSING (recorded below).
+if ((GROUNDED && !orKey) || DRY) {
   // Named stop, recorded rather than only printed.
-  const reason = DRY ? 'dry_run' : 'OPENROUTER_API_KEY is not set; free routing needs an enabled key with a $0 limit';
+  const reason = DRY ? 'dry_run' : 'OPENROUTER_API_KEY is not set; the grounded lane needs it';
   recordSkip(reason, DRY ? 'DRY_RUN' : 'NAMED_STOP_CREDENTIAL_REFUSED');
   console.log(`citation probe: SKIPPED (named) - ${reason}; mode=${MODE}; ${queries.length} queries ready, owned domains: ${OWNED.join(', ')}`);
   process.exit(0);
 }
 
+if (orKey) { lastKeyLabel = await keyInfo(orKey); console.log(`  [free-router] key_label ${JSON.stringify(lastKeyLabel)}`); }
 const observations = [];
 // Grounded mode (paid, confirm_paid only) bills per search; one model keeps it
 // in cents. Knowledge mode is one free-router call per query.
@@ -175,7 +176,12 @@ for (const q of queries) {
   let r;
   try {
     r = GROUNDED ? await askOpenRouterGrounded(q, engineModel) : await askFree(q);
-  } catch (e) { r = { ok: false, error: String(e.message || e) }; }
+  } catch (e) {
+    // A reported cost, or an answer from a model off the plan, is a policy breach: it
+    // fails the run loudly, never a provider error the loop walks past.
+    if (e?.code === 'PAID_COST_REPORTED') throw e;
+    r = { ok: false, error: String(e.message || e) };
+  }
   if (!r.ok && r.stop) break;
   if (!r.ok) {
     observations.push({ query: q, engine: `${PROVIDER}:${engineModel}`, mode: MODE, observed_at: now, status: 'provider_error', error: r.error });
@@ -190,6 +196,8 @@ for (const q of queries) {
   const named = OWNED.filter((o) => answerLower.includes(o) || answerLower.includes(o.split('.')[0]));
   observations.push({
     query: q, engine: `${PROVIDER}:${r.model || engineModel}`, mode: MODE, observed_at: now,
+    // The model plan lane that answered (knowledge mode); null for the grounded lane.
+    lane: r.lane ?? null,
     status: 'observed', cost_usd: GROUNDED ? null : 0,
     cited_domains: domains,
     cited_ours: ours,
@@ -220,10 +228,14 @@ const errored = observations.filter((o) => o.status === 'provider_error').length
 // observations, and with none the rate is null and the run is marked
 // NOT_MEASURED rather than zero.
 const answered = observations.filter((o) => o.status === 'observed').length;
+// Each plan lane and model that answered this run: the receipt that the probe read
+// through the model plan, not just that a workflow or key exists.
+const answeredBy = [...new Map(observations.filter((o) => o.status === 'observed' && o.lane)
+  .map((o) => [`${o.lane} ${o.engine}`, { lane: o.lane, model: o.engine.slice(PROVIDER.length + 1) }])).values()];
 prior.latest_summary = {
   run_at: now, provider: PROVIDER, engines, mode: MODE,
   queries: queries.length, observations: observations.length,
-  answered, self_cited: cited, errored,
+  answered, self_cited: cited, errored, answered_by: answeredBy,
   measurement_state: answered ? 'MEASURED' : 'NOT_MEASURED',
   _mode_note: GROUNDED
     ? 'grounded: counted when the answer was built from one of our pages'
@@ -244,5 +256,5 @@ if (!answered && routerStop) {
   console.log(`citation probe: NAMED STOP ${routerStop.stop} - ${routerStop.reason}. Nothing generated, $0 spent.`);
   process.exit(0);
 }
-if (!GROUNDED) console.log(`citation probe RECEIPT: free router, ${answered} answered, models used: ${[...new Set(observations.filter((o) => o.status === 'observed').map((o) => o.engine))].join(', ')}, cost_usd=0, key_label=${JSON.stringify(lastKeyLabel)}`);
+if (!GROUNDED) console.log(`citation probe RECEIPT: free router, ${answered} answered, plan lanes and models: ${answeredBy.map((a) => `${a.lane} ${a.model}`).join(', ')}, cost_usd=0, key_label=${JSON.stringify(lastKeyLabel)}`);
 process.exit(answered ? 0 : 1);
