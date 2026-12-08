@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-08T01:31:28.875Z",
-  "state": "slow",
-  "published": 10,
+  "generated_at": "2026-12-08T23:20:36.840Z",
+  "state": "running",
+  "published": 20,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
-  "pace": 3,
+  "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 290,
+  "ai_bot_hits": 320,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -38,21 +38,41 @@
       "strengthen": "https://aplayermode.com/questions/how-to-share-mental-load-with-partner/",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-12-07"
+    },
+    {
+      "query": "how to help mental load",
+      "strengthen": "https://aplayermode.com/questions/how-to-reduce-mental-load-at-home/",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "how to share the mental load with your spouse",
+      "strengthen": "https://aplayermode.com/questions/how-to-share-mental-load-with-partner/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "how to create a life operating system",
+      "strengthen": "https://aplayermode.com/questions/how-to-build-a-life-operating-system/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "ai chief of staff app",
+      "strengthen": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
     }
   ],
   "cap": {
     "max_live_pages": 28,
-    "live": 10,
-    "room": 18,
+    "live": 20,
+    "room": 8,
     "why": "up from 25 to 28: Google impressions 563 in the last 28 days beat 171 in the 28 before"
   },
   "notes": [
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 25 to 28: Google impressions 563 in the last 28 days beat 171 in the 28 before",
-    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run) (openrouter_free:nemotron-3-ultra-550b-a55b:free:empty, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
-    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 2 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-06"
+    "BUILD distinct gate: 4 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "reshape: /questions/how-to-reduce-mental-load-at-home/ re-rendered (lead)"
   ],
   "lanes": {
     "ratio": {
@@ -60,13 +80,13 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 7,
+      "pages": 8,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 3,
+      "pages": 12,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
@@ -129,5 +149,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47956684953"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/48178256997"
 }
