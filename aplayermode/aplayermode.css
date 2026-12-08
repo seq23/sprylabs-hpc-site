@@ -514,7 +514,8 @@ html, body { overflow-x: clip; }
 .coach-copy h1 { max-width: 15ch; overflow-wrap: anywhere; min-width: 0; }
 .coach-visual { display: flex; flex-direction: column; gap: var(--apm-space-md); min-width: 0; }
 .coach-photo-frame { margin: 0; border-radius: var(--apm-radius-xl); overflow: hidden; border: 1px solid var(--apm-line); background: var(--apm-surface); box-shadow: 0 12px 32px color-mix(in srgb, var(--apm-shadow) 12%, transparent); }
-.coach-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 22%; }
+.coach-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center center; }
+.coach-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid var(--apm-brass); background: var(--apm-surface-muted); }
 .call-card-attached { max-width: none; width: 100%; }
 .hero-roles-band { margin-top: var(--apm-space-xxl); padding-top: var(--apm-space-xl); border-top: 1px solid var(--apm-line); }
 .hero-roles-head { display: grid; gap: var(--apm-space-sm); grid-template-columns: minmax(0, 1fr); align-items: end; margin-bottom: var(--apm-space-md); }
