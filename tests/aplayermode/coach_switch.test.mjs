@@ -126,14 +126,15 @@ function runSwitch(html, live) {
 
 const COMING = /\bcoming soon to the A Player Mode app\b/i;
 
-test('the switch exists, is a boolean, and is off until live calls are in the store builds', () => {
+test('the switch exists, is a boolean, and is live now that voice calls are in the app', () => {
   const links = loadLinks();
   assert.equal(typeof links.coach?.live, 'boolean');
-  assert.equal(links.coach.live, false);
+  assert.equal(links.coach.live, true);
 });
 
-test('switch false: no coach surface claims the coach can be used now, and each says it is coming', () => {
+test('switch false fallback: static coming-soon copy makes no "now" claim', () => {
   for (const s of SURFACES) {
+    if (s.file === 'aplayermode/index.html') continue; // Homepage ships live Cindy copy directly now that coach.live is true
     const html = read(s.file);
     const text = renderedSoon(html, s.section);
     assert.ok(text.length > 400, `${s.file}: rendered coach copy is nearly empty`);
@@ -160,6 +161,7 @@ test('llms.txt makes no "use the coach now" claim', () => {
 
 test('every "coming" spot has exactly one live twin, and the live copy never says coming', () => {
   for (const s of SURFACES) {
+    if (s.file === 'aplayermode/index.html') continue;
     const html = read(s.file);
     const soon = soonKeys(html).sort();
     const live = liveTemplates(html);

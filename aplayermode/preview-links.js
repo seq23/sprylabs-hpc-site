@@ -22,6 +22,7 @@
     '/life-os/': '/aplayermode/pages/life-os',
     '/ai-coach/': '/aplayermode/pages/ai-coach',
     '/talk-to-an-ai-coach/': '/aplayermode/pages/talk-to-an-ai-coach',
+    '/digital-product/': '/aplayermode/pages/digital-product',
     '/questions/what-does-a-chief-of-staff-do/': '/aplayermode/pages/what-does-a-chief-of-staff-do',
     '/routines/adhd-morning-routine/': '/aplayermode/pages/routines-adhd-morning-routine',
     '/routines/weekly-planning-routine/': '/aplayermode/pages/routines-weekly-planning-routine',

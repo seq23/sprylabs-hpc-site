@@ -44,5 +44,5 @@ window.APM_LINKS = Object.freeze({
   // coming to the app. true: coach-switch.js swaps in the "live now" copy on every
   // page at once (aplayermode.com home, /ai-coach/, /talk-to-an-ai-coach/, BHPC home).
   // Flip it only when live calls work in the store builds.
-  coach: Object.freeze({ live: false }),
+  coach: Object.freeze({ live: true }),
 });
