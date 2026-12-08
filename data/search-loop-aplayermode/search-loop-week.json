@@ -1,12 +1,12 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-06T20:14:37.217Z",
-  "state": "running",
-  "published": 3,
+  "generated_at": "2026-12-08T01:31:28.875Z",
+  "state": "slow",
+  "published": 10,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
-  "pace": 10,
+  "pace": 3,
   "ai_visitors": 0,
   "ai_bot_hits": 290,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
@@ -20,28 +20,53 @@
       "strengthen": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "at": "2026-12-05"
+    },
+    {
+      "query": "daily routine app free for android",
+      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-07"
+    },
+    {
+      "query": "daily routine app free iphone",
+      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-07"
+    },
+    {
+      "query": "how to share mental load",
+      "strengthen": "https://aplayermode.com/questions/how-to-share-mental-load-with-partner/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-07"
     }
   ],
   "cap": {
-    "max_live_pages": 25,
-    "live": 3,
-    "room": 22,
-    "why": "up from 22 to 25: Google impressions 414 in the last 28 days beat 117 in the 28 before"
+    "max_live_pages": 28,
+    "live": 10,
+    "room": 18,
+    "why": "up from 25 to 28: Google impressions 563 in the last 28 days beat 171 in the 28 before"
   },
-  "notes": [],
+  "notes": [
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: up from 25 to 28: Google impressions 563 in the last 28 days beat 171 in the 28 before",
+    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run) (openrouter_free:nemotron-3-ultra-550b-a55b:free:empty, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 2 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-06"
+  ],
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
     "can_be_one": {
-      "pages": 1,
+      "pages": 7,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 2,
+      "pages": 3,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
@@ -66,10 +91,13 @@
     "could_not_tell": 0
   },
   "comparison": {
-    "pulled": "ok: 0 row(s)",
-    "candidates": 0,
-    "confirmed": 0,
-    "queued": []
+    "pulled": "ok: 3 row(s)",
+    "candidates": 2,
+    "confirmed": 2,
+    "queued": [
+      "ai personal assistant vs human",
+      "akiflow alternative"
+    ]
   },
   "seeds": {
     "configured": 5,
@@ -85,7 +113,7 @@
     "queued": [
       {
         "query": "ai life coach app for goals and accountability",
-        "reason": "dropped by the page gate, tried again later: off-audience: This specific query format and constraints mismatch"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "app that turns big goals into a daily plan",
@@ -101,5 +129,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47691765577"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/47956684953"
 }

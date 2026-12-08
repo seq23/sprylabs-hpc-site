@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "aplayermode.com",
-  "week": "2026-W49",
-  "generated_at": "2026-12-01T01:03:30.631Z",
+  "week": "2026-W50",
+  "generated_at": "2026-12-08T01:31:28.875Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,15 +19,15 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
@@ -38,40 +38,43 @@
     }
   },
   "sources": {
-    "search_console": "ok: 36 rows",
-    "comparison_pull": "ok: 0 row(s)",
+    "search_console": "ok: 58 rows",
+    "comparison_pull": "ok: 3 row(s)",
     "bing_webmaster": "ok: 2 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 25 of 150 (free model)",
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 57 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
     "planned": 161,
-    "asked": 40,
+    "asked": 77,
     "topics": 10,
     "topics_asked": 10,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 161 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 161 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
-    "pulled": "ok: 0 row(s)",
-    "candidates": 0,
-    "confirmed": 0,
-    "queued": []
+    "pulled": "ok: 3 row(s)",
+    "candidates": 2,
+    "confirmed": 2,
+    "queued": [
+      "ai personal assistant vs human",
+      "akiflow alternative"
+    ]
   },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 7,
-    "striking": 18,
+    "can_be_one": 10,
+    "striking": 47,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -80,10 +83,10 @@
     }
   },
   "counts": {
-    "candidates": 319,
-    "targets": 25,
-    "strengthen_candidates": 12,
-    "dropped_shared_audience": 4
+    "candidates": 185,
+    "targets": 57,
+    "strengthen_candidates": 13,
+    "dropped_shared_audience": 2
   },
   "seeds_given": {
     "configured": 5,
