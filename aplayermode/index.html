@@ -122,7 +122,7 @@
     },
     {
      "@type": "Offer",
-     "name": "Autopilot (includes Cindy Mercer AI Voice Coach)",
+     "name": "Autopilot (includes Cindy Mercer AI Voice Coach, 15 min/mo)",
      "price": "79.99",
      "priceCurrency": "USD",
      "url": "https://app.aplayermode.com",
@@ -130,6 +130,36 @@
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
       "price": "79.99",
+      "priceCurrency": "USD",
+      "billingDuration": "P1M",
+      "unitText": "MONTH"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Virtual AI Coach (Cindy Mercer, 60 min/mo)",
+     "price": "99.99",
+     "priceCurrency": "USD",
+     "url": "https://app.aplayermode.com",
+     "availability": "https://schema.org/InStock",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "99.99",
+      "priceCurrency": "USD",
+      "billingDuration": "P1M",
+      "unitText": "MONTH"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Autopilot + Virtual AI Coach Bundle (Cindy Mercer, 60 min/mo)",
+     "price": "149.99",
+     "priceCurrency": "USD",
+     "url": "https://app.aplayermode.com",
+     "availability": "https://schema.org/InStock",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "149.99",
       "priceCurrency": "USD",
       "billingDuration": "P1M",
       "unitText": "MONTH"
@@ -146,7 +176,7 @@
    },
    "mainEntity": [
     {"@type": "Question", "name": "What happens to my voice on a call with Cindy Mercer?", "acceptedAnswer": {"@type": "Answer", "text": "A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so Cindy can hear you and answer. We never sell it or use it for ads. Details are in the Privacy Policy."}},
-    {"@type": "Question", "name": "How many live voice minutes are included?", "acceptedAnswer": {"@type": "Answer", "text": "Autopilot ($79.99/month or $799.99/year) includes live voice coaching with Cindy Mercer: 15 live voice minutes a month, up to 10 minutes a call, and up to 10 voice notes a day. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month."}},
+    {"@type": "Question", "name": "How many live voice minutes are included?", "acceptedAnswer": {"@type": "Answer", "text": "Autopilot ($79.99/month or $799.99/year) includes Cindy Mercer with 15 live voice minutes a month (up to 10 minutes a call) and 10 voice notes a day. Virtual AI Coach ($99.99/month or $899.99/year) and Autopilot + Virtual AI Coach ($149.99/month or $749.99 every 6 months) include Cindy Mercer with 60 live voice minutes a month (up to 15 minutes a call) and 25 voice notes a day. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month."}},
     {"@type": "Question", "name": "Want something you can plug directly into ChatGPT, Claude, or Gemini instead of an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Get the one-time $49 Billionaire High Performance Coach OS digital product, which installs the same five executive roles into the AI you already use."}},
     {"@type": "Question", "name": "Where can I download A Player Mode?", "acceptedAnswer": {"@type": "Answer", "text": "A Player Mode is live on Google Play and as a web app in any browser right now. The iPhone App Store version is awaiting approval."}},
     {"@type": "Question", "name": "Can I cancel any time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cancel any time from Settings -> Manage subscription in the app. Cancelling stops the next renewal; you keep access until the end of the period you paid for."}},
@@ -196,14 +226,13 @@
         <p class="coach-status is-live"><b>Live now in the A Player Mode app.</b> Tap Start to talk it through with Cindy Mercer, backed by all five executive roles.</p>
         <div class="btn-row hero-ctas">
           <a class="btn btn-primary" href="https://app.aplayermode.com/join" rel="noopener"><span data-join-founding>Join Founding 100 &mdash; <span data-price="founding100.monthly">$9.99</span>/mo</span><span data-join-standard hidden>Start A Player Mode &mdash; <span data-price="introductory.monthly">$9.99</span>/mo</span></a>
-          <a class="btn btn-ghost" href="#plans">See all 3 plans</a>
+          <a class="btn btn-ghost" href="#plans">See all 5 plans</a>
         </div>
         <div class="btn-row coach-get" data-coach-get>
           <span class="store-btn is-soon" data-link="stores.googlePlay" aria-disabled="true"><span>Google Play</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Get it on Google Play</span></span>
           <span class="store-btn is-soon" data-link="stores.appStore" aria-disabled="true"><span>App Store</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Download on the App Store</span></span>
-          <span class="store-btn is-soon" data-link="beta.webApp" aria-disabled="true"><span>Open the web app</span><span class="sub" data-soon-label>Available soon</span><span class="sub" data-live-label hidden>Works in any browser</span></span>
         </div>
-        <p class="small muted">Founding 100 locks in $9.99/mo while subscribed &middot; Cancel any time in the app.</p>
+        <p class="small muted">On iPhone while Apple reviews? <a class="text-link" href="https://app.aplayermode.com" rel="noopener">Use the browser version &rarr;</a></p>
       </div>
       <div class="coach-visual">
         <figure class="coach-photo-frame">
@@ -289,12 +318,12 @@
   </div>
 </section>
 
-<!-- 5. ONE UNIFIED PRICING SECTION (ALL 3 LIVE APP PLANS) -->
+<!-- 5. ONE UNIFIED PRICING SECTION (ALL 5 LIVE APP PLANS) -->
 <section class="section" id="plans">
   <div class="wrap">
     <p class="kicker">Pricing</p>
     <h2>Simple, honest plans</h2>
-    <p class="small muted">Start with all five executive roles from $9.99/month, or step up to Autopilot for live voice coaching with Cindy Mercer. No long-term contracts.</p>
+    <p class="small muted">Start with all five executive roles from $9.99/month, or step up for live voice coaching with Cindy Mercer (15 or 60 live minutes/month). No long-term contracts.</p>
     <div class="coach-prices">
       <div class="card" id="founding-100">
         <h3>Executive Roundtable</h3>
@@ -323,14 +352,38 @@
         <p class="price"><span data-price="autopilot.monthly">$79.99</span><span class="small muted">/month</span></p>
         <p class="small muted">or <span data-price="autopilot.annual">$799.99</span>/year (2 months free).</p>
         <ul>
-          <li>Everything in Executive Suite</li>
-          <li><b>Live voice calls with Cindy Mercer:</b> 15 live minutes/month (up to 10 min/call)</li>
+          <li>Everything in Executive Suite + multi-account Autopilot</li>
+          <li><b>Cindy Mercer live voice:</b> 15 live minutes/month (up to 10 min/call)</li>
           <li>Up to 10 voice notes/day + unlimited text coaching</li>
         </ul>
         <p class="card-cta"><a class="btn btn-primary" href="https://app.aplayermode.com" rel="noopener">Start Autopilot</a></p>
       </div>
     </div>
-    <p class="small muted">Plans renew until you cancel. Cancel any time from Settings &rarr; Manage subscription in the app; you keep access until the end of the period you paid for.</p>
+    <div class="coach-prices coach-prices-two">
+      <div class="card">
+        <h3>Virtual AI Coach &middot; Cindy Mercer</h3>
+        <p class="price">$99.99<span class="small muted">/month</span></p>
+        <p class="small muted">or $899.99/year (pay 9 months, get 12). Standalone or added to any plan.</p>
+        <ul>
+          <li><b>Cindy Mercer live voice:</b> 60 live minutes/month (up to 15 min/call)</li>
+          <li>Up to 25 voice notes/day + unlimited text coaching</li>
+          <li>More coaching voices added automatically as they launch</li>
+        </ul>
+        <p class="card-cta"><a class="btn btn-ghost" href="https://app.aplayermode.com" rel="noopener">Get Virtual AI Coach</a></p>
+      </div>
+      <div class="card card-featured">
+        <h3>Autopilot + Virtual AI Coach</h3>
+        <p class="price">$149.99<span class="small muted">/month</span></p>
+        <p class="small muted">or $749.99 every 6 months (pay 5 months, get 6).</p>
+        <ul>
+          <li>Everything in Autopilot (full 5-role OS + multi-account)</li>
+          <li><b>Cindy Mercer live voice:</b> 60 live minutes/month (up to 15 min/call)</li>
+          <li>Up to 25 voice notes/day &mdash; $29.99/mo less than buying both</li>
+        </ul>
+        <p class="card-cta"><a class="btn btn-primary" href="https://app.aplayermode.com" rel="noopener">Start Autopilot + Coach</a></p>
+      </div>
+    </div>
+    <p class="small muted">Plans renew until you cancel. Cancel any time from Settings &rarr; Manage subscription in the app; you keep access until the end of the period you paid for. Fair use: up to 300 AI requests a day per member.</p>
   </div>
 </section>
 
@@ -340,7 +393,7 @@
     <p class="kicker">FAQ</p>
     <h2>Straight answers</h2>
     <details class="faq"><summary>What happens to my voice on a call with Cindy Mercer?</summary><p>A call starts only when you tap Start. While it runs, your voice goes to ElevenLabs, the company that powers the call, so Cindy can hear you and answer. We never sell it or use it for ads. Details are in the <a href="https://app.aplayermode.com/privacy" rel="noopener">Privacy Policy</a>.</p></details>
-    <details class="faq"><summary>How many live voice minutes are included?</summary><p>Autopilot ($79.99/month or $799.99/year) includes live voice coaching with Cindy Mercer: 15 live voice minutes a month, up to 10 minutes a call, and up to 10 voice notes a day. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month. If a call drops, unused minutes return to your balance.</p></details>
+    <details class="faq"><summary>How many live voice minutes are included?</summary><p><b>Autopilot</b> ($79.99/month or $799.99/year) includes Cindy Mercer with 15 live voice minutes a month (up to 10 minutes a call) and 10 voice notes a day. <b>Virtual AI Coach</b> ($99.99/month or $899.99/year) and <b>Autopilot + Virtual AI Coach</b> ($149.99/month or $749.99 every 6 months) include Cindy Mercer with 60 live voice minutes a month (up to 15 minutes a call) and 25 voice notes a day. When live minutes run out, text and voice-note coaching continue, and live minutes reset the next billing month. If a call drops, unused minutes return to your balance.</p></details>
     <details class="faq"><summary>Want something you can plug directly into ChatGPT, Claude, or Gemini instead of an app?</summary><p>Yes. If you already live inside your own AI chat and want to run the system yourself, get the one-time <b>$49 Billionaire High Performance Coach OS</b> digital product &mdash; it installs the same five executive roles into the LLM you already use. <a href="/digital-product/">See the digital product &rarr;</a></p></details>
     <details class="faq"><summary>Where can I download A Player Mode?</summary><p>A Player Mode is live on Google Play and as a web app in any browser right now. The iPhone App Store version is awaiting Apple&rsquo;s approval, and its button switches on automatically the day it is live.</p></details>
     <details class="faq"><summary>Can I cancel any time?</summary><p>Yes. Settings &rarr; Manage subscription in the app. Cancelling stops the next renewal; you keep access until the end of the period you paid for.</p></details>
