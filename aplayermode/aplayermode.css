@@ -503,3 +503,33 @@ a.choice-cta { text-decoration: none; }
 .coach-status.is-live { background: var(--apm-success-soft); border-left-color: var(--apm-success); }
 .content-page ul.coach-roster { padding-left: 0; } .content-page ul.coach-roster li { margin: 0; }
 .coach-get { margin-top: var(--apm-space-md); }
+
+/* 7 Dec 2026 homepage redesign: editorial photo + unified 5-role band + 2 honest plans.
+   Strictly uses var(--apm-*) tokens (zero inline hex colors) and minmax(0, 1fr) tracks. */
+html, body { overflow-x: clip; }
+.coach-layout-editorial { align-items: start; }
+@media (min-width: 900px) {
+  .coach-layout-editorial { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--apm-space-xxl); }
+}
+.coach-copy h1 { max-width: 15ch; overflow-wrap: anywhere; min-width: 0; }
+.coach-visual { display: flex; flex-direction: column; gap: var(--apm-space-md); min-width: 0; }
+.coach-photo-frame { margin: 0; border-radius: var(--apm-radius-xl); overflow: hidden; border: 1px solid var(--apm-line); background: var(--apm-surface); box-shadow: 0 12px 32px color-mix(in srgb, var(--apm-shadow) 12%, transparent); }
+.coach-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 22%; }
+.call-card-attached { max-width: none; width: 100%; }
+.hero-roles-band { margin-top: var(--apm-space-xxl); padding-top: var(--apm-space-xl); border-top: 1px solid var(--apm-line); }
+.hero-roles-head { display: grid; gap: var(--apm-space-sm); grid-template-columns: minmax(0, 1fr); align-items: end; margin-bottom: var(--apm-space-md); }
+.hero-roles-head .coach-sub-h { margin-top: 0; margin-bottom: 0; }
+.hero-roles-note { margin: 0; max-width: 44ch; }
+@media (min-width: 820px) {
+  .hero-roles-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--apm-space-xl); }
+}
+.roles-grid-five { list-style: none; padding: 0; margin: var(--apm-space-md) 0; display: grid; gap: var(--apm-space-sm); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .roles-grid-five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .roles-grid-five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.roles-grid-five li { background: var(--apm-surface); border: 1px solid var(--apm-line); border-radius: var(--apm-radius-lg); padding: var(--apm-space-md); display: flex; flex-direction: column; gap: var(--apm-space-xs); min-width: 0; }
+.roles-grid-five b { font-family: var(--apm-font-display); font-size: 16px; line-height: 1.25; color: var(--apm-ink); }
+.roles-grid-five span { font-size: var(--apm-size-small); line-height: 1.45; color: var(--apm-ink-muted); }
+@media (min-width: 760px) {
+  .coach-prices-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.coach-prices .card-featured { border-color: var(--apm-brass); box-shadow: 0 8px 24px color-mix(in srgb, var(--apm-shadow) 8%, transparent); }
