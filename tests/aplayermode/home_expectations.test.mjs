@@ -22,8 +22,8 @@ test('the Product node is the $49 digital product, priced as the Gumroad listing
 });
 
 test('each expectation fails when the page drops it', () => {
-  const ldBlock = home.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)[0];
-  const graph = JSON.parse(ldBlock.replace(/^<script[^>]*>|<\/script>$/g, ''));
+  const [ldBlock, ldJson] = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const graph = JSON.parse(ldJson);
   for (const t of HOME_JSONLD_TYPES) {
     const g = { ...graph, '@graph': graph['@graph'].filter((n) => n['@type'] !== t) };
     const page = home.replace(ldBlock, `<script type="application/ld+json">${JSON.stringify(g)}</script>`);
