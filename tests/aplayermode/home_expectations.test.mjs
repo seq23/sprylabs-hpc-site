@@ -41,3 +41,8 @@ test('an empty or missing page is refused, never passed', () => {
   assert.ok(homePageFailures('').length > 0);
   assert.ok(homePageFailures(undefined).length > 0);
 });
+
+test('no expectation the live check held on 8 Dec 2026 has been dropped from the list', () => {
+  for (const t of ['Organization', 'WebSite', 'WebPage', 'SoftwareApplication', 'Product', 'FAQPage']) assert.ok(HOME_JSONLD_TYPES.includes(t), t);
+  for (const tag of ['property="og:image" content="https://aplayermode.com/aplayermode/img/og.png"', 'property="og:image:width" content="1200"', 'property="og:description"', 'name="twitter:title"']) assert.ok(HOME_META_TAGS.includes(tag), tag);
+});
