@@ -8,8 +8,12 @@
  * right content type (robots.txt, sitemap.xml, llms.txt, site.webmanifest,
  * apple-touch-icon.png, favicon.ico, the og image); a page without its JSON-LD
  * @graph, og/twitter tags or the aplayermode.com Clarity project; and any other
- * path that stops 301-ing to /. The repo-side twin is validate_aplayermode_landing.
+ * path that stops 301-ing to /. What the home page must declare is one list,
+ * scripts/lib/aplayermode_home_expectations.mjs, also run on the committed page by
+ * tests/aplayermode/home_expectations.test.mjs.
  */
+import { homePageFailures } from '../lib/aplayermode_home_expectations.mjs';
+
 const HOST = process.env.APM_LIVE_HOST || 'https://aplayermode.com';
 const LABEL = '[check:aplayermode-live]';
 const failures = [];
@@ -45,14 +49,7 @@ const html = await page.text();
 checked += 1;
 if (page.status !== 200) fail(`/ answered ${page.status}`);
 if (/noindex/i.test(page.headers.get('x-robots-tag') || '')) fail(`/ sends X-Robots-Tag: ${page.headers.get('x-robots-tag')}`);
-if (!/<meta name="robots" content="index, follow">/.test(html) || /<meta[^>]*noindex/i.test(html)) fail('/ is not index, follow');
-const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-let types = [];
-try { types = JSON.parse(ld[1])['@graph'].map((n) => n['@type']); } catch { fail('/ has no parseable JSON-LD @graph'); }
-for (const t of ['Organization', 'WebSite', 'WebPage', 'SoftwareApplication', 'Product', 'FAQPage']) if (!types.includes(t)) fail(`/ JSON-LD lacks ${t}`);
-for (const tag of ['property="og:description"', 'property="og:type" content="website"', 'property="og:site_name" content="A Player Mode"', 'name="twitter:title"', 'name="twitter:description"', 'property="og:image" content="https://aplayermode.com/aplayermode/img/og.png"', 'property="og:image:width" content="1200"']) if (!html.includes(tag)) fail(`/ lacks <meta ${tag}>`);
-if (!html.includes('"aplayermode.com":"yvtytxiv27"')) fail('/ Clarity loader does not resolve on aplayermode.com (yvtytxiv27)');
-if (!/data-definition>A Player Mode is /.test(html)) fail('/ lacks the "A Player Mode is ..." definition');
+for (const f of homePageFailures(html)) fail(f);
 for (const p of ['/download', '/guides/', '/sitemap-bhpc.xml', '/llms-full.txt']) {
   const r = await get(p); checked += 1;
   if (r.status !== 301 || r.headers.get('location') !== `${HOST}/`) fail(`${p} must 301 to ${HOST}/, got ${r.status} ${r.headers.get('location')}`);
@@ -76,7 +73,6 @@ for (const p of [`/no-such-page-${Date.now().toString(36)}/`, '/about.html', '/a
   else if (!/<link rel="canonical" href="https:\/\/aplayermode\.com\/about\/">/.test(t) || !/Spry Labs/.test(t)) fail('/about/ is not the About page (canonical + the publisher Spry Labs)');
   const bare = await get('/about'); checked += 1;
   if (bare.status !== 301 || bare.headers.get('location') !== `${HOST}/about/`) fail(`/about must 301 to ${HOST}/about/, got ${bare.status} ${bare.headers.get('location')}`);
-  if (!/href="\/about\/"/.test(html)) fail('/ does not link the About page');
 }
 // Kindle book companions: the URL printed in the book, its bare form and the utm-tagged form all answer the page.
 for (const p of ['/amazon/executive-dysfunction/', '/amazon/executive-dysfunction', '/amazon/executive-dysfunction/?utm_source=kindle&utm_medium=book&utm_campaign=executive-dysfunction']) {
