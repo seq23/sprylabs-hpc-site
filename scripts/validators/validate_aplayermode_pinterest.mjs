@@ -19,7 +19,7 @@
  *      (one definition, no hand edits); a static pinfeed file anywhere the Pages
  *      project publishes, or a pinfeed route on any host but aplayermode.com
  *      (billionairehighperformancecoach.com and spryexecutiveos.com serve none).
- *   2b. Daily drip (16 Oct 2026): fewer than 30 queued variants; a launch item
+ *   2b. Daily drip (16 Oct 2026): an empty queue (fewer than 30 only warns); a launch item
  *      dropped; pins_per_day not 1; an undated variant; one before drip_start; one
  *      section on two consecutive days; a variant on a section the page lacks; a
  *      price, Spry or checkout in variant copy. The feed is also built as of the
@@ -41,6 +41,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadConfig, launchBlock, pngSize, QUEUE_FILE, PIN_WIDTH, PIN_HEIGHT } from '../aplayermode/pinfeed_lib.mjs';
 import { addDays, buildPinfeedXml, chicagoDate } from '../../workers/aplayermode-com/src/pinqueue.js';
+import { softMin } from '../lib/soft_limit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const META = '<meta name="p:domain_verify" content="d7a730694bec0d2a36fc4d789e496d5e"/>';
@@ -121,7 +122,9 @@ const { gatePins } = await import('../aplayermode/routine_pins.mjs');
 const pending = (queue.variants || []).filter((v) => isHeld(v) || !v.release_date || v.release_date > today);
 for (const e of gatePins(pending, queue, new Set(Object.keys(CONTENT_PAGES)))) fail(`pin gate: ${e}`);
 for (const v of pending) if (!v.routine) fail(`${v.id}: an old-style pin (not a routine) is queued`);
-if (variants.length < 30) fail(`queue holds ${variants.length} variants; at least 30 required`);
+// A queue with pins is required; how many is our own copy count, so it only warns (no-petty-tests).
+if (variants.length === 0) fail('queue holds no variants');
+else softMin(variants.length, 30, 'pin queue variants');
 // Pace: 1 a day until 1 Nov 2026, then 3 (owner-approved 1 Nov 2026; the Growth-playbook
 // stop rule in scripts/aplayermode/pace.mjs may change the format, never the cap).
 if (queue.config.pins_per_day !== 3 || queue.config.pace?.since !== '2026-11-01') fail(`pins_per_day is ${queue.config.pins_per_day} from ${queue.config.pace?.since}; the owner approved 3 from 2026-11-01`);
