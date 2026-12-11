@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-10T02:27:01.297Z",
+  "generated_at": "2026-12-11T05:27:53.888Z",
   "state": "running",
   "published": 21,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 349,
+  "ai_bot_hits": 407,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -143,8 +143,7 @@
     "why": "up from 25 to 28: Google impressions 563 in the last 28 days beat 171 in the 28 before"
   },
   "notes": [
-    "BUILD distinct gate: 12 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json"
+    "BUILD published 0 of quota 7: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -191,6 +190,18 @@
       "akiflow alternative"
     ]
   },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-11T05:27:53.888Z",
+    "quota": 7,
+    "reasons": [
+      {
+        "reason": "no search left to try: each was built, dropped recently or is off-language",
+        "count": 1
+      }
+    ],
+    "red": false
+  },
   "seeds": {
     "configured": 5,
     "built": [],
@@ -221,5 +232,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/48450722792"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/48715441131"
 }
