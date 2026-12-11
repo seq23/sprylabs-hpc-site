@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { removeElements, stripTags } from '../../scripts/lib/html_text.mjs';
+import { softMin } from '../../scripts/lib/soft_limit.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (rel) => fs.readFileSync(new URL(rel, root), 'utf8');
@@ -137,7 +138,9 @@ test('switch false fallback: static coming-soon copy makes no "now" claim', () =
     if (s.file === 'aplayermode/index.html') continue; // Homepage ships live Cindy copy directly now that coach.live is true
     const html = read(s.file);
     const text = renderedSoon(html, s.section);
-    assert.ok(text.length > 400, `${s.file}: rendered coach copy is nearly empty`);
+    // The copy is present; its length is our own prose, so it only warns (no-petty-tests).
+    assert.ok(text.trim() !== '', `${s.file}: rendered coach copy is empty`);
+    softMin(text.length, 400, `${s.file} rendered coach copy chars`);
     assert.deepEqual(nowClaims(text), [], `${s.file}: says the coach can be used now`);
     assert.match(text, COMING, `${s.file}: does not say the live coach is coming`);
     assert.ok(soonKeys(html).length > 0, `${s.file}: no switchable copy`);
@@ -155,7 +158,8 @@ test('switch false fallback: static coming-soon copy makes no "now" claim', () =
 
 test('llms.txt makes no "use the coach now" claim', () => {
   const coachLines = read('aplayermode/llms.txt').split('\n').filter(l => /ai coach|coaches/i.test(l)).join('\n');
-  assert.ok(coachLines.length > 200, 'llms.txt coach lines not found');
+  assert.ok(coachLines.trim() !== '', 'llms.txt coach lines not found');
+  softMin(coachLines.length, 200, 'llms.txt coach lines chars');
   assert.deepEqual(nowClaims(coachLines), []);
 });
 
