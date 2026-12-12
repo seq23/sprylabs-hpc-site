@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT_PAGES, QUESTION_SLUG_RE } from '../../workers/aplayermode-com/src/index.js';
 import { stripTags } from '../lib/html_text.mjs';
+import { organizationNode, ORG_ID } from '../lib/organization_node.cjs';
 
 export const OUT = 'aplayermode/questions/index.html';
 const ORIGIN = 'https://aplayermode.com';
@@ -64,7 +65,8 @@ export function render(entries) {
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: TITLE, description: DESCRIPTION, inLanguage: 'en', isPartOf: { '@id': `${ORIGIN}/#website` },
+      organizationNode(),
+      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: TITLE, description: DESCRIPTION, inLanguage: 'en', isPartOf: { '@id': `${ORIGIN}/#website` }, publisher: { '@id': ORG_ID },
         mainEntity: { '@type': 'ItemList', numberOfItems: entries.length, itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}${e.route}`, name: e.h1 })) } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'A Player Mode', item: `${ORIGIN}/` },
