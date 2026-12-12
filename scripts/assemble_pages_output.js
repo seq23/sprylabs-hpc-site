@@ -27,6 +27,21 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, '.pages-output');
 
 const { excluded } = require('./lib/published_surface.cjs');
+const { completeOrganization, eachNode, ORG_NAME, isOrganizationNode } = require('./lib/organization_node.cjs');
+
+// Search Loop writes the article and its publisher stub. Add the current
+// entity fields to those pages at publish time, including articles already
+// generated under an older config.
+function completeQuestionPublisher(html) {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (script, open, json, close) => {
+    const graph = JSON.parse(json);
+    let changed = false;
+    eachNode(graph, (node) => {
+      if (isOrganizationNode(node) && node.name === ORG_NAME && completeOrganization(node).length) changed = true;
+    });
+    return changed ? open + JSON.stringify(graph).replace(/</g, '\\u003c') + close : script;
+  });
+}
 
 // Last deploy boundary: even a legacy generator cannot republish retired pages.
 require('./content/build_spry_rescue.cjs').build();
@@ -42,7 +57,12 @@ function copyInto(srcDir, outDir, depth) {
       copyInto(from, to, depth + 1);
     } else if (entry.isFile()) {
       if (isRetiredFile(path.relative(root, from))) continue;
-      fs.copyFileSync(from, to);
+      const relative = path.relative(root, from);
+      if (/^(?:aplayermode\/)?questions\/[a-z0-9-]+\/index\.html$/.test(relative)) {
+        fs.writeFileSync(to, completeQuestionPublisher(fs.readFileSync(from, 'utf8')));
+      } else {
+        fs.copyFileSync(from, to);
+      }
       copied += 1;
     }
   }

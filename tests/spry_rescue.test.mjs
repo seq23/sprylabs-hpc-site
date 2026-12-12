@@ -155,12 +155,20 @@ test('a new gated engine page survives the final renderer and deploy assembly', 
   const rel = fileFor(route);
   try {
     fs.mkdirSync(path.dirname(rel), {recursive:true});
-    fs.writeFileSync(rel, render({...content.guides[0], route}));
+    const stubPublisher = { '@type': 'Organization', name: 'Spry Labs', url: QUESTIONS_HOST + '/spry-labs' };
+    const engineSchema = { '@context': 'https://schema.org', '@type': 'Article', publisher: stubPublisher };
+    const html = render({...content.guides[0], route});
+    fs.writeFileSync(rel, html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(engineSchema)}</script></head>`));
     const book = JSON.parse(original);
     book.pages.push({route,rel,url:QUESTIONS_HOST+route,status:'live',query:'Fixture distinct planning question',published_at:'2026-11-04',hash:'a'.repeat(64),facts:['https://one.example/research','https://two.example/research']});
     fs.writeFileSync(bookFile, JSON.stringify(book));
     execFileSync(process.execPath, ['scripts/assemble_pages_output.js'], {stdio:'pipe'});
     assert.ok(fs.existsSync('.pages-output/'+rel));
+    const output = fs.readFileSync('.pages-output/' + rel, 'utf8');
+    const [schema] = Array.from(output.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs), ([, json]) => JSON.parse(json))
+      .filter((node) => node.publisher?.name === stubPublisher.name);
+    assert.ok(schema?.publisher.logo?.url, 'the published publisher has a logo');
+    assert.ok(schema.publisher.sameAs?.length, 'the published publisher has a profile');
     assert.ok(fs.readFileSync('.pages-output/sitemap-bhpc.xml','utf8').includes(QUESTIONS_HOST+route));
     assert.ok(!fs.readFileSync('.pages-output/sitemap-spry.xml','utf8').includes(route), 'a new engine page is listed under the sunset host');
     assert.ok(fs.readFileSync('.pages-output/knowledge-map/index.html','utf8').includes(route));
