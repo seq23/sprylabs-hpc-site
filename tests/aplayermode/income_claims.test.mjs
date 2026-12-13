@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'aplayermode');
 export const PROMISE = /\$\s?\d+(\.\d+)?\s?k\b|\b(make|earn|making|earning) \$\s?\d|six[- ]figure|seven[- ]figure|lose \d+ ?(lb|lbs|kg|pounds)|guarantee(d|s)? (results|weight|income|earnings)/i;
 
-const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
+const text = (html) => html.replace(/<script[\s\S]*?<\/script\s*>|<style[\s\S]*?<\/style\s*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
 function pages(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
