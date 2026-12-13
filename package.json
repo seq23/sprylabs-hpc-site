@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0-snapshot",
   "scripts": {
-    "build:pages-output": "node scripts/assemble_pages_output.js",
+    "build:pages-output": "node scripts/validators/validate_aplayermode_coach_offer.mjs && node scripts/assemble_pages_output.js",
     "search:targets": "node scripts/search_intelligence/build_target_query_set.mjs",
     "search:truth": "node scripts/search_intelligence/ingest_gsc_truth.mjs",
     "sitemap:lastmod:content": "node scripts/sitemap_content_lastmod.mjs && node scripts/aplayermode_sitemap_lastmod.mjs",

@@ -11,6 +11,7 @@ const CHECKS = [
   ['zero-paid-llm', 'node scripts/validators/validate_zero_paid_llm.mjs'],
   // claim safety (risk brain)
   ['claim-safety', 'node scripts/validation/validate_claim_safety.mjs'],
+  ['aplayermode-coach-offer', 'node scripts/validators/validate_aplayermode_coach_offer.mjs'],
   ['safe-harbor', 'node scripts/validators/validate_safe_harbor_autopublish.mjs'],
   // deploy safety: redirects and links resolve; Pages publishes pages only
   // (canonical and sitemap checks are the central Boss OS search audit's job)
