@@ -1,32 +1,33 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W50",
+  "week": "2026-W51",
   "site": "billionairehighperformancecoach.com",
-  "generated_at": "2026-12-14T02:39:40.651Z",
+  "generated_at": "2026-12-15T08:56:02.036Z",
   "state": "running",
   "published": 0,
-  "indexed": 1,
+  "indexed": 3,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 1641,
+  "ai_bot_hits": 1463,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 70,
+  "held_by_cap": 60,
   "redirected": [],
   "cap": {
-    "max_live_pages": 41,
+    "max_live_pages": 36,
     "live": 46,
     "room": 0,
-    "why": "down from 46 to 41: Google impressions fell to 1249 in the last 28 days from 1454 in the 28 before"
+    "why": "down from 41 to 36: Google impressions fell to 834 in the last 28 days from 1585 in the 28 before"
   },
   "notes": [
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W50 (status not_read)); could not tell this run",
-    "BUILD held by the cap: 46 live engine page(s), cap 41 (down from 46 to 41: Google impressions fell to 1249 in the last 28 days from 1454 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "REFRESH: /questions/decision-paralysis-prevention-checklist-for-breaking-tasks-into/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "REFRESH: /questions/endless-task-paralysis/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 7 page(s) due, 2 checked, 0 changed"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W51 (status not_read)); could not tell this run",
+    "cap: down from 41 to 36: Google impressions fell to 834 in the last 28 days from 1585 in the 28 before",
+    "BUILD held by the cap: 46 live engine page(s), cap 36 (down from 41 to 36: Google impressions fell to 834 in the last 28 days from 1585 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 5 page(s) due, 2 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 24.3 -> 21.9 (0% of 5 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 32.4 -> 29.2 (0% of 9 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -47,8 +48,8 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 24.3,
-      "weak_top10": 32.4,
+      "unanswered": 21.9,
+      "weak_top10": 29.2,
       "demand": 10
     },
     "weight_changes": [
@@ -79,35 +80,46 @@
         "from": 36,
         "to": 32.4,
         "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W51",
+        "signal": "unanswered",
+        "from": 24.3,
+        "to": 21.9,
+        "why": "0% of 5 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W51",
+        "signal": "weak_top10",
+        "from": 32.4,
+        "to": 29.2,
+        "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W50 (status not_read)",
-    "week": "2026-W50",
+    "read": "not read: Boss OS did not read AI answers in 2026-W51 (status not_read)",
+    "week": "2026-W51",
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 6
   },
   "comparison": {
-    "pulled": "ok: 38 row(s) (6 already above position 8, left alone)",
-    "candidates": 10,
-    "confirmed": 10,
+    "pulled": "ok: 29 row(s) (4 already above position 8, left alone)",
+    "candidates": 7,
+    "confirmed": 7,
     "queued": [
       "how does blomma compare with betterup for employee coaching",
       "amb performance group alternatives",
       "second nature alternatives that include human coaching",
-      "betterup vs relate for team coaching and performance tracking",
       "ai coaching alternatives to betterup for sales teams",
-      "ai coaching vs simulation",
-      "betterup alternative",
       "betterup vs coachhub",
-      "betterup vs torch io which one shows better engagement metrics",
-      "enable leaders vs coachhub"
+      "betterup alternative",
+      "betterup vs torch io which one shows better engagement metrics"
     ]
   },
   "seeds": {
@@ -115,21 +127,21 @@
     "built": [],
     "strengthened": [],
     "answered_by": [],
-    "refused": [],
-    "queued": [
+    "refused": [
       {
         "query": "chatgpt executive coach and chief of staff prompt system playbook",
-        "reason": "on this week's list for BUILD"
+        "reason": "a sibling site with the same audience already holds this search"
       },
       {
         "query": "ai executive coach and chief of staff prompt pack for chatgpt",
-        "reason": "on this week's list for BUILD"
+        "reason": "a sibling site with the same audience already holds this search"
       },
       {
         "query": "chatgpt chief of staff prompt library and executive coaching template",
-        "reason": "on this week's list for BUILD"
+        "reason": "a sibling site with the same audience already holds this search"
       }
-    ]
+    ],
+    "queued": []
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49199808958"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49502189476"
 }
