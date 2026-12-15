@@ -101,3 +101,27 @@ jobs:
       CLOUDFLARE_WORKERS_AI_TOKEN: ${{ secrets.SEARCH_LOOP_CF_WORKERS_AI_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.SEARCH_LOOP_GEMINI_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+
+  # After the run: the report artifact must exist and be the site that ran (a skipped or wrong-site job fails here,
+  # never passes quietly). One site per run, so the expected site comes from the trigger.
+  report-check:
+    needs: [search-loop, search-loop-aplayermode]
+    if: ${{ always() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: search-loop-week
+          path: week
+      - name: The report is this site's and fresh
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SITE: ${{ inputs.site }}
+        run: |
+          site=$(EVENT="$EVENT" SCHEDULE="$SCHEDULE" INPUT_SITE="$INPUT_SITE" node --input-type=module -e "import {expectedSite} from './scripts/diagnostics/check_search_loop_week.mjs'; console.log(expectedSite({event:process.env.EVENT,schedule:process.env.SCHEDULE,inputSite:process.env.INPUT_SITE})??'')")
+          node scripts/diagnostics/check_search_loop_week.mjs week "$site"
