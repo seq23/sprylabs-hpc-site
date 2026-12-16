@@ -2,91 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-15T11:43:16.046Z",
+  "generated_at": "2026-12-16T07:11:56.810Z",
   "state": "running",
-  "published": 10,
+  "published": 9,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 243,
+  "ai_bot_hits": 223,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "accountability app for working out",
-      "strengthen": "https://aplayermode.com/questions/how-do-accountability-apps-work/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "accountability app for exercise",
-      "strengthen": "https://aplayermode.com/questions/accountability-apps-for-iphone/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "personal assistant apps for android",
-      "strengthen": "https://aplayermode.com/questions/what-is-the-best-ai-personal-assistant-app/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "personal assistant app free",
-      "strengthen": "https://aplayermode.com/questions/what-is-the-best-ai-personal-assistant-app/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "daily routine app free",
-      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
-      "matched_by": "high token overlap (0.80 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "daily routine app for students",
-      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
-      "matched_by": "same wording",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "daily routine checklist app",
-      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "ai chief of staff for families",
-      "strengthen": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "life operating system dashboard",
-      "strengthen": "https://aplayermode.com/questions/how-to-build-a-life-operating-system/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "life operating system notion",
-      "strengthen": "https://aplayermode.com/questions/how-to-build-a-life-operating-system/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "ai chief of staff tools",
-      "strengthen": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "chatgpt chief of staff",
-      "strengthen": "https://aplayermode.com/questions/what-does-a-chief-of-staff-do/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-09"
-    },
     {
       "query": "daily routine app download",
       "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
@@ -125,11 +53,7 @@
     "why": "up from 28 to 31: Google impressions 778 in the last 28 days beat 208 in the 28 before"
   },
   "notes": [
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 28 to 31: Google impressions 778 in the last 28 days beat 208 in the 28 before",
-    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 2 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "IndexNow: 8 new page(s) not live yet; submitted when they answer 200"
+    "BUILD published 0 of quota 1: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -176,6 +100,18 @@
       "akiflow alternative"
     ]
   },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-16T07:11:56.810Z",
+    "quota": 1,
+    "reasons": [
+      {
+        "reason": "no search left to try: each was built, dropped recently or is off-language",
+        "count": 1
+      }
+    ],
+    "red": false
+  },
   "seeds": {
     "configured": 5,
     "built": [],
@@ -206,5 +142,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49531964650"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49741414670"
 }
