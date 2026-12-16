@@ -2,7 +2,7 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-16T07:11:56.810Z",
+  "generated_at": "2026-12-16T22:23:21.245Z",
   "state": "running",
   "published": 9,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
@@ -53,7 +53,8 @@
     "why": "up from 28 to 31: Google impressions 778 in the last 28 days beat 208 in the 28 before"
   },
   "notes": [
-    "BUILD published 0 of quota 1: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "BUILD published 0 of quota 1: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "NAMED STOP [ZERO_PUBLISHED] aplayermode.com: 0 of quota 1 published, run 2 in a row since 2026-12-16; top drop reasons: \"no search left to try: each was built, dropped recently or is off-language\" x2. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
   ],
   "lanes": {
     "ratio": {
@@ -101,16 +102,16 @@
     ]
   },
   "zero_published": {
-    "runs": 1,
+    "runs": 2,
     "since": "2026-12-16T07:11:56.810Z",
     "quota": 1,
     "reasons": [
       {
         "reason": "no search left to try: each was built, dropped recently or is off-language",
-        "count": 1
+        "count": 2
       }
     ],
-    "red": false
+    "red": true
   },
   "seeds": {
     "configured": 5,
@@ -142,5 +143,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49741414670"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49919857867"
 }
