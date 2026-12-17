@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-16T22:23:21.245Z",
+  "generated_at": "2026-12-17T19:21:11.488Z",
   "state": "running",
   "published": 9,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 223,
+  "ai_bot_hits": 162,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -54,7 +54,7 @@
   },
   "notes": [
     "BUILD published 0 of quota 1: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "NAMED STOP [ZERO_PUBLISHED] aplayermode.com: 0 of quota 1 published, run 2 in a row since 2026-12-16; top drop reasons: \"no search left to try: each was built, dropped recently or is off-language\" x2. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
+    "NAMED STOP [ZERO_PUBLISHED] aplayermode.com: 0 of quota 1 published, run 3 in a row since 2026-12-16; top drop reasons: \"no search left to try: each was built, dropped recently or is off-language\" x3. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
   ],
   "lanes": {
     "ratio": {
@@ -102,13 +102,13 @@
     ]
   },
   "zero_published": {
-    "runs": 2,
+    "runs": 3,
     "since": "2026-12-16T07:11:56.810Z",
     "quota": 1,
     "reasons": [
       {
         "reason": "no search left to try: each was built, dropped recently or is off-language",
-        "count": 2
+        "count": 3
       }
     ],
     "red": true
@@ -143,5 +143,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/49919857867"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/50136800253"
 }
