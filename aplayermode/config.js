@@ -17,7 +17,7 @@ window.APM_LINKS = Object.freeze({
     iosTestFlight: '', // iPhone TestFlight public link.
   }),
   stores: Object.freeze({
-    appStore: '',      // Apple App Store listing (awaiting store approval).
+    appStore: 'https://apps.apple.com/us/app/a-player-mode/id6834891654',      // Apple App Store listing (awaiting store approval).
     googlePlay: 'https://play.google.com/store/apps/details?id=com.aplayermode.app', // Google Play listing (live; read from Play 4 Dec 2026).
   }),
   legal: Object.freeze({
