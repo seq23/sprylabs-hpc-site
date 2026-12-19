@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-18T19:16:38.146Z",
+  "generated_at": "2026-12-19T18:50:53.645Z",
   "state": "running",
   "published": 8,
-  "indexed": "not read: no page old enough to inspect yet (14 days)",
+  "indexed": 0,
   "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 142,
+  "ai_bot_hits": 176,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -54,7 +54,7 @@
   },
   "notes": [
     "BUILD published 0 of quota 1: 0 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "NAMED STOP [ZERO_PUBLISHED] aplayermode.com: 0 of quota 1 published, run 4 in a row since 2026-12-16; top drop reasons: \"no search left to try: each was built, dropped recently or is off-language\" x4. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
+    "NAMED STOP [ZERO_PUBLISHED] aplayermode.com: 0 of quota 1 published, run 5 in a row since 2026-12-16; top drop reasons: \"no search left to try: each was built, dropped recently or is off-language\" x5. Fix the top reason (the site config or the engine); the ledger of this run is committed and the next run retries."
   ],
   "lanes": {
     "ratio": {
@@ -69,9 +69,9 @@
     },
     "striking": {
       "pages": 21,
-      "measured": 0,
+      "measured": 1,
       "top3": 0,
-      "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
+      "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
@@ -102,13 +102,13 @@
     ]
   },
   "zero_published": {
-    "runs": 4,
+    "runs": 5,
     "since": "2026-12-16T07:11:56.810Z",
     "quota": 1,
     "reasons": [
       {
         "reason": "no search left to try: each was built, dropped recently or is off-language",
-        "count": 4
+        "count": 5
       }
     ],
     "red": true
@@ -143,5 +143,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/50369387322"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/50525949170"
 }
