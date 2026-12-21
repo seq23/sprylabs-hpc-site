@@ -1,16 +1,16 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "aplayermode.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T11:43:16.046Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T22:15:26.367Z",
   "sources": {
-    "search_console": "ok: 85 rows",
-    "comparison_pull": "ok: 4 row(s)",
-    "bing_webmaster": "ok: 2 rows",
-    "easy_wins": "ok: 1 easy win(s) in Search Console",
+    "search_console": "ok: 112 rows",
+    "comparison_pull": "ok: 5 row(s)",
+    "bing_webmaster": "ok: 4 rows",
+    "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 48 of 123 (free model)",
+    "relevance_screen": "ok: kept 54 of 131 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
@@ -27,18 +27,39 @@
         "comparison_position": 30,
         "comparison_impressions": 1,
         "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
-        "top10": "not read: outside this run's top-10 budget"
+        "neighbour": {
+          "sim": 0.5,
+          "of": "ai executive assistant pricing",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 3
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
+          ]
+        }
       },
       "scores": {
         "striking": 14,
-        "can_be_one": 0
+        "can_be_one": 33.5
       },
-      "score": 14,
+      "score": 33.5,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
         "comparison search: Search Console shows people choosing between options here (position 30, 1 impressions); built after AI answer misses, before other searches",
-        "already ranks 30 in Search Console (1 impressions)"
+        "easy-win neighbour of \"ai executive assistant pricing\" (top 2 with 1 impressions)",
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 3 answer the exact question",
+        "people search it (autocomplete or impressions)"
       ],
       "comparison": true
     },
@@ -75,7 +96,27 @@
         "words": 8,
         "question": false,
         "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "unanswered": {
+          "words": 6,
+          "covered": 0.33,
+          "parts_best_position": 5,
+          "parts_rows": 5
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "seed": {
         "query": "ai life coach app for goals and accountability",
@@ -88,14 +129,15 @@
       },
       "scores": {
         "striking": 10,
-        "can_be_one": 0
+        "can_be_one": 30
       },
-      "score": 10,
+      "score": 30,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
+        "no site page answers this 6-word question, and the site holds its parts at position 5",
+        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
       ]
     },
     {
@@ -190,17 +232,19 @@
     },
     {
       "query": "a play mode",
-      "variants": [],
+      "variants": [
+        "player mode"
+      ],
       "signals": {
         "words": 3,
         "question": false,
-        "gsc_position": 9.7,
-        "gsc_impressions": 3,
-        "gsc_page": "https://aplayermode.com/",
+        "gsc_position": 8,
+        "gsc_impressions": 34,
+        "gsc_page": "https://app.aplayermode.com/",
         "neighbour": {
           "sim": 1,
           "of": "player mode",
-          "why": "top 1 with 1 impressions"
+          "why": "top 3 with 2 impressions"
         },
         "top10": {
           "provider": "brave",
@@ -219,102 +263,255 @@
         }
       },
       "scores": {
-        "striking": 44.9,
+        "striking": 60,
         "can_be_one": 51
       },
       "score": 51,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"player mode\" (top 1 with 1 impressions)",
+        "easy-win neighbour of \"player mode\" (top 3 with 2 impressions)",
         "weak top 10 (0.15): 0 directories, 2 forums, 0 off-target national, 1 thin or old, 4 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how can i make time for a real break on packed days",
+      "query": "where to buy dysfunctional assistant",
       "variants": [],
       "signals": {
-        "words": 12,
+        "words": 5,
         "question": true,
         "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/routines/time-blocking-for-busy-days/",
+        "gsc_impressions": 2,
+        "gsc_page": "https://aplayermode.com/amazon/executive-dysfunction/",
         "unanswered": {
-          "words": 6,
-          "covered": 0.4,
-          "parts_best_position": 9,
-          "parts_rows": 1
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 6,
+          "parts_rows": 2
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.15,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 0,
             "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 57.2,
-        "can_be_one": 40
+        "striking": 59.5,
+        "can_be_one": 46
       },
-      "score": 57.2,
+      "score": 59.5,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 40 too (taken by the striking lane's turn)"
+        "already ranks 9 in Search Console (2 impressions)",
+        "can-be-#1 score 46 too (taken by the striking lane's turn)"
       ]
     },
     {
-      "query": "people mode",
+      "query": "ai life coach app free",
       "variants": [],
       "signals": {
-        "words": 2,
+        "words": 5,
         "question": false,
-        "gsc_position": 26,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/",
-        "neighbour": {
-          "sim": 0.5,
-          "of": "player mode",
-          "why": "top 1 with 1 impressions"
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
         },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 4
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 46
+      },
+      "score": 46,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 4 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable routine",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 12,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/accountability-app/",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 6,
+          "parts_rows": 2
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 51.7,
+        "can_be_one": 43.2
+      },
+      "score": 43.2,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 6",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to split mood",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/how-to-split-mental-load/",
         "top10": {
           "provider": "brave",
           "weakness": 0.23,
           "counts": {
             "results": 10,
             "directories": 1,
-            "forums": 1,
+            "forums": 2,
             "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 5
+            "thin_or_old": 2,
+            "exact_answer": 0
           },
           "reasons": [
-            "top 10: 1 directories, 1 forums, 0 off-target national, 3 thin or old, 5 answer the exact question"
+            "top 10: 1 directories, 2 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 11.3,
-        "can_be_one": 36.7
+        "striking": 57.2,
+        "can_be_one": 19.2
       },
-      "score": 36.7,
+      "score": 57.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)",
+        "can-be-#1 score 19.2 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "how to share the mental load with your spouse",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.54,
+          "counts": {
+            "results": 10,
+            "directories": 1,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 4,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 1 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.6
+      },
+      "score": 31.6,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "easy-win neighbour of \"player mode\" (top 1 with 1 impressions)",
-        "weak top 10 (0.23): 1 directories, 1 forums, 0 off-target national, 3 thin or old, 5 answer the exact question",
+        "weak top 10 (0.54): 1 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "accountability partner app",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 17.3,
+        "gsc_impressions": 15,
+        "gsc_page": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 6
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 6 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 54.1,
+        "can_be_one": 16
+      },
+      "score": 54.1,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 17.3 in Search Console (15 impressions)",
+        "can-be-#1 score 16 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -324,11 +521,11 @@
         "words": 2,
         "question": false,
         "gsc_position": 20.8,
-        "gsc_impressions": 4,
+        "gsc_impressions": 5,
         "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/",
         "top10": {
           "provider": "brave",
-          "weakness": 0.46,
+          "weakness": 0.38,
           "counts": {
             "results": 10,
             "directories": 0,
@@ -343,94 +540,14 @@
         }
       },
       "scores": {
-        "striking": 26,
-        "can_be_one": 28.4
+        "striking": 27.1,
+        "can_be_one": 25.2
       },
-      "score": 28.4,
+      "score": 25.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "weak top 10 (0.46): 0 directories, 2 forums, 0 off-target national, 4 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "ai hr assistant pricing",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 17,
-        "gsc_impressions": 2,
-        "gsc_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 17 in Search Console (2 impressions)",
-        "can-be-#1 evidence too thin (0 < 15)"
-      ]
-    },
-    {
-      "query": "life mode",
-      "variants": [],
-      "signals": {
-        "words": 2,
-        "question": false,
-        "gsc_position": 16.5,
-        "gsc_impressions": 6,
-        "gsc_page": "https://aplayermode.com/life-os/",
-        "neighbour": {
-          "sim": 0.5,
-          "of": "player mode",
-          "why": "top 1 with 1 impressions"
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 7
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 7 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 35.8,
-        "can_be_one": 27.5
-      },
-      "score": 27.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "easy-win neighbour of \"player mode\" (top 1 with 1 impressions)",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 7 answer the exact question",
+        "weak top 10 (0.38): 0 directories, 2 forums, 0 off-target national, 4 thin or old, 2 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -461,12 +578,84 @@
         "striking": 30,
         "can_be_one": 16
       },
-      "score": 16,
+      "score": 30,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 16 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "what is virtual assistant app",
+      "variants": [
+        "what is the best virtual assistant app"
+      ],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 2
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "how much does a personal assistant cost",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 5
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
@@ -485,10 +674,10 @@
             "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 0,
-            "exact_answer": 3
+            "exact_answer": 2
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
           ]
         }
       },
@@ -502,41 +691,6 @@
       "reasons": [
         "autocomplete demand (google/bing)",
         "can-be-#1 evidence too thin (0 < 15)"
-      ]
-    },
-    {
-      "query": "ai life coach app free",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 16
-      },
-      "score": 16,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 5 answer the exact question",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -585,21 +739,7 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 4
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
@@ -609,8 +749,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -620,56 +759,7 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 6
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 6 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 13.2
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
-      ]
-    },
-    {
-      "query": "goal planner app free",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
@@ -679,8 +769,27 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "goal planner app free",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -690,32 +799,17 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -725,32 +819,17 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 5 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -774,27 +853,7 @@
       ]
     },
     {
-      "query": "accountability app for working out",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "accountability app for exercise",
+      "query": "accountability apps for couples",
       "variants": [],
       "signals": {
         "words": 4,
@@ -936,10 +995,10 @@
       ]
     },
     {
-      "query": "daily routine checklist app",
+      "query": "daily routine app for adhd",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 5,
         "question": false,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1018,6 +1077,26 @@
       ]
     },
     {
+      "query": "life operating system ai",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "life operating system dashboard",
       "variants": [],
       "signals": {
@@ -1038,7 +1117,127 @@
       ]
     },
     {
-      "query": "life operating system ai",
+      "query": "life operating system claude",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "accountability partner app free",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "accountability partner app with friends",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "accountability partner app for phone",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "accountability buddy app free",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "workout accountability partner app",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "gym accountability partner app",
       "variants": [],
       "signals": {
         "words": 4,
@@ -1080,10 +1279,10 @@
       ]
     },
     {
-      "query": "ai chief of staff for families",
+      "query": "chief of staff aps",
       "variants": [],
       "signals": {
-        "words": 6,
+        "words": 4,
         "question": false,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1097,6 +1296,28 @@
       "lane": "striking",
       "reasons": [
         "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "chief of staff skill",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 24,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/chief-of-staff-claude-skill/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 24.9,
+        "can_be_one": 0
+      },
+      "score": 24.9,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 24 in Search Console (1 impressions)"
       ]
     },
     {
@@ -1144,28 +1365,6 @@
       ]
     },
     {
-      "query": "ai planning applications",
-      "variants": [
-        "ai application planner"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 15,
-        "can_be_one": 0
-      },
-      "score": 15,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "goal planner app",
       "variants": [
         "goal planning app"
@@ -1188,52 +1387,7 @@
       ]
     },
     {
-      "query": "goal setting app",
-      "variants": [
-        "what is the best goal setting app",
-        "what is a good goal setting app"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 15,
-        "can_be_one": 0
-      },
-      "score": 15,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "life planner app",
-      "variants": [
-        "what is the best life planner app"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 15,
-        "can_be_one": 0
-      },
-      "score": 15,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "personal assistant application",
+      "query": "daily routine application",
       "variants": [],
       "signals": {
         "words": 3,
@@ -1273,7 +1427,7 @@
       ]
     },
     {
-      "query": "life os app",
+      "query": "accountability buddy app",
       "variants": [],
       "signals": {
         "words": 3,
@@ -1290,76 +1444,36 @@
       "lane": "striking",
       "reasons": [
         "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "coach call ai",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 26,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/ai-coach/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 11.3,
-        "can_be_one": 0
-      },
-      "score": 11.3,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 26 in Search Console (1 impressions)"
       ]
     }
   ],
   "strengthen": [
     {
-      "query": "life os app",
-      "page": "/questions/life-planner-app/",
-      "url": "https://aplayermode.com/questions/life-planner-app/",
-      "score": 15,
+      "query": "how to split mood",
+      "page": "/questions/how-to-split-mental-load/",
+      "url": "https://aplayermode.com/questions/how-to-split-mental-load/",
+      "score": 57.2,
       "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-15"
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-21"
     },
     {
-      "query": "weekly routine app",
-      "page": "/questions/how-to-make-daily-routine-time-table/",
-      "url": "https://aplayermode.com/questions/how-to-make-daily-routine-time-table/",
-      "score": 15,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "ai chief of staff chatgpt",
-      "page": "/questions/how-to-use-ai-as-chief-of-staff/",
-      "url": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "ai chief of staff copilot",
-      "page": "/questions/how-to-use-ai-as-chief-of-staff/",
-      "url": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "daily routine app download",
-      "page": "/questions/daily-routine-app-free-for-students/",
-      "url": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
+      "query": "accountability app free",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 59,
+        "can_be_one": 0
+      },
+      "score": 59,
+      "page": "/questions/accountability-app-with-friends-free/"
     },
     {
       "query": "what is a life os",
@@ -1386,37 +1500,33 @@
       "signals": {
         "words": 4,
         "question": false,
-        "gsc_position": 9,
+        "gsc_position": 9.3,
         "gsc_impressions": 3,
         "gsc_page": "https://aplayermode.com/routines/founder-daily-routine/"
       },
       "scores": {
-        "striking": 56.2,
+        "striking": 55.6,
         "can_be_one": 0
       },
-      "score": 56.2,
+      "score": 55.6,
       "page": "/routines/founder-daily-routine/"
     },
     {
-      "query": "free accountability app",
-      "variants": [
-        "free accountability apps",
-        "accountability app free"
-      ],
+      "query": "morning schedule app",
+      "variants": [],
       "signals": {
         "words": 3,
         "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
-        "google_suggest": true
+        "gsc_position": 10.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://aplayermode.com/questions/what-is-the-best-morning-routine-app/"
       },
       "scores": {
-        "striking": 53.5,
+        "striking": 41.8,
         "can_be_one": 0
       },
-      "score": 53.5,
-      "page": "/questions/accountability-app-with-friends-free/"
+      "score": 41.8,
+      "page": "/questions/what-is-the-best-morning-routine-app/"
     },
     {
       "query": "minimum day",
@@ -1424,16 +1534,35 @@
       "signals": {
         "words": 2,
         "question": false,
-        "gsc_position": 12.2,
-        "gsc_impressions": 5,
+        "gsc_position": 12.8,
+        "gsc_impressions": 4,
         "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/"
       },
       "scores": {
-        "striking": 42.7,
+        "striking": 40.6,
         "can_be_one": 0
       },
-      "score": 42.7,
+      "score": 40.6,
       "page": "/routines/minimum-day-after-a-bad-day/"
+    },
+    {
+      "query": "daily accountability",
+      "variants": [
+        "what is daily accountability"
+      ],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/how-to-apply-accountability-in-daily-life/"
+      },
+      "scores": {
+        "striking": 40.4,
+        "can_be_one": 0
+      },
+      "score": 40.4,
+      "page": "/questions/how-to-apply-accountability-in-daily-life/"
     },
     {
       "query": "ai assistant vs human assistant cost",
@@ -1441,19 +1570,24 @@
       "signals": {
         "words": 6,
         "question": false,
-        "gsc_position": 23.5,
-        "gsc_impressions": 6,
+        "gsc_position": 25.2,
+        "gsc_impressions": 11,
         "gsc_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
         "comparison_pull": true,
-        "comparison_position": 23.5,
-        "comparison_impressions": 6,
-        "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/"
+        "comparison_position": 25.2,
+        "comparison_impressions": 11,
+        "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "ai executive assistant pricing",
+          "why": "top 2 with 1 impressions"
+        }
       },
       "scores": {
-        "striking": 33,
-        "can_be_one": 0
+        "striking": 33.1,
+        "can_be_one": 27.5
       },
-      "score": 33,
+      "score": 33.1,
       "page": "/compare/ai-vs-human-executive-assistant/"
     },
     {
@@ -1517,7 +1651,7 @@
         "can_be_one": 0
       },
       "score": 30,
-      "page": "/questions/what-is-the-best-ai-personal-assistant-app/"
+      "page": "/questions/personal-assistant-application/"
     },
     {
       "query": "what is daily routine of student",
@@ -1602,7 +1736,7 @@
       "variants": [
         "how i ai chief of staff",
         "what is ai chief of staff",
-        "what does an ai chief of staff do"
+        "what does ai chief of staff do"
       ],
       "signals": {
         "words": 4,
@@ -1651,7 +1785,6 @@
     {
       "query": "personal assistant app",
       "variants": [
-        "what is a personal assistant app",
         "what is the best personal assistant app"
       ],
       "signals": {
@@ -1672,7 +1805,6 @@
         "mental load definition",
         "how to reduce mental load",
         "how to manage mental load",
-        "how to deal with mental load",
         "what is mental load"
       ],
       "signals": {
@@ -1686,21 +1818,6 @@
       },
       "score": 15,
       "page": "/parents/"
-    },
-    {
-      "query": "mental load checklist",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true
-      },
-      "scores": {
-        "striking": 15,
-        "can_be_one": 0
-      },
-      "score": 15,
-      "page": "/questions/mental-load-checklist-for-couples/"
     },
     {
       "query": "daily routine app",
@@ -1756,13 +1873,15 @@
     },
     {
       "query": "akiflow vs sunsama",
-      "variants": [],
+      "variants": [
+        "sunsama vs akiflow"
+      ],
       "signals": {
         "words": 3,
         "question": false,
         "comparison_only": true,
         "comparison_pull": true,
-        "comparison_position": 40,
+        "comparison_position": 49,
         "comparison_impressions": 1,
         "comparison_page": "https://aplayermode.com/alternatives/daily-planners/"
       },
