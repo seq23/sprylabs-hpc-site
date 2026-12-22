@@ -2,49 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-21T22:15:26.367Z",
-  "state": "slow",
-  "published": 11,
-  "indexed": 3,
-  "pace": 3,
+  "generated_at": "2026-12-22T20:34:28.398Z",
+  "state": "running",
+  "published": 5,
+  "indexed": 20,
+  "pace": 10,
   "ai_visitors": 0,
-  "ai_bot_hits": 195,
+  "ai_bot_hits": 205,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
-  "wins": 0,
+  "wins": 5,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 0,
+  "held_by_cap": 8,
   "redirected": [
-    {
-      "query": "daily routine app download",
-      "strengthen": "https://aplayermode.com/questions/daily-routine-app-free-for-students/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "ai chief of staff copilot",
-      "strengthen": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "ai chief of staff chatgpt",
-      "strengthen": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "weekly routine app",
-      "strengthen": "https://aplayermode.com/questions/how-to-make-daily-routine-time-table/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "life os app",
-      "strengthen": "https://aplayermode.com/questions/life-planner-app/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-15"
-    },
     {
       "query": "how to split mood",
       "strengthen": "https://aplayermode.com/questions/how-to-split-mental-load/",
@@ -54,18 +24,13 @@
   ],
   "cap": {
     "max_live_pages": 35,
-    "live": 33,
-    "room": 2,
+    "live": 35,
+    "room": 0,
     "why": "up from 31 to 35: Google impressions 961 in the last 28 days beat 278 in the 28 before"
   },
   "notes": [
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 31 to 35: Google impressions 961 in the last 28 days beat 278 in the 28 before",
-    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-20",
-    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
+    "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 961 in the last 28 days beat 278 in the 28 before); 8 more page(s) today would have gone over it, those searches stay queued",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 40 -> 36 (0% of 8 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -74,28 +39,36 @@
     },
     "can_be_one": {
       "pages": 10,
-      "measured": 1,
+      "measured": 8,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
-      "pages": 23,
-      "measured": 2,
+      "pages": 25,
+      "measured": 12,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
-      "weak_top10": 40,
+      "weak_top10": 36,
       "demand": 10
     },
-    "weight_changes": [],
+    "weight_changes": [
+      {
+        "week": "2026-W52",
+        "signal": "weak_top10",
+        "from": 40,
+        "to": 36,
+        "why": "0% of 8 can-be-#1 pages picked on it reached the top 3"
+      }
+    ],
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "ok",
-    "week": "2026-W51",
+    "week": "2026-W52",
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
@@ -142,5 +115,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/50911998684"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/51162991329"
 }
