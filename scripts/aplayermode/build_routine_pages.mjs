@@ -96,7 +96,7 @@ ${HEADER}
  <div class="wrap narrow">
   <p class="crumbs"><a href="/">← A Player Mode</a> · ${esc(page.h1.split(':')[0])}</p>
   <h1>${esc(page.h1)}</h1>
-  <p class="definition">${esc(page.definition)}</p>${page.planLink ? `\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}${page.appShot ? `\n  <figure class="app-shot">\n    <img class="shot" src="/aplayermode/img/app-screen.webp" width="480" height="1039" loading="lazy" alt="${esc(page.appShot.alt)}">\n    <figcaption class="small">${esc(page.appShot.caption)}</figcaption>\n  </figure>` : ''}
+  <p class="definition">${esc(page.definition)}</p>${page.planLink ? `\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
 
   <section class="section-q">
     <h2>Quick answer</h2>
@@ -105,7 +105,7 @@ ${HEADER}
 
   <section class="section-q" id="${esc(main.id)}">
     <h2>${esc(main.title)}</h2>
-    ${ol(main.steps)}
+    ${ol(main.steps)}${page.appShot ? `\n    <figure class="app-shot">\n      <img class="shot" src="/aplayermode/img/app-screen.webp" width="480" height="1039" loading="lazy" alt="${esc(page.appShot.alt)}">\n      <figcaption class="small">${esc(page.appShot.caption)}</figcaption>\n    </figure>` : ''}
   </section>
 
 ${versions}
