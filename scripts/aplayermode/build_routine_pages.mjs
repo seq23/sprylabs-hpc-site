@@ -12,7 +12,8 @@
  * then re-derives aplayermode/sitemap.xml (scripts/aplayermode_sitemap_lastmod.mjs).
  * Planning routines only: no medical, psychological or financial advice, no price on the
  * page body, no app pitch before the routines (a page with a dayTable may carry the two store
- * links directly under that table, 23 Dec 2026). Pages outside /routines/ are never touched.
+ * links directly under that table and its plans link at the end of the first paragraph, 23 Dec
+ * 2026). Pages outside /routines/ are never touched.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -125,7 +126,7 @@ ${HEADER}
  <div class="wrap narrow">
   <p class="crumbs"><a href="/">← A Player Mode</a> · ${esc(page.h1.split(':')[0])}</p>
   <h1>${esc(page.h1)}</h1>
-  <p class="definition">${esc(page.definition)}</p>${dayTable(page, main)}${storeBlock(page.storeCampaign)}${page.planLink ?`\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
+  <p class="definition">${esc(page.definition)}${page.dayTable && page.planLink ? ` <a href="${page.planLink[0]}">${esc(page.planLink[1])}</a>.` : ''}</p>${dayTable(page, main)}${storeBlock(page.storeCampaign)}${!page.dayTable && page.planLink ?`\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
 
   <section class="section-q">
     <h2>Quick answer</h2>
