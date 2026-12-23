@@ -5,6 +5,9 @@
  * validators that read "every published page" (validate_product_offers.mjs)
  * walk the same set rather than keeping their own.
  */
+const fs = require('fs');
+const path = require('path');
+
 const EXCLUDE = new Set([
   '.pages-output', 'dist', 'node_modules', '.git', '.github', '.gitignore',
   '.nvmrc', '.build', '.validation-cache', '.validation-runtime',
@@ -34,4 +37,24 @@ function excluded(name) {
     || name.endsWith('.md');
 }
 
-module.exports = { EXCLUDE, excluded };
+// Pages written but not yet cleared to publish. Only a Cloudflare preview branch ships them;
+// production, CI and a local build (no branch name) drop them. Publishing = take the name off.
+const DRAFT_DIRS = [
+  // Names BetterUp: waits for a dated screenshot of BetterUp's own FAQ (panel, 22 Dec 2026).
+  'betterup-individual-coaching-ending',
+];
+function withholdDrafts(outDir, env) {
+  const branch = env.CF_PAGES_BRANCH;
+  if (branch && branch !== 'main') return [];
+  for (const name of DRAFT_DIRS) fs.rmSync(path.join(outDir, name), { recursive: true, force: true });
+  return DRAFT_DIRS;
+}
+
+// Pages retired onto another page by _redirects: the source stays in the repo, no build ships it
+// (a shipped copy would answer at /<dir>/index.html with a second hop).
+const RETIRED_DIRS = ['vs/betterup'];
+function withholdRetired(outDir) {
+  for (const name of RETIRED_DIRS) fs.rmSync(path.join(outDir, name), { recursive: true, force: true });
+}
+
+module.exports = { EXCLUDE, excluded, DRAFT_DIRS, withholdDrafts, RETIRED_DIRS, withholdRetired };
