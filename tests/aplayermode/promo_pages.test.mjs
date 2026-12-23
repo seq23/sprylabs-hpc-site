@@ -1,6 +1,7 @@
 // Rival promo code pages (23 Dec 2026): the answer comes first, rival prices carry a link and a
 // date, a monthly figure never appears without the rival's yearly one, our figures match the price
-// config, and the BetterUp draft stays unpublished. An old rival fact warns; it never fails a build.
+// config, a code the rival showed is named as untested, and the BetterUp draft stays unpublished.
+// An old rival reading warns after a week (read their pages again in a browser, pop-ups too); it never fails a build.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
@@ -13,13 +14,13 @@ const prices = JSON.parse(read('config/aplayermode_plan_prices.json'));
 const usd = (cents) => `$${(cents / 100).toFixed(2)}`;
 
 const RIVALS = [
-  { route: '/akiflow-promo-code/', name: 'Akiflow', host: 'https://akiflow.com/', monthly: ['$34', '$408'], yearly: '$228', derived: ['$136.80'], read: '23 December 2026', readIso: '2026-12-23' },
+  { route: '/akiflow-promo-code/', name: 'Akiflow', host: 'https://akiflow.com/', monthly: ['$34', '$408'], yearly: '$228', derived: ['$136.80'], codes: ['1HOUR', 'THANKYOU25'], read: '23 December 2026', readIso: '2026-12-23' },
 ];
-const WARN_AFTER_DAYS = 45;
+const WARN_AFTER_DAYS = 7;
 
 export function staleFactWarning(rival, today) {
   const age = Math.floor((today - new Date(`${rival.readIso}T00:00:00Z`)) / 86400000);
-  return age > WARN_AFTER_DAYS ? `${rival.name} prices were read ${age} days ago (${rival.readIso}); read their pages again and re-date ${rival.route}` : null;
+  return age > WARN_AFTER_DAYS ? `${rival.name} offers were read ${age} days ago (${rival.readIso}); open their pages in a browser, phone and computer, wait for banners and the exit pop-up, and re-date ${rival.route}` : null;
 }
 
 for (const rival of RIVALS) {
@@ -30,7 +31,8 @@ for (const rival of RIVALS) {
   test(`${rival.route}: the first thing under the title is the answer, where we looked, the date and not affiliated`, () => {
     const first = main.match(/<\/h1>\s*<p class="definition">([\s\S]*?)<\/p>/)?.[1] ?? '';
     const said = text(first);
-    assert.match(said, /no code/i, 'the first paragraph must answer whether there is a code');
+    for (const code of rival.codes) assert.ok(said.includes(code), `the first paragraph does not name ${code}`);
+    assert.match(said, /did not test/i, 'it says we did not test them at checkout');
     assert.ok(first.includes(`${rival.host}discounts`) && first.includes(`${rival.host}pricing`), 'it links the rival pages we read');
     assert.ok(said.includes(rival.read), 'it dates the reading');
     assert.ok(said.includes(`not affiliated with ${rival.name}`), 'it says not affiliated on the first screen');
@@ -73,6 +75,20 @@ for (const rival of RIVALS) {
     assert.ok(read('aplayermode/llms.txt').includes(`https://aplayermode.com${rival.route}`));
   });
 
+  test(`${rival.route}: the title, the hidden FAQ, llms.txt and the planners link all tell the same story`, () => {
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    const faq = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((node) => node['@type'] === 'FAQPage');
+    const llms = read('aplayermode/llms.txt').split('\n').find((line) => line.includes(rival.route));
+    for (const code of rival.codes) {
+      assert.ok(title.includes(code), `the title does not name ${code}`);
+      assert.ok(faq.mainEntity[0].acceptedAnswer.text.includes(code), `the hidden FAQ does not name ${code}`);
+      assert.ok(llms.includes(code), `llms.txt does not name ${code}`);
+    }
+    for (const file of [pages[rival.route], 'aplayermode/llms.txt', 'aplayermode/pages/alternatives-daily-planners.html']) {
+      assert.doesNotMatch(read(file), new RegExp(`${rival.name} publishes (none|no )`, 'i'), `${file} says ${rival.name} has no code`);
+    }
+  });
+
   test(`${rival.route}: an old reading warns and never fails`, () => {
     const warning = staleFactWarning(rival, new Date());
     if (!warning) return;
@@ -101,6 +117,7 @@ for (const rival of SECTIONS) {
     assert.match(said, /no (promo )?code/i);
     assert.ok(promo.includes(`href="${rival.link}"`), 'it links the page we read');
     assert.ok(said.includes(rival.read), 'it dates the reading');
+    assert.match(said, /phone and (on )?a computer/i, 'it says we looked at both');
     assert.ok(said.includes(`not affiliated with ${rival.name}`));
     assert.match(said, /no free trial/i, 'their trial is not passed off as ours');
   });
@@ -139,17 +156,17 @@ test('the accountability and founder routine pages show the real app screen and 
   assert.match(read('aplayermode/index.html'), /<section[^>]* id="plans"/, 'the home page has the pricing part we link to');
   for (const route of ['/accountability-app/', '/routines/founder-daily-routine/']) {
     const html = read(pages[route]);
-    const first = html.match(/<\/h1>\s*<p class="definition">([\s\S]*?)<\/p>/)?.[1] ?? '';
-    assert.ok(first.includes('href="/#plans"'), `${route}: the first paragraph does not lead to the plans`);
+    const first = html.match(/<\/h1>\s*<p class="definition">[\s\S]*?<\/p>(?:\s*<p class="plan-link">[\s\S]*?<\/p>)?/)?.[0] ?? '';
+    assert.ok(first.includes('href="/#plans"'), `${route}: the opening does not lead to the plans`);
     const img = html.match(/<img[^>]*src="\/aplayermode\/img\/app-screen\.webp"[^>]*>/)?.[0] ?? '';
     assert.match(img, /alt="[^"]{40,}"/, `${route}: no app screenshot with a description`);
   }
 });
 
-test('the old-reading warning starts after 45 days', () => {
+test('the old-reading warning starts after a week', () => {
   const rival = { name: 'X', route: '/x/', readIso: '2026-12-23' };
-  assert.equal(staleFactWarning(rival, new Date('2027-02-06T00:00:00Z')), null);
-  assert.match(staleFactWarning(rival, new Date('2027-02-07T00:00:00Z')), /46 days ago/);
+  assert.equal(staleFactWarning(rival, new Date('2026-12-30T00:00:00Z')), null);
+  assert.match(staleFactWarning(rival, new Date('2026-12-31T00:00:00Z')), /8 days ago/);
 });
 
 test('the BetterUp page stays an unpublished draft until a person has read BetterUp', () => {

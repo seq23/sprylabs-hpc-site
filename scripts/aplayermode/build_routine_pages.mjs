@@ -37,13 +37,14 @@ export function render(page, all) {
   const route = routeFor(page);
   const url = `${SITE}${route}`;
   const date = cfg.published;
+  const modified = page.updated ?? date;
   const [main, ...rest] = page.routines;
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', name: 'Spry Labs', url: 'https://billionairehighperformancecoach.com/spry-labs', logo: { '@type': 'ImageObject', url: 'https://billionairehighperformancecoach.com/assets/spry-logo.png', width: 420, height: 96 }, sameAs: ['https://sprylabs.gumroad.com/'], '@id': ORG },
-      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.meta, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG }, datePublished: date, dateModified: date, breadcrumb: { '@id': `${url}#breadcrumb` }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.definition', '.quick-answer', '.faq-answer'] } },
-      { '@type': 'Article', '@id': `${url}#article`, headline: page.h1, description: page.meta, mainEntityOfPage: { '@id': `${url}#webpage` }, author: { '@type': 'Person', name: 'S.L. Taylor', url: `${SITE}/about/` }, publisher: { '@id': ORG }, datePublished: date, dateModified: date, image: `${SITE}/aplayermode/img/og.png` },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.meta, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': ORG }, datePublished: date, dateModified: modified, breadcrumb: { '@id': `${url}#breadcrumb` }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.definition', '.quick-answer', '.faq-answer'] } },
+      { '@type': 'Article', '@id': `${url}#article`, headline: page.h1, description: page.meta, mainEntityOfPage: { '@id': `${url}#webpage` }, author: { '@type': 'Person', name: 'S.L. Taylor', url: `${SITE}/about/` }, publisher: { '@id': ORG }, datePublished: date, dateModified: modified, image: `${SITE}/aplayermode/img/og.png` },
       { '@type': 'HowTo', '@id': `${url}#howto`, name: main.title, step: main.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s, text: s })) },
       { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'A Player Mode', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: page.h1, item: url }] },
       { '@type': 'FAQPage', '@id': `${url}#faq`, url, mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -95,7 +96,7 @@ ${HEADER}
  <div class="wrap narrow">
   <p class="crumbs"><a href="/">← A Player Mode</a> · ${esc(page.h1.split(':')[0])}</p>
   <h1>${esc(page.h1)}</h1>
-  <p class="definition">${esc(page.definition)}</p>${page.planLink ? `\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
+  <p class="definition">${esc(page.definition)}</p>${page.planLink ? `\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}${page.appShot ? `\n  <figure class="app-shot">\n    <img class="shot" src="/aplayermode/img/app-screen.webp" width="480" height="1039" loading="lazy" alt="${esc(page.appShot.alt)}">\n    <figcaption class="small">${esc(page.appShot.caption)}</figcaption>\n  </figure>` : ''}
 
   <section class="section-q">
     <h2>Quick answer</h2>
@@ -125,7 +126,7 @@ ${page.faq.map(([q, a]) => `    <details class="faq"><summary>${esc(q)}</summary
     <ul class="arrow-list">${related}<li><a href="/">A Player Mode home ›</a></li></ul>
   </nav>
 
-  <p class="byline">By S.L. Taylor · Published by Spry Labs · Published ${day(date)} · Updated ${day(date)} · <a href="/about/">About</a></p>
+  <p class="byline">By S.L. Taylor · Published by Spry Labs · Published ${day(date)} · Updated ${day(modified)} · <a href="/about/">About</a></p>
  </div>
 </main>
 
