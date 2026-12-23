@@ -28,7 +28,12 @@ const pages = [];
 /** aplayermode.com serves its pages from aplayermode/, so its assets live there. */
 function fileFor(url) {
   const p = decodeURIComponent(url.split('?')[0]).replace(/^\//, '');
-  return [p, path.join('aplayermode', p)].map((c) => path.join(root, c)).find((c) => c.startsWith(root) && fs.existsSync(c) && fs.statSync(c).isFile());
+  for (const rel of [p, path.join('aplayermode', p)]) {
+    const file = path.resolve(root, rel);
+    if (!file.startsWith(root + path.sep)) continue;
+    if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  }
+  return undefined;
 }
 
 function contrast(a, b) {
