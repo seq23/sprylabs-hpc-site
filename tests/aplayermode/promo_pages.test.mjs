@@ -100,7 +100,7 @@ for (const rival of RIVALS) {
 // Promo sections on pages that already existed (R2): same rules, scoped to the new section,
 // plus no block anywhere on the page showing a rival's monthly price without their yearly one.
 const SECTIONS = [
-  { route: '/alternatives/daily-planners/', id: 'sunsama-promo-code', name: 'Sunsama', link: 'https://www.sunsama.com/pricing', monthly: ['$22', '$264'], yearly: ['$17', '$204'], yearTotal: 20400, read: '23 December 2026', readIso: '2026-12-23' },
+  { route: '/alternatives/daily-planners/', id: 'sunsama-promo-code', name: 'Sunsama', link: 'https://www.sunsama.com/pricing', monthly: ['$22', '$264'], yearly: ['$17', '$204'], yearTotal: 20400, read: '23 December 2026', readIso: '2026-12-23', also: ['https://help.sunsama.com/docs/billing/overview/', '$22 in credit', 'students and non-profits'] },
   { route: '/alternatives/motion/', id: 'motion-promo-code', name: 'Motion', link: 'https://www.usemotion.com/pricing', monthly: ['$49', '$588'], yearly: ['$29', '$348'], yearTotal: 34800, read: '23 December 2026', readIso: '2026-12-23' },
 ];
 const has = (said, figures) => figures.some((f) => new RegExp(`\\${f}(?![\\d.])`).test(said));
@@ -120,6 +120,7 @@ for (const rival of SECTIONS) {
     assert.match(said, /phone and (on )?a computer/i, 'it says we looked at both');
     assert.ok(said.includes(`not affiliated with ${rival.name}`));
     assert.match(said, /no free trial/i, 'their trial is not passed off as ours');
+    for (const fact of rival.also ?? []) assert.ok(promo.includes(fact), `a way to pay less that they publish is missing: ${fact}`);
   });
 
   test(`${rival.route}: the ${rival.name} figures are ours from the price config, theirs never monthly without yearly`, () => {
