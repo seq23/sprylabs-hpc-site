@@ -11,7 +11,9 @@
  * config/aplayermode_content_pages.json (read by the Worker and the dual-domain policy),
  * then re-derives aplayermode/sitemap.xml (scripts/aplayermode_sitemap_lastmod.mjs).
  * Planning routines only: no medical, psychological or financial advice, no price on the
- * page body, no app pitch before the routines. Pages outside /routines/ are never touched.
+ * page body, no app pitch before the routines (a page with a dayTable may carry the two store
+ * links directly under that table and its plans link at the end of the first paragraph, 23 Dec
+ * 2026). Pages outside /routines/ are never touched.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +34,34 @@ export const fileFor = (page) => `aplayermode/pages/routines-${page.slug}.html`;
 const HEAD_TAIL = "<meta name=\"color-scheme\" content=\"light dark\">\n<meta name=\"theme-color\" content=\"#E9E5DE\" media=\"(prefers-color-scheme: light)\">\n<meta name=\"theme-color\" content=\"#1B1916\" media=\"(prefers-color-scheme: dark)\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap\">\n<link rel=\"stylesheet\" href=\"/aplayermode/aplayermode.css\">\n<script defer src=\"/assets/domain-context.js\"></script>\n<script defer src=\"/aplayermode/config.js\"></script>\n<script defer src=\"/aplayermode/app.js\"></script>\n<script defer src=\"/aplayermode/preview-links.js\"></script>\n";
 const HEADER = "<header class=\"topbar\">\n  <div class=\"wrap\">\n    <a class=\"brand\" href=\"/\"><span class=\"apm-mark\" aria-hidden=\"true\"></span><span class=\"brand-word\">A Player Mode</span></a>\n    <a class=\"btn btn-ghost btn-join-top\" href=\"https://app.aplayermode.com/join\" rel=\"noopener\">Join \u00b7 $9.99</a>\n  </div>\n</header>";
 const FOOTER = "<footer class=\"footer\">\n  <div class=\"wrap\">\n    <p><b>A Player Mode</b> and <b>Billionaire High Performance Coach</b> are products of Spry Labs. Developed by S.L. Taylor through Spry Labs. <a href=\"/about/\">About Spry Labs and A Player Mode</a>.</p>\n    <p>A Player Mode does not provide medical, psychological, legal, financial or therapeutic advice. Results are examples, not guarantees.</p>\n    <nav aria-label=\"Legal\" class=\"legal-links\"><a href=\"https://app.aplayermode.com/terms\">Terms of Service</a><a href=\"https://app.aplayermode.com/privacy\">Privacy Policy</a><a href=\"/disclaimer/\">Disclaimer</a></nav>\n    <p>&copy; 2026 Spry Labs. All rights reserved.</p>\n  </div>\n</footer>";
+
+/**
+ * The "Time / What to do / Why" table (23 Dec 2026). "What to do" is the page's first routine,
+ * step for step, so the table can never name a step the page does not have.
+ */
+function dayTable(page, main) {
+  const rows = page.dayTable;
+  if (!rows) return '';
+  if (rows.length !== main.steps.length) throw new Error(`[routine-pages] ${page.slug}: dayTable has ${rows.length} rows for ${main.steps.length} steps`);
+  const td = (label, text) => `<td data-label="${label}">${esc(text)}</td>`;
+  return `
+  <table class="phone-cards day-table">
+    <thead><tr><th scope="col">Time</th><th scope="col">What to do</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+${rows.map(([time, why], i) => `      <tr>${td('Time', time)}${td('What to do', main.steps[i])}${td('Why', why)}</tr>`).join('\n')}
+    </tbody>
+  </table>`;
+}
+
+/** The two store links, as on /ai-chief-of-staff/, with the page's own Google Play campaign name. */
+function storeBlock(campaign) {
+  if (!campaign) return '';
+  return `
+  <div class="btn-row" data-stores>
+    <a class="store-btn" data-store="ios" href="https://apps.apple.com/us/app/a-player-mode/id6834891654" rel="noopener"><span>App Store</span><span class="sub">Download on the App Store</span></a>
+    <a class="store-btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.aplayermode.app&amp;referrer=utm_source%3Daplayermode%26utm_campaign%3D${encodeURIComponent(campaign)}" rel="noopener"><span>Google Play</span><span class="sub">Get it on Google Play</span></a>
+  </div>`;
+}
 
 export function render(page, all) {
   const route = routeFor(page);
@@ -96,7 +126,7 @@ ${HEADER}
  <div class="wrap narrow">
   <p class="crumbs"><a href="/">← A Player Mode</a> · ${esc(page.h1.split(':')[0])}</p>
   <h1>${esc(page.h1)}</h1>
-  <p class="definition">${esc(page.definition)}</p>${page.planLink ? `\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
+  <p class="definition">${esc(page.definition)}${page.dayTable && page.planLink ? ` <a href="${page.planLink[0]}">${esc(page.planLink[1])}</a>.` : ''}</p>${dayTable(page, main)}${storeBlock(page.storeCampaign)}${!page.dayTable && page.planLink ?`\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
 
   <section class="section-q">
     <h2>Quick answer</h2>
