@@ -300,19 +300,21 @@ export default {
       if (point) { try { env.PIN_VISITS.writeDataPoint(point); } catch { /* measurement never breaks the page */ } }
     }
     const fetchOrigin = async () => {
+      // A merged question page answers its 301 from the list BEFORE the page is asked for: Cloudflare
+      // Pages keeps a deleted file cached for up to a week, so the origin can still answer 200 for it
+      // (23 Dec 2026, /questions/accountability-partner-app/ after #328).
+      if (r.missing === 'notfound') {
+        const target = await questionRedirect(url.pathname, origin);
+        if (target) return new Response(null, { status: 301, headers: { Location: new URL(target, url).toString(), 'Cache-Control': 'public, max-age=3600' } });
+      }
       const headers = new Headers();
       for (const h of FORWARD_HEADERS) { const v = request.headers.get(h); if (v) headers.set(h, v); }
       const upstream = await fetch(origin + originPath(r.upstream) + url.search, { method: request.method, headers, redirect: 'manual' });
       if (upstream.status >= 300 && upstream.status < 400 && upstream.status !== 304) {
         return new Response(`origin redirected ${r.upstream} (status ${upstream.status}); refusing to follow`, { status: 502 });
       }
-      // A question slug with no committed page: a page the engine merged answers its 301 (QUESTION_REDIRECTS),
-      // anything else the apex 404, never the Pages project's own 404 page.
-      if (r.missing === 'notfound' && upstream.status === 404) {
-        const target = await questionRedirect(url.pathname, origin);
-        if (target) return new Response(null, { status: 301, headers: { Location: new URL(target, url).toString(), 'Cache-Control': 'public, max-age=3600' } });
-        return serveNotFound(request, NOT_FOUND_FILE, origin);
-      }
+      // A question slug with no committed page answers the apex 404, never the Pages project's own 404 page.
+      if (r.missing === 'notfound' && upstream.status === 404) return serveNotFound(request, NOT_FOUND_FILE, origin);
       const out = new Response(upstream.body, upstream);
       out.headers.delete('location');
       return out;
