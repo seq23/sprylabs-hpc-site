@@ -87,3 +87,19 @@ test('the page can be found: route, preview map, sitemap, llms and links from th
   const routine = read('aplayermode/pages/routines-weekly-planning-routine.html');
   assert.ok(routine.indexOf('href="/weekly-plan/"') < routine.indexOf('<h2'), 'the routine page links the plan near its top');
 });
+
+test('the plan page serves its own fonts, so typing fetches nothing from anyone else', () => {
+  const css = read('aplayermode/weekly-plan.css');
+  for (const [name, text] of [['page', read('aplayermode/pages/weekly-plan.html')], ['stylesheet', css]]) {
+    assert.doesNotMatch(text, /fonts\.(?:googleapis|gstatic)\.com|url\(\s*['"]?(?:https?:)?\/\//, `the ${name} fetches from another site`);
+  }
+  const faces = [...css.matchAll(/@font-face \{[^}]*\}/g)].map((m) => m[0]);
+  for (const family of ['Outfit', 'Nunito Sans']) {
+    const own = faces.filter((f) => f.includes(`'${family}'`));
+    assert.ok(own.some((f) => /U\+0000-00FF/.test(f)) && own.some((f) => /U\+0100-/.test(f)), `${family} lacks a plain or accented set`);
+  }
+  for (const face of faces) {
+    const [, file] = face.match(/url\('([^']+)'\)/);
+    assert.equal(fs.readFileSync(new URL(`../../aplayermode/${file}`, import.meta.url)).subarray(0, 4).toString(), 'wOF2', file);
+  }
+});
