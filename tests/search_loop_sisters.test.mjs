@@ -12,6 +12,7 @@ import fs from 'node:fs';
 export const SITE_ONLY = Object.freeze({
   menu_pages: 'BHPC needs no approval for menu pages (menu_pages_need_approval false), so it lists none',
   cap: 'each site sets its own publishing limit (aplayermode.com is held to 3 new pages a week); a LOWER daily limit on BHPC is still a gap below',
+  cap_reason: 'the written reason for that limit; BHPC writes its own if it is ever limited',
 });
 const RANK = { off: 0, slow: 1, normal: 2 };
 const PER_DAY_DEFAULT = 10; // search-loop src/defaults.mjs CAP_DEFAULTS.max_per_day
