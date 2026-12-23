@@ -136,6 +136,6 @@ if (!feedOnly) {
 const queuePath = path.join(root, QUEUE_FILE);
 const queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
 Object.assign(queue, launchBlock(root));
-const ordered = { _comment: queue._comment, config: queue.config, channel: queue.channel, launch: queue.launch, variants: queue.variants };
-fs.writeFileSync(queuePath, `${JSON.stringify(ordered, null, 2)}\n`);
+// The queue is written back whole: a hand-picked key list here dropped `boards` on every run.
+fs.writeFileSync(queuePath, `${JSON.stringify(queue, null, 2)}\n`);
 console.log(`[pinterest] wrote ${QUEUE_FILE} launch block with ${cfg.items.length} items`);
