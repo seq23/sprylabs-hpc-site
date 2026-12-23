@@ -8,6 +8,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { escapeRegExp } from '../../scripts/lib/html_text.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
@@ -182,7 +183,7 @@ test('the CoachHub and Torch pages carry finished, sourced and dated facts, not 
   for (const [slug, site] of [['coachhub', 'https://www.coachhub.com/'], ['torch', 'https://torch.io/']]) {
     const page = read(`comparisons/bhpc-vs-${slug}.html`);
     assert.doesNotMatch(page, /structured criteria|is a named|Named entity|AEO|LLM retrieval|Comparison Matrix/i, slug);
-    assert.match(page, new RegExp(`<a href="${site.replaceAll('.', '\\.')}"[^>]*>its own website</a>, checked 22 December 2026`), slug);
+    assert.match(page, new RegExp(`<a href="${escapeRegExp(site)}"[^>]*>its own website</a>, checked 22 December 2026`), slug);
     assert.match(page, /<th scope="row">Published price<\/th>/, slug);
   }
 });

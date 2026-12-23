@@ -8,6 +8,8 @@
  * tomorrow. The FAQ and /legal copies are written by hand in their pages;
  * tests/refund_words.test.mjs fails when one drifts from these strings.
  */
+const { stripTags } = require('./html_text.mjs');
+
 const SENTENCE = 'All sales are final, except where the law gives you a right to cancel.';
 const INSIDE_URL = 'https://billionairehighperformancecoach.com/#inside';
 const BUTTON_LINE_TEXT = `${SENTENCE} Take a look inside first.`;
@@ -23,7 +25,8 @@ const ROW_CLASS = /cta|btn-row|buy-row|actions/;
 // already being beside the button.
 const BESIDE = 800;
 
-const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, (s) => ' '.repeat(s.length));
+// Script bodies are blanked, not removed, so positions still match the page. `</script >` closes too.
+const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, (s) => ' '.repeat(s.length));
 const hasSentence = (html) => html.toLowerCase().includes(SENTENCE.slice(0, -1).toLowerCase());
 
 /** The innermost element of `tag` still open at `at`, as { start, open }. */
@@ -56,7 +59,7 @@ function besideButtons(html, everyButton) {
   for (const m of text.matchAll(BUY_LINK)) {
     const end = text.indexOf('</a>', m.index);
     if (end < 0) continue;
-    const label = text.slice(m.index + m[0].length, end).replace(/<[^<>]*>/g, '');
+    const label = stripTags(text.slice(m.index + m[0].length, end), '');
     if (!everyButton && !label.includes('$49')) continue;
     if (hasSentence(text.slice(Math.max(0, m.index - BESIDE), end + BESIDE))) continue;
     let after = end + 4;

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import { stripTags } from '../scripts/lib/html_text.mjs';
 
 const require = createRequire(import.meta.url);
 const words = require('../scripts/lib/refund_words.cjs');
@@ -103,7 +104,7 @@ test('every published page that sells carries the line, and every priced button 
     if (!/<footer[\s\S]*except where the law|except where the law/i.test(out)) missing.push(`${f}: no line`);
     for (const m of out.matchAll(words.BUY_LINK)) {
       const end = out.indexOf('</a>', m.index);
-      const label = out.slice(m.index + m[0].length, end).replace(/<[^<>]*>/g, '');
+      const label = stripTags(out.slice(m.index + m[0].length, end), '');
       if (f !== 'download.html' && !label.includes('$49')) continue;
       buttons += 1;
       if (!/sales are final, except where the law/i.test(out.slice(Math.max(0, m.index - 900), end + 1600))) missing.push(`${f}: ${label}`);
@@ -111,4 +112,10 @@ test('every published page that sells carries the line, and every priced button 
   }
   assert.ok(selling > 100 && buttons > 20, `read ${selling} selling pages and ${buttons} priced buttons`);
   assert.deepEqual(missing, []);
+});
+
+test('a script that closes as </script > does not hide the priced button after it', () => {
+  const page = '<body><script>var a;</script ><p><a href="https://spry.gumroad.com/l/billionaire-high-performance-coach">Get it for $49</a></p><script>var b;</script><footer></footer></body>';
+  const out = words.stamp(page, 'a.html');
+  assert.match(out, /Get it for \$49<\/a><\/p><p class="refund-line"/);
 });
