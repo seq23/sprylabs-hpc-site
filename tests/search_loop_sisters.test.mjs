@@ -32,7 +32,9 @@ export function jobOf(workflow, name) {
 export function sisterGaps(apm, bhpc, workflow) {
   const gaps = [];
   for (const k of Object.keys(apm)) if (!(k in bhpc) && !(k in SITE_ONLY)) gaps.push(`config key "${k}"`);
-  if ((RANK[bhpc.mode] ?? -1) < (RANK[apm.mode] ?? 0)) gaps.push(`mode ${bhpc.mode} below aplayermode.com's ${apm.mode}`);
+  // The one allowed lower mode: a recorded pause (off, with since, why and resume).
+  const paused = bhpc.mode === 'off' && ['since', 'why', 'resume'].every((k) => bhpc.paused?.[k]);
+  if (!paused && (RANK[bhpc.mode] ?? -1) < (RANK[apm.mode] ?? 0)) gaps.push(`mode ${bhpc.mode} below aplayermode.com's ${apm.mode}`);
   const perDay = (c) => c.cap?.max_per_day ?? PER_DAY_DEFAULT;
   if (perDay(bhpc) < perDay(apm)) gaps.push(`cap.max_per_day ${perDay(bhpc)} below aplayermode.com's ${perDay(apm)}`);
   if (bhpc.blitz?.off && (RANK[bhpc.blitz.off.mode] ?? -1) < (RANK[apm.mode] ?? 0)) gaps.push(`blitz off returns to ${bhpc.blitz.off.mode}, below aplayermode.com's ${apm.mode}`);
@@ -68,6 +70,7 @@ test('the guard sees each kind of gap (it is never green on nothing)', () => {
   const cases = [
     [{ ...APM, new_treatment: true }, BHPC, WF, 'config key "new_treatment"'],
     [APM, { ...BHPC, mode: 'slow' }, WF, 'mode slow below'],
+    [APM, { ...without(BHPC, 'paused'), mode: 'off' }, WF, 'mode off below'],
     [APM, { ...BHPC, cap: { ...BHPC.cap, max_per_day: 3 } }, WF, 'cap.max_per_day 3'],
     [APM, { ...BHPC, blitz: { ...BHPC.blitz, off: { ...BHPC.blitz.off, mode: 'slow' } } }, WF, 'blitz off returns to slow'],
     [APM, { ...BHPC, seeds: [] }, WF, 'seeds (none)'],
