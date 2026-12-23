@@ -42,10 +42,12 @@
   .weekly-plan .outcome + .outcome, .weekly-plan .owe + .owe, .weekly-plan .wait + .wait, .weekly-plan .drop + .drop { padding-top: 0; border-top: 0; }
   .weekly-plan .outcome + .outcome label, .weekly-plan .owe + .owe label, .weekly-plan .wait + .wait label, .weekly-plan .drop + .drop label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.weekly-plan .example .why { margin-top: 14px; }
+
 @media print {
-  @page { margin: 0.35in; }
+  @page { margin: 0.3in; }
   :root { color-scheme: light; --apm-bg: #fff; --apm-surface: #fff; --apm-surface-muted: #fff; --apm-ink: #000; --apm-ink-muted: #333; --apm-line: #999; --apm-line-strong: #777; --apm-accent: #000; --apm-danger: #000; --apm-danger-soft: #fff; }
-  html, body { margin: 0; padding: 0; background: #fff; color: #000; font-size: 9.5pt; line-height: 1.3; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; font-size: 9pt; line-height: 1.25; }
   .topbar, .footer, .weekly-plan .crumbs, .weekly-plan h1, .weekly-plan .definition, .weekly-plan .btn-row, .weekly-plan noscript, .weekly-plan .tools, .weekly-plan .handoff, .weekly-plan .related, .weekly-plan .byline, .weekly-plan .hint, .weekly-plan .back { display: none !important; }
   .weekly-plan.section, .weekly-plan .wrap, .weekly-plan .narrow > * { max-width: none; margin: 0; padding: 0; }
   .weekly-plan .plan { margin: 0; }
@@ -57,6 +59,8 @@
   .weekly-plan .box p, .weekly-plan .box ul { margin: 2px 0; }
   .weekly-plan .row { gap: 2px 10px; margin-top: 2px; padding: 0; border: 0; }
   .weekly-plan .owe + .wait { margin-top: 6px; }
+  .weekly-plan .friday { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
+  .weekly-plan .box .friday-head { display: block !important; margin: 3px 0 0; font-weight: 700; }
   .weekly-plan .row.week { grid-template-columns: 260px; }
   .weekly-plan .row.hours { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .weekly-plan .row.outcome { grid-template-columns: minmax(0, 2fr) minmax(0, 2.6fr) 50px minmax(0, 1.4fr); }
@@ -65,7 +69,7 @@
   .weekly-plan .outcome + .outcome label, .weekly-plan .owe + .owe label, .weekly-plan .wait + .wait label, .weekly-plan .drop + .drop label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .weekly-plan .cell { justify-content: flex-start; }
   .weekly-plan .cell label { margin: 0; font-size: 7.5pt; color: #333; }
-  .weekly-plan .cell input, .weekly-plan .cell textarea { min-height: 2em; height: auto; padding: 0; font-size: 9.5pt; background: #fff; color: #000; border: 0; border-bottom: 1px solid #aaa; border-radius: 0; resize: none; }
+  .weekly-plan .cell input, .weekly-plan .cell textarea { min-height: 2em; height: auto; padding: 0; font-size: 9pt; background: #fff; color: #000; border: 0; border-bottom: 1px solid #aaa; border-radius: 0; resize: none; }
   .weekly-plan.has-script .cell input, .weekly-plan.has-script .cell textarea { display: none; }
   /* The typed words, wrapped in full; empty, a ruled line to write on. */
   .weekly-plan.has-script .pv { display: block; min-height: 2.3em; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid #aaa; }
