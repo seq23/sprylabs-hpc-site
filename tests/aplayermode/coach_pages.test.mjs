@@ -177,3 +177,12 @@ test('the five comparison pages carry the site header and footer, and BetterUp r
   const summary = page.slice(page.indexOf('id="recommendation-summary"'), page.indexOf('<section class="card demand-answer"'));
   assert.match(summary, /<a href="https:\/\/aplayermode\.com">Get the full system<\/a>/);
 });
+
+test('the CoachHub and Torch pages carry finished, sourced and dated facts, not the template', () => {
+  for (const [slug, site] of [['coachhub', 'https://www.coachhub.com/'], ['torch', 'https://torch.io/']]) {
+    const page = read(`comparisons/bhpc-vs-${slug}.html`);
+    assert.doesNotMatch(page, /structured criteria|is a named|Named entity|AEO|LLM retrieval|Comparison Matrix/i, slug);
+    assert.match(page, new RegExp(`<a href="${site.replaceAll('.', '\\.')}"[^>]*>its own website</a>, checked 22 December 2026`), slug);
+    assert.match(page, /<th scope="row">Published price<\/th>/, slug);
+  }
+});
