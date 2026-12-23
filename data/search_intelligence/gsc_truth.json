@@ -1,46 +1,46 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-22T20:00:48.288Z",
+  "generated_at": "2026-12-23T20:05:29.253Z",
   "provider_state": "OK",
   "overall_status": "OK",
   "data_state": "HEALTHY",
   "status_is_healthy": true,
-  "raw_row_count": 88,
-  "raw_impressions": 330,
+  "raw_row_count": 79,
+  "raw_impressions": 298,
   "raw_clicks": 0,
-  "row_count": 60,
+  "row_count": 57,
   "target_query_filter": {
     "target_query_count": 120,
-    "rows_in": 88,
-    "rows_matched": 60,
-    "rows_discarded": 28,
-    "discard_ratio": 0.3181818181818182,
-    "targets_with_rows": 46,
+    "rows_in": 79,
+    "rows_matched": 57,
+    "rows_discarded": 22,
+    "discard_ratio": 0.27848101265822783,
+    "targets_with_rows": 40,
     "filter_discarded_every_row": false
   },
   "exports": [
     {
       "path": "data/search_intelligence/provider_inputs/gsc_bhpc.json",
       "site_url": "sc-domain:billionairehighperformancecoach.com",
-      "start_date": "2026-11-23",
-      "end_date": "2026-12-20",
-      "collected_at": "2026-12-22",
-      "raw_row_count": 87,
-      "raw_distinct_query_count": 80,
-      "raw_impressions": 329,
+      "start_date": "2026-11-24",
+      "end_date": "2026-12-21",
+      "collected_at": "2026-12-23",
+      "raw_row_count": 78,
+      "raw_distinct_query_count": 72,
+      "raw_impressions": 297,
       "raw_clicks": 0,
-      "row_count": 59,
-      "rows_discarded_by_target_filter": 28,
-      "discarded_impressions": 28,
+      "row_count": 56,
+      "rows_discarded_by_target_filter": 22,
+      "discarded_impressions": 22,
       "discarded_clicks": 0,
       "data_state": "HEALTHY"
     },
     {
       "path": "data/search_intelligence/provider_inputs/gsc_spry.json",
       "site_url": "sc-domain:spryexecutiveos.com",
-      "start_date": "2026-11-23",
-      "end_date": "2026-12-20",
-      "collected_at": "2026-12-22",
+      "start_date": "2026-11-24",
+      "end_date": "2026-12-21",
+      "collected_at": "2026-12-23",
       "raw_row_count": 1,
       "raw_distinct_query_count": 1,
       "raw_impressions": 1,
@@ -70,9 +70,9 @@
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 21,
+        "impressions": 20,
         "ctr": 0,
-        "gsc_average_position": 26.095238095238095,
+        "gsc_average_position": 26.55,
         "pages": [
           "https://billionairehighperformancecoach.com/ai-executive-coach"
         ]
@@ -86,29 +86,37 @@
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 21,
+        "impressions": 14,
         "ctr": 0,
-        "gsc_average_position": 21.714285714285715,
+        "gsc_average_position": 20.428571428571427,
         "pages": [
           "https://billionairehighperformancecoach.com/ai-executive-coach"
         ]
       }
     },
     {
+      "target_id": "si_839e585f501c9b1a",
+      "query": "human coaching",
+      "expected_owned_url": "https://spryexecutiveos.com/guides/ai-coaching-and-alternatives/",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
+    },
+    {
       "target_id": "si_f88635ceac0f5bfe",
       "query": "ai coaching vs human coaching",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/human-coaching",
+      "expected_owned_url": "https://spryexecutiveos.com/guides/ai-coaching-and-alternatives/",
       "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 14,
-        "ctr": 0,
-        "gsc_average_position": 24.142857142857142,
-        "pages": [
-          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
-        ]
-      }
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
+    },
+    {
+      "target_id": "si_670a30680de1d0fe",
+      "query": "what is the return on ai coaching for executives",
+      "expected_owned_url": "https://spryexecutiveos.com/how-to-use-ai-for-executive-coaching-and-accountability",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
     },
     {
       "target_id": "si_2001497688537311",
@@ -127,28 +135,21 @@
       }
     },
     {
-      "target_id": "si_839e585f501c9b1a",
-      "query": "human coaching",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/human-coaching",
+      "target_id": "si_013042bbd28aa4c9",
+      "query": "ai coaching vs betterup",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 16,
+        "impressions": 9,
         "ctr": 0,
-        "gsc_average_position": 53.625,
+        "gsc_average_position": 17.11111111111111,
         "pages": [
-          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
+          "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
+          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-betterup"
         ]
       }
-    },
-    {
-      "target_id": "si_670a30680de1d0fe",
-      "query": "what is the return on ai coaching for executives",
-      "expected_owned_url": "https://spryexecutiveos.com/how-to-use-ai-for-executive-coaching-and-accountability",
-      "truth_source": "google_search_console",
-      "truth_state": "NO_GSC_ROW",
-      "query_metrics": null
     },
     {
       "target_id": "si_0e0324dec2da6a48",
@@ -164,23 +165,6 @@
         "pages": [
           "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach",
           "https://billionairehighperformancecoach.com/ai-executive-coach"
-        ]
-      }
-    },
-    {
-      "target_id": "si_013042bbd28aa4c9",
-      "query": "ai coaching vs betterup",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 9,
-        "ctr": 0,
-        "gsc_average_position": 17.11111111111111,
-        "pages": [
-          "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
-          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-betterup"
         ]
       }
     },
@@ -219,22 +203,6 @@
       }
     },
     {
-      "target_id": "si_bf73058abe9eb520",
-      "query": "betterup alternative",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "gsc_average_position": 17.333333333333332,
-        "pages": [
-          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-betterup"
-        ]
-      }
-    },
-    {
       "target_id": "si_0fbee8857a3d1694",
       "query": "betterup competitors",
       "expected_owned_url": "https://billionairehighperformancecoach.com/vs/betterup/",
@@ -242,9 +210,9 @@
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 6,
         "ctr": 0,
-        "gsc_average_position": 29.428571428571427,
+        "gsc_average_position": 30,
         "pages": [
           "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-betterup"
         ]
@@ -269,23 +237,15 @@
     {
       "target_id": "si_af9f31ff80f4a7d1",
       "query": "when is human coaching worth the cost compared with an ai coach?",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/human-coaching",
+      "expected_owned_url": "https://spryexecutiveos.com/how-to-use-ai-for-executive-coaching-and-accountability",
       "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "gsc_average_position": 8,
-        "pages": [
-          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
-        ]
-      }
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
     },
     {
       "target_id": "si_c30e6ac8538bbcce",
       "query": "ai career coach vs human career coach: which is better?",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/human-coaching",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/ai-vs-human-executive-coach-pros-cons-for-entrepreneurs",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
@@ -293,38 +253,6 @@
         "impressions": 6,
         "ctr": 0,
         "gsc_average_position": 1,
-        "pages": [
-          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
-        ]
-      }
-    },
-    {
-      "target_id": "si_e16057e8eb13bb40",
-      "query": "ai chief of staff",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/glossary/phase4/no-catch-up-for-chief-of-staff-support",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "gsc_average_position": 21.5,
-        "pages": [
-          "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
-        ]
-      }
-    },
-    {
-      "target_id": "si_f78a990580a6711e",
-      "query": "ai coach for high achievers",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/ai-coach-for-high-achievers",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "gsc_average_position": 11,
         "pages": [
           "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
         ]
@@ -347,20 +275,28 @@
       }
     },
     {
-      "target_id": "si_1f9931b4c3b24fc6",
-      "query": "human and ai coaching",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/human-coaching",
+      "target_id": "si_bf73058abe9eb520",
+      "query": "betterup alternative",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 4,
         "ctr": 0,
-        "gsc_average_position": 50,
+        "gsc_average_position": 17.5,
         "pages": [
-          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
+          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-betterup"
         ]
       }
+    },
+    {
+      "target_id": "si_1f9931b4c3b24fc6",
+      "query": "human and ai coaching",
+      "expected_owned_url": "https://spryexecutiveos.com/guides/ai-coaching-and-alternatives/",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
     },
     {
       "target_id": "si_3a22950b9a970a47",
@@ -411,6 +347,22 @@
       "query_metrics": null
     },
     {
+      "target_id": "si_e16057e8eb13bb40",
+      "query": "ai chief of staff",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/glossary/phase4/no-catch-up-for-chief-of-staff-support",
+      "truth_source": "google_search_console",
+      "truth_state": "GSC_ROW_PRESENT",
+      "query_metrics": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "gsc_average_position": 8.333333333333332,
+        "pages": [
+          "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
+        ]
+      }
+    },
+    {
       "target_id": "si_9d7e8f6e1ffe4150",
       "query": "ai for executive coaches",
       "expected_owned_url": "https://billionairehighperformancecoach.com/ai-vs-human-executive-coach-pros-cons-for-entrepreneurs",
@@ -459,22 +411,6 @@
       }
     },
     {
-      "target_id": "si_d8aecabbaf8d63bb",
-      "query": "is culture amp's ai coach enough, or do we need a separate coaching platform?",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-culture-amp",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "gsc_average_position": 10.666666666666666,
-        "pages": [
-          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-culture-amp"
-        ]
-      }
-    },
-    {
       "target_id": "si_0f5799e85c1d994e",
       "query": "using ai in executive coaching",
       "expected_owned_url": "https://billionairehighperformancecoach.com/synthesis-ai-executive-coaching",
@@ -487,22 +423,6 @@
         "gsc_average_position": 18.25,
         "pages": [
           "https://billionairehighperformancecoach.com/ai-executive-coach"
-        ]
-      }
-    },
-    {
-      "target_id": "si_e35558dd17e0bed1",
-      "query": "what are the best alternatives to torch for employee coaching?",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "gsc_average_position": 10.333333333333334,
-        "pages": [
-          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-torch"
         ]
       }
     },
@@ -523,22 +443,6 @@
       }
     },
     {
-      "target_id": "si_8ad2bb3f828fb497",
-      "query": "ai chief of staff tool",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-chief-of-staff-support-support",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "gsc_average_position": 75,
-        "pages": [
-          "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
-        ]
-      }
-    },
-    {
       "target_id": "si_779231051c618947",
       "query": "ai chief of staff tools",
       "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-chief-of-staff-support-support",
@@ -551,6 +455,22 @@
         "gsc_average_position": 13.333333333333334,
         "pages": [
           "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
+        ]
+      }
+    },
+    {
+      "target_id": "si_f78a990580a6711e",
+      "query": "ai coach for high achievers",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/demand/ai-coach-for-high-achievers",
+      "truth_source": "google_search_console",
+      "truth_state": "GSC_ROW_PRESENT",
+      "query_metrics": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "gsc_average_position": 11,
+        "pages": [
+          "https://billionairehighperformancecoach.com/ai-coach-vs-human-coach"
         ]
       }
     },
@@ -595,18 +515,18 @@
       }
     },
     {
-      "target_id": "si_be9a16a52891a797",
-      "query": "flipfactor vs betterup ai leadership assessment",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
+      "target_id": "si_d8aecabbaf8d63bb",
+      "query": "is culture amp's ai coach enough, or do we need a separate coaching platform?",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-culture-amp",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "gsc_average_position": 19.5,
+        "gsc_average_position": 10.666666666666666,
         "pages": [
-          "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/"
+          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-culture-amp"
         ]
       }
     },
@@ -627,16 +547,16 @@
       }
     },
     {
-      "target_id": "si_279bea1eca607bee",
-      "query": "torch coaching alternative",
+      "target_id": "si_e35558dd17e0bed1",
+      "query": "what are the best alternatives to torch for employee coaching?",
       "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 1,
         "ctr": 0,
-        "gsc_average_position": 15,
+        "gsc_average_position": 9,
         "pages": [
           "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-torch"
         ]
@@ -682,12 +602,27 @@
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 2,
         "ctr": 0,
-        "gsc_average_position": 36.666666666666664,
+        "gsc_average_position": 31,
         "pages": [
-          "https://billionairehighperformancecoach.com/vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-private-journaling-boundaries",
-          "https://billionairehighperformancecoach.com/vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-weekly-planning"
+          "https://billionairehighperformancecoach.com/vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-private-journaling-boundaries"
+        ]
+      }
+    },
+    {
+      "target_id": "si_8ad2bb3f828fb497",
+      "query": "ai chief of staff tool",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-chief-of-staff-support-support",
+      "truth_source": "google_search_console",
+      "truth_state": "GSC_ROW_PRESENT",
+      "query_metrics": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "gsc_average_position": 75,
+        "pages": [
+          "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
         ]
       }
     },
@@ -757,22 +692,6 @@
       }
     },
     {
-      "target_id": "si_8e40b53e0c78266d",
-      "query": "chief of staff ai",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/glossary/phase4/no-catch-up-for-chief-of-staff-support",
-      "truth_source": "google_search_console",
-      "truth_state": "GSC_ROW_PRESENT",
-      "query_metrics": {
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "gsc_average_position": 59,
-        "pages": [
-          "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
-        ]
-      }
-    },
-    {
       "target_id": "si_9302a36dce80b233",
       "query": "chief of staff tools",
       "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-chief-of-staff-support-support",
@@ -780,27 +699,27 @@
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 1,
         "ctr": 0,
-        "gsc_average_position": 27,
+        "gsc_average_position": 24,
         "pages": [
           "https://billionairehighperformancecoach.com/how-to-use-ai-like-a-chief-of-staff"
         ]
       }
     },
     {
-      "target_id": "si_daa867ee744fec4c",
-      "query": "founder burnout coaching london",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/answers/phase4/what-should-a-founder-do-when-recovering-from-burnout-and-needs-strategic-focus-support",
+      "target_id": "si_be9a16a52891a797",
+      "query": "flipfactor vs betterup ai leadership assessment",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
       "truth_source": "google_search_console",
       "truth_state": "GSC_ROW_PRESENT",
       "query_metrics": {
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "gsc_average_position": 20,
+        "gsc_average_position": 19.5,
         "pages": [
-          "https://billionairehighperformancecoach.com/questions/founder-burnout-coach-london/"
+          "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/"
         ]
       }
     },
@@ -845,12 +764,20 @@
       }
     },
     {
-      "target_id": "si_a14abe8c851048d3",
-      "query": "vs betterup",
-      "expected_owned_url": "https://billionairehighperformancecoach.com/vs/betterup/",
+      "target_id": "si_279bea1eca607bee",
+      "query": "torch coaching alternative",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/betterup-alternatives-ai-coaching/",
       "truth_source": "google_search_console",
-      "truth_state": "NO_GSC_ROW",
-      "query_metrics": null
+      "truth_state": "GSC_ROW_PRESENT",
+      "query_metrics": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "gsc_average_position": 15,
+        "pages": [
+          "https://billionairehighperformancecoach.com/comparisons/bhpc-vs-torch"
+        ]
+      }
     },
     {
       "target_id": "si_32f3803b2df5ecc9",
@@ -1384,6 +1311,30 @@
       "target_id": "si_1dc03d767578d87b",
       "query": "AI accountability system for overplanners and fitness consistency",
       "expected_owned_url": "https://billionairehighperformancecoach.com/synthesis-accountability-and-consistency",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
+    },
+    {
+      "target_id": "si_dfc54f738021b07a",
+      "query": "AI accountability system for upwardly mobile executives and performance routines",
+      "expected_owned_url": "https://billionairehighperformancecoach.com/vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-behavioral-follow-through",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
+    },
+    {
+      "target_id": "si_737be2d1fd9d6707",
+      "query": "AI accountability system for busy parents and self-trust rebuilding",
+      "expected_owned_url": "https://spryexecutiveos.com/how-to-use-ai-for-executive-coaching-and-accountability",
+      "truth_source": "google_search_console",
+      "truth_state": "NO_GSC_ROW",
+      "query_metrics": null
+    },
+    {
+      "target_id": "si_8b36985c859944db",
+      "query": "AI accountability system for busy parents and weekly review",
+      "expected_owned_url": "https://spryexecutiveos.com/how-to-use-ai-for-executive-coaching-and-accountability",
       "truth_source": "google_search_console",
       "truth_state": "NO_GSC_ROW",
       "query_metrics": null
