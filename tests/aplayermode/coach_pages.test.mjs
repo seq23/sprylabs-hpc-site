@@ -114,3 +114,16 @@ test('/vs/betterup/ moves once to the sourced comparison, keeps its source, and 
   assert.ok(fs.existsSync(new URL('vs/betterup/index.html', root)), 'source file kept');
   for (const f of ['sitemap-bhpc.xml', 'llms-full.txt', 'answers.json']) assert.ok(!read(f).includes('/vs/betterup/'), f);
 });
+
+// The manual's Gumroad listing said $49.00 when read on 22 December 2026.
+test('every buy button on the manual guide and preview pages shows the price', () => {
+  for (const [file, buttons] of [['download.html', 7], ['how-to-stop-procrastinating/index.html', 4]]) {
+    const links = [...read(file).matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+    const buy = links.filter(([, href]) => href.includes('gumroad.com/l/billionaire-high-performance-coach'));
+    assert.equal(buy.length, buttons, `${file}: ${buy.length} buy buttons`);
+    for (const [, , text] of buy) assert.match(text, /\$49\b/, `${file}: "${text}" has no price`);
+    for (const [, href, text] of links) {
+      if (/^https:\/\/(app\.)?aplayermode\.com/.test(href)) assert.match(text, /A Player Mode/, `${file}: "${text}" goes to ${href}`);
+    }
+  }
+});
