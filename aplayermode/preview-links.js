@@ -12,6 +12,7 @@
     '/about/': '/aplayermode/about',
     '/ai-chief-of-staff/': '/aplayermode/pages/ai-chief-of-staff',
     '/ai-executive-assistant/': '/aplayermode/pages/ai-executive-assistant',
+    '/akiflow-promo-code/': '/aplayermode/pages/akiflow-promo-code',
     '/weekly-plan/': '/aplayermode/pages/weekly-plan',
     '/coaching/': '/aplayermode/pages/coaching',
     '/founders/': '/aplayermode/pages/founders',
