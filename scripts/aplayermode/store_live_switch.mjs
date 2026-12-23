@@ -6,7 +6,8 @@
 // lookup for the app's bundle id in the US store. When Apple returns OUR app (bundle id AND
 // Apple id both match, US storefront URL), it writes that https App Store URL into
 // aplayermode/config.js stores.appStore, only ever from '' to the URL, and the workflow commits
-// it so Pages ships it: every "App Store" button on the site turns from "Coming soon" into a link.
+// it so Pages ships it. Both listings are public and the pages carry the two store links in their
+// HTML (22 Dec 2026), so no button waits on this run; with the URL already set it writes nothing.
 //
 // Census, every run: `OUTPUT <0|1> app_store_url_written` plus `APPLE: <state>`.
 // Named stops (exit 1, red): APPLE_LOOKUP_UNREADABLE (network, HTTP, not JSON, no resultCount),

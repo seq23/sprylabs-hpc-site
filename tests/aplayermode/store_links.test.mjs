@@ -21,7 +21,7 @@ const PUBLIC = [
   'search-loop.config.json', 'search-loop.aplayermode.config.json', 'config/entity.json',
 ];
 // Sentences that were live on 22 Dec 2026, after both listings were public.
-const STALE = /coming soon|awaiting[^.<]{0,30}approval|store approvals?\b|while apple reviews|not (?:currently )?listed in the app store|not in the google play|listing is (?:coming|still in development)|preparing (?:the google play|to launch the android)|currently working on creating mobile apps|waiting for (?:official approval|the iphone)/i;
+const STALE = /coming soon|awaiting[^.<]{0,30}approval|store approvals?\b|while apple reviews|not (?:currently )?listed in the app store|not in the google play|listing is (?:coming|still in development)|preparing (?:the google play|to launch the android)|currently working on creating mobile apps|waiting for (?:official approval|the iphone)|check back later|wait(?:ing)? for (?:the )?(?:official )?(?:mobile|android|app releas)|while you wait for|apps? (?:are|is) (?:still )?in development|without waiting for a store download|without needing a native|do not need a native app/i;
 
 const BUTTON_PAGES = ['aplayermode/index.html', 'aplayermode/pages/coaching.html', 'aplayermode/pages/ai-coach.html', 'aplayermode/pages/talk-to-an-ai-coach.html'];
 const hrefs = (html) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
