@@ -1,0 +1,85 @@
+/* https://aplayermode.com/weekly-plan/ only. Screen first; the print block makes one sheet on Letter and A4. */
+.weekly-plan h1 { font-size: clamp(1.75rem, 6.5vw, 2.6rem); }
+.weekly-plan .plan-start { margin-top: var(--apm-space-md); }
+.weekly-plan .plan { margin-top: var(--apm-space-lg); }
+.weekly-plan .box { margin-top: var(--apm-space-md); padding: var(--apm-space-md); background: var(--apm-surface); border: 1px solid var(--apm-line); border-radius: var(--apm-radius-lg); scroll-margin-top: 72px; }
+.weekly-plan .box h2, .weekly-plan .box h3 { margin: 0 0 var(--apm-space-xs); font-size: 1.15rem; }
+.weekly-plan .num { display: inline-block; min-width: 1.5em; color: var(--apm-accent); }
+.weekly-plan .hint { margin: 0 0 var(--apm-space-sm); font-size: 0.95rem; color: var(--apm-ink-muted); }
+.weekly-plan .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--apm-space-xs) var(--apm-space-sm); margin-top: var(--apm-space-sm); }
+.weekly-plan .outcome + .outcome, .weekly-plan .owe + .owe, .weekly-plan .wait + .wait, .weekly-plan .drop + .drop { padding-top: var(--apm-space-sm); border-top: 1px dashed var(--apm-line-strong); }
+.weekly-plan .owe + .wait { margin-top: var(--apm-space-lg); }
+.weekly-plan .cell { min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.weekly-plan .cell label { margin-bottom: 4px; font-size: 0.9rem; font-weight: 700; }
+.weekly-plan .cell input, .weekly-plan .cell textarea, .weekly-plan .copy-fallback { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--apm-ink); background: var(--apm-bg); border: 1px solid var(--apm-line-strong); border-radius: var(--apm-radius-sm); }
+.weekly-plan .cell textarea { resize: vertical; }
+.weekly-plan .pv, .weekly-plan .print-only { display: none; }
+.weekly-plan .sums { margin: var(--apm-space-md) 0 0; }
+.weekly-plan .sums div { display: flex; justify-content: space-between; gap: var(--apm-space-sm); padding: 4px 0; border-bottom: 1px solid var(--apm-line); }
+.weekly-plan .sums dt, .weekly-plan .sums dd { margin: 0; }
+.weekly-plan .sums dd { font-variant-numeric: tabular-nums; }
+.weekly-plan .sums .promise-hours { font-weight: 700; }
+.weekly-plan .fit { margin: var(--apm-space-md) 0 0; font-weight: 700; }
+.weekly-plan .fit.over { padding: var(--apm-space-sm); color: var(--apm-danger); background: var(--apm-danger-soft); border: 2px solid var(--apm-danger); border-radius: var(--apm-radius-sm); }
+.weekly-plan .example-label { display: inline-block; margin: 0; padding: 4px 12px; font-weight: 700; border: 1px solid var(--apm-line-strong); border-radius: var(--apm-radius-pill); }
+.weekly-plan .example h2 { font-size: 1.25rem; }
+.weekly-plan .example table { margin: var(--apm-space-xs) 0 0; }
+.weekly-plan .example table + table { margin-top: var(--apm-space-md); }
+.weekly-plan .copy-fallback { min-height: 220px; }
+.weekly-plan .handoff h2 { margin-top: 0; }
+.weekly-plan .handoff .qr-box { margin-top: var(--apm-space-sm); }
+.weekly-plan .handoff .qr-box:not(.is-live), .weekly-plan .handoff .qr-box:not(.is-live) + p { display: none; }
+/* With the script running, Dana's week takes the blank's place on request; without it, both are on the page. */
+.weekly-plan.has-script .example { display: none; }
+.weekly-plan.has-script.show-dana .example { display: block; }
+.weekly-plan.has-script.show-dana #plan { display: none; }
+@media (min-width: 640px) {
+  .weekly-plan .row.week { grid-template-columns: 260px; }
+  .weekly-plan .row.hours { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weekly-plan .row.outcome { grid-template-columns: minmax(0, 2fr) minmax(0, 2.6fr) 76px minmax(0, 1.6fr); }
+  .weekly-plan .row.owe, .weekly-plan .row.wait { grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr) minmax(0, 1.2fr); }
+  .weekly-plan .row.drop { grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr); }
+  .weekly-plan .outcome + .outcome, .weekly-plan .owe + .owe, .weekly-plan .wait + .wait, .weekly-plan .drop + .drop { padding-top: 0; border-top: 0; }
+  .weekly-plan .outcome + .outcome label, .weekly-plan .owe + .owe label, .weekly-plan .wait + .wait label, .weekly-plan .drop + .drop label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media print {
+  @page { margin: 0.35in; }
+  :root { color-scheme: light; --apm-bg: #fff; --apm-surface: #fff; --apm-surface-muted: #fff; --apm-ink: #000; --apm-ink-muted: #333; --apm-line: #999; --apm-line-strong: #777; --apm-accent: #000; --apm-danger: #000; --apm-danger-soft: #fff; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; font-size: 9.5pt; line-height: 1.3; }
+  .topbar, .footer, .weekly-plan .crumbs, .weekly-plan h1, .weekly-plan .definition, .weekly-plan .btn-row, .weekly-plan noscript, .weekly-plan .tools, .weekly-plan .handoff, .weekly-plan .related, .weekly-plan .byline, .weekly-plan .hint, .weekly-plan .back { display: none !important; }
+  .weekly-plan.section, .weekly-plan .wrap, .weekly-plan .narrow > * { max-width: none; margin: 0; padding: 0; }
+  .weekly-plan .plan { margin: 0; }
+  .weekly-plan .print-only { display: block; margin: 0; }
+  .weekly-plan .print-title { font-size: 13pt; }
+  .weekly-plan .print-foot { margin-top: 4px; font-size: 7.5pt; }
+  .weekly-plan .box { margin: 5px 0 0; padding: 3px 0 0; border: 0; border-top: 1px solid #999; border-radius: 0; break-inside: avoid; }
+  .weekly-plan .box h2, .weekly-plan .box h3 { margin: 0; font-size: 10.5pt; }
+  .weekly-plan .box p, .weekly-plan .box ul { margin: 2px 0; }
+  .weekly-plan .row { gap: 2px 10px; margin-top: 2px; padding: 0; border: 0; }
+  .weekly-plan .owe + .wait { margin-top: 6px; }
+  .weekly-plan .row.week { grid-template-columns: 260px; }
+  .weekly-plan .row.hours { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weekly-plan .row.outcome { grid-template-columns: minmax(0, 2fr) minmax(0, 2.6fr) 50px minmax(0, 1.4fr); }
+  .weekly-plan .row.owe, .weekly-plan .row.wait { grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr) minmax(0, 1.1fr); }
+  .weekly-plan .row.drop { grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr); }
+  .weekly-plan .outcome + .outcome label, .weekly-plan .owe + .owe label, .weekly-plan .wait + .wait label, .weekly-plan .drop + .drop label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .weekly-plan .cell { justify-content: flex-start; }
+  .weekly-plan .cell label { margin: 0; font-size: 7.5pt; color: #333; }
+  .weekly-plan .cell input, .weekly-plan .cell textarea { min-height: 2em; height: auto; padding: 0; font-size: 9.5pt; background: #fff; color: #000; border: 0; border-bottom: 1px solid #aaa; border-radius: 0; resize: none; }
+  .weekly-plan.has-script .cell input, .weekly-plan.has-script .cell textarea { display: none; }
+  /* The typed words, wrapped in full; empty, a ruled line to write on. */
+  .weekly-plan.has-script .pv { display: block; min-height: 2.3em; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid #aaa; }
+  .weekly-plan.has-script .c-outcome .pv, .weekly-plan.has-script .c-done .pv { min-height: 3.4em; }
+  .weekly-plan.has-script .c-week .pv, .weekly-plan.has-script .c-hours .pv, .weekly-plan.has-script .c-hrs .pv { min-height: 1.6em; }
+  .weekly-plan .sums { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 3px 0 0; }
+  .weekly-plan .sums div { gap: 6px; padding: 0; border: 0; }
+  .weekly-plan .sums dd { min-width: 2.5em; border-bottom: 1px solid #aaa; }
+  .weekly-plan .fit { margin: 3px 0 0; padding: 0; border: 0; }
+  .weekly-plan .example, .weekly-plan.has-script .example { display: none; }
+  .weekly-plan.has-script.show-dana .example { display: block; }
+  .weekly-plan .example h2 { font-size: 12pt; margin: 3px 0; }
+  .weekly-plan .example table { margin: 2px 0 0; width: 100%; border-collapse: collapse; }
+  .weekly-plan .example table + table { margin-top: 5px; }
+  .weekly-plan .example th, .weekly-plan .example td { padding: 1px 6px 1px 0; font-size: 9.5pt; text-align: left; }
+  .weekly-plan .example .why { margin-top: 6px; }
+}

@@ -260,7 +260,6 @@
 <script defer src="/assets/domain-context.js"></script>
 <script defer src="/aplayermode/config.js"></script>
 <script defer src="/aplayermode/app.js"></script>
-<script defer src="/aplayermode/coach-switch.js"></script>
 <script defer src="/aplayermode/preview-links.js"></script>
 </head>
 <body>
@@ -278,8 +277,7 @@
   <h1>Meet Cindy Mercer, your Virtual AI Coach</h1>
   <p class="definition"><span data-coach-name>Cindy Mercer</span> is the AI coach in A Player Mode. Bring a decision, a deadline or a promise that slipped. Cindy helps you work through what matters and decide what you can do next.</p>
   <p class="coach-disclosure">Cindy is a fictional AI coach. She is not a human coach, therapist, clinician or licensed advisor. In the US, call or text 988 for crisis support.</p>
-  <p class="coach-status" data-coach-soon="page-status"><b>Coming soon to the A Player Mode app.</b> Get the app to start with the five executive roles while live coaching is on the way.</p>
-  <template data-coach-live="page-status"><p class="coach-status is-live"><b>Live now in the A Player Mode app.</b> Open Cindy to talk it through.</p></template>
+  <p class="coach-status is-live"><b>Live now in the A Player Mode app.</b> Open Cindy to talk it through.</p>
 
   <section class="section-q">
     <h2>What to bring to Cindy</h2>
@@ -341,15 +339,13 @@
   </section>
 
   <aside class="next-step" aria-label="Get A Player Mode">
-    <div data-coach-soon="cta"><h2>Get A Player Mode</h2>
-    <p>Start with the executive roles in the app.</p></div>
-    <template data-coach-live="cta"><h2>Open A Player Mode</h2>
-    <p>Choose your plan in the app to get started with Cindy.</p></template>
+    <h2>Open A Player Mode</h2>
+    <p>Choose your plan in the app to get started with Cindy.</p>
     <div class="btn-row coach-get" data-coach-get>
-      <span class="store-btn is-soon" data-link="stores.googlePlay" aria-disabled="true"><span>Google Play</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Get it on Google Play</span></span>
-      <span class="store-btn is-soon" data-link="stores.appStore" aria-disabled="true"><span>App Store</span><span class="sub" data-soon-label>Coming soon</span><span class="sub" data-live-label hidden>Download on the App Store</span></span>
-      <span class="store-btn is-soon" data-link="beta.webApp" aria-disabled="true"><span>Open the web app</span><span class="sub" data-soon-label>Available soon</span><span class="sub" data-live-label hidden>Works in any browser</span></span>
+      <a class="store-btn" href="https://apps.apple.com/us/app/a-player-mode/id6834891654" rel="noopener"><span>App Store</span><span class="sub">Download on the App Store</span></a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aplayermode.app" rel="noopener"><span>Google Play</span><span class="sub">Get it on Google Play</span></a>
     </div>
+    <p class="small">The Virtual AI Coach plans are sold only in the iPhone and Android apps.</p>
     <p class="small">Plans auto-renew. Manage or cancel through the store or platform where you subscribed.</p>
   </aside>
 

@@ -12,6 +12,8 @@
     '/about/': '/aplayermode/about',
     '/ai-chief-of-staff/': '/aplayermode/pages/ai-chief-of-staff',
     '/ai-executive-assistant/': '/aplayermode/pages/ai-executive-assistant',
+    '/weekly-plan/': '/aplayermode/pages/weekly-plan',
+    '/coaching/': '/aplayermode/pages/coaching',
     '/founders/': '/aplayermode/pages/founders',
     '/parents/': '/aplayermode/pages/parents',
     '/roundtable/': '/aplayermode/pages/roundtable',
