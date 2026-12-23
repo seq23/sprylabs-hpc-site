@@ -106,3 +106,32 @@ test('every $49 buy button reads whole on a 320 px phone', async (t) => {
   assert.ok(contrasted > 0, 'no download button had its colour checked');
   assert.deepEqual(bad, []);
 });
+
+test('no comparison table is clipped on a 320 or 390 px phone', async (t) => {
+  const server = http.createServer((req, res) => {
+    const file = fileFor(req.url);
+    if (!file) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    res.end(fs.readFileSync(file));
+  });
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  const browser = await chromium.launch({ channel: 'chrome' });
+  t.after(async () => { await browser.close(); server.close(); });
+  const context = await browser.newContext();
+  await context.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const page = await context.newPage();
+  // The page hides sideways overflow, so a table that is too wide is cut off, not scrolled.
+  const clipped = [];
+  let tables = 0;
+  for (const name of ['betterup', 'coachhub', 'culture-amp', 'hone', 'torch']) {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`http://127.0.0.1:${server.address().port}/comparisons/bhpc-vs-${name}.html`);
+      const rights = await page.$$eval('table', (all) => all.map((table) => table.getBoundingClientRect().right));
+      tables += rights.length;
+      clipped.push(...rights.filter((right) => right > width).map((right) => `${name} at ${width}: table ends at ${Math.round(right)}`));
+    }
+  }
+  assert.ok(tables >= 10, `only ${tables} tables measured`);
+  assert.deepEqual(clipped, []);
+});

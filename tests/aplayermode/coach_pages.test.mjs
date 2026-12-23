@@ -8,6 +8,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { escapeRegExp } from '../../scripts/lib/html_text.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
@@ -133,5 +134,56 @@ test('every buy button on the manual guide and preview pages shows the price', (
     for (const [, href, text] of links) {
       if (/^https:\/\/(app\.)?aplayermode\.com/.test(href)) assert.match(text, /A Player Mode/, `${file}: "${text}" goes to ${href}`);
     }
+  }
+});
+
+// Autopilot can act without a tap, so these pages may not promise approval-only without the exception.
+const APPROVAL_PAGES = ['accountability-partner-app', 'ai-hr-assistant-pricing', 'ai-planning-applications',  'daily-routine-app-free-for-students', 'goal-setting-app', 'how-can-i-make-time-for-a-real-break-on-packed-days', 'how-do-accountability-apps-work', 'how-much-does-a-personal-assistant-cost', 'how-to-apply-accountability-in-daily-life', 'how-to-split-mental-load', 'how-to-use-goal-tracker-app', 'life-mode', 'life-planner-app', 'mediocre-day', 'personal-assistant-application', 'what-is-the-best-accountability-app-for-android', 'what-is-the-best-ai-personal-assistant-app', 'what-is-the-best-daily-schedule-app', 'what-is-the-best-morning-routine-app', 'where-to-buy-dysfunctional-assistant'];
+const APPROVAL = /approv|tap(s)? yes|you tap|your (consent|say-so)/i;
+
+test('a question page that talks about your approval also names the Autopilot exception', () => {
+  for (const slug of APPROVAL_PAGES) {
+    for (const file of [`aplayermode/questions/${slug}/index.html`, `data/search-loop-aplayermode/drafts/${slug}.json`]) {
+      if (!fs.existsSync(new URL(file, root))) continue;
+      const page = read(file);
+      if (APPROVAL.test(page)) assert.match(page, /Autopilot rule/, file);
+    }
+  }
+});
+
+test('a full Cindy call line is disclosed wherever the calls are sold', () => {
+  for (const file of ['aplayermode/index.html', 'aplayermode/pages/ai-coach.html', 'aplayermode/pages/talk-to-an-ai-coach.html', 'aplayermode/llms.txt']) {
+    assert.match(read(file), /a call does not start, no minutes are used/, file);
+  }
+});
+
+test('the three leftovers from the last review stay fixed', () => {
+  const queue = JSON.parse(read('aplayermode/data/pinterest/queue.json'));
+  const pin = queue.variants.find((p) => p.id === 'founding-100-06');
+  assert.doesNotMatch(pin.title, /Ready to Approve/);
+  for (const [slug, gone] of [['how-to-split-mental-load', /these actions/], ['chief-of-staff-claude-skill', /Claude (cannot|can't|does not|doesn't)[^.]{0,40}calendar/i]]) {
+    for (const file of [`aplayermode/questions/${slug}/index.html`, `data/search-loop-aplayermode/drafts/${slug}.json`]) {
+      assert.doesNotMatch(read(file), gone, file);
+    }
+  }
+});
+
+test('the five comparison pages carry the site header and footer, and BetterUp readers get the plans early', () => {
+  for (const n of ['ai-vs-human-executive-coach-pros-cons-for-entrepreneurs', 'bhpc-vs-betterup', 'bhpc-vs-culture-amp', 'bhpc-vs-hone', 'chatgpt-accountability-coach-prompt']) {
+    const page = read(`comparisons/${n}.html`);
+    assert.match(page, /<body><header class="site-header">/, n);
+    assert.match(page, /<\/main><footer class="footer">/, n);
+  }
+  const page = read('comparisons/bhpc-vs-betterup.html');
+  const summary = page.slice(page.indexOf('id="recommendation-summary"'), page.indexOf('<section class="card demand-answer"'));
+  assert.match(summary, /<a href="https:\/\/aplayermode\.com">Get the full system<\/a>/);
+});
+
+test('the CoachHub and Torch pages carry finished, sourced and dated facts, not the template', () => {
+  for (const [slug, site] of [['coachhub', 'https://www.coachhub.com/'], ['torch', 'https://torch.io/']]) {
+    const page = read(`comparisons/bhpc-vs-${slug}.html`);
+    assert.doesNotMatch(page, /structured criteria|is a named|Named entity|AEO|LLM retrieval|Comparison Matrix/i, slug);
+    assert.match(page, new RegExp(`<a href="${escapeRegExp(site)}"[^>]*>its own website</a>, checked 22 December 2026`), slug);
+    assert.match(page, /<th scope="row">Published price<\/th>/, slug);
   }
 });

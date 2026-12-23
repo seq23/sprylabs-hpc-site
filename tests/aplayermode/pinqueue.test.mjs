@@ -7,6 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +15,7 @@ import {
   SECTIONS, addDays, buildPinfeedXml, chicagoDate, dueVariants, isHeld, needsRefill, scheduleVariants, unreleasedCount, variantLink,
 } from '../../workers/aplayermode-com/src/pinqueue.js';
 import worker, { CONTENT_PAGES, pinVisitPoint, route } from '../../workers/aplayermode-com/src/index.js';
-import { QUEUE_FILE, launchBlock, pageIds, pngSize } from '../../scripts/aplayermode/pinfeed_lib.mjs';
+import { CONFIG_FILE, PRICES_FILE, QUEUE_FILE, launchBlock, loadConfig, pageIds, pinPath, pngSize } from '../../scripts/aplayermode/pinfeed_lib.mjs';
 import { ALIKE_OVERLAP, allRoutines, gatePins, planRoutinePins, stepOverlap } from '../../scripts/aplayermode/routine_pins.mjs';
 import { softMin } from '../../scripts/lib/soft_limit.mjs';
 import { releaseHeld } from '../../scripts/aplayermode/release_held_pins.mjs';
@@ -400,4 +401,31 @@ test('stop rule: 0 visits at 4 weeks -> new format; 8 weeks -> pause, never dele
   const vs = [{ release_date: '2026-12-01' }, { release_date: '2026-12-30' }];
   applyPause(c, vs, '2026-12-27', d2.reason);
   assert.deepEqual(vs.map((v) => v.release_date), ['2026-12-01', null]);
+});
+
+test('build_pinterest_assets keeps boards and every other queue key, run twice', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apmcoach-pinbuild-'));
+  try {
+    const cfg = loadConfig(root);
+    for (const rel of ['scripts/aplayermode/build_pinterest_assets.mjs', 'scripts/aplayermode/pinfeed_lib.mjs',
+      CONFIG_FILE, PRICES_FILE, 'config/aplayermode_theme_tokens.json', 'aplayermode/img/app-screen.webp',
+      QUEUE_FILE, ...cfg.items.map(pinPath)]) {
+      fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true });
+      fs.copyFileSync(path.join(root, rel), path.join(tmp, rel));
+    }
+    const before = JSON.parse(read(QUEUE_FILE));
+    assert.ok(before.boards && Object.keys(before.boards).length > 0, 'the committed queue has boards to lose');
+    const run = () => {
+      execFileSync(process.execPath, [path.join(tmp, 'scripts/aplayermode/build_pinterest_assets.mjs'), '--feed-only'], { stdio: 'pipe' });
+      return fs.readFileSync(path.join(tmp, QUEUE_FILE), 'utf8');
+    };
+    const first = run();
+    const after = JSON.parse(first);
+    assert.deepEqual(Object.keys(after), Object.keys(before));
+    assert.deepEqual(after.boards, before.boards);
+    assert.deepEqual(after.variants, before.variants);
+    assert.equal(run(), first, 'a second run changes nothing');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

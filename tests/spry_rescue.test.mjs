@@ -141,6 +141,8 @@ test('deploy output contains every keeper, omits retired HTML and advertises no 
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   assert.deepEqual(urls.sort(),[...keepers].map(r=>HOST+r).sort());
   for (const r of keepers) assert.ok(fs.existsSync('.pages-output/'+fileFor(r)));
+  // The published download page carries the refund line beside its buy buttons.
+  assert.match(fs.readFileSync('.pages-output/download.html','utf8'), /class="refund-line"[^>]*>All sales are final, except where the law/);
   for (const r of ledger.redirects) {
     assert.ok(!fs.existsSync('.pages-output/'+fileFor(r.from)),r.from);
     assert.ok(!urls.includes(HOST+r.from));

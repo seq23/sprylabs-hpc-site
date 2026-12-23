@@ -28,6 +28,7 @@ const out = path.join(root, '.pages-output');
 
 const { excluded, withholdDrafts, withholdRetired } = require('./lib/published_surface.cjs');
 const { completeOrganization, eachNode, ORG_NAME, isOrganizationNode } = require('./lib/organization_node.cjs');
+const { stamp: stampRefundWords } = require('./lib/refund_words.cjs');
 
 // Search Loop writes the article and its publisher stub. Add the current
 // entity fields to those pages at publish time, including articles already
@@ -58,8 +59,11 @@ function copyInto(srcDir, outDir, depth) {
     } else if (entry.isFile()) {
       if (isRetiredFile(path.relative(root, from))) continue;
       const relative = path.relative(root, from);
-      if (/^(?:aplayermode\/)?questions\/[a-z0-9-]+\/index\.html$/.test(relative)) {
-        fs.writeFileSync(to, completeQuestionPublisher(fs.readFileSync(from, 'utf8')));
+      if (relative.endsWith('.html')) {
+        const source = fs.readFileSync(from, 'utf8');
+        const question = /^(?:aplayermode\/)?questions\/[a-z0-9-]+\/index\.html$/.test(relative);
+        // Every page that sells the manual gets the refund line as it is published.
+        fs.writeFileSync(to, stampRefundWords(question ? completeQuestionPublisher(source) : source, relative));
       } else {
         fs.copyFileSync(from, to);
       }
