@@ -87,15 +87,15 @@ test('the Executive Suite and Autopilot cards say where the plan is sold and lin
   }
 });
 
-// A bare app.aplayermode.com link opened the front page with no plan, and join sold $9.99 (walk, 23 Dec 2026).
-test('the Executive Suite and Autopilot web links, button and structured data, name their own plan', () => {
+// The web app does not sell these two plans: its plan links open "Not sold from this link yet" (walk, 23 Dec 2026).
+test('nothing on the Executive Suite and Autopilot cards or offers leads to the web app, which does not sell them', () => {
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const offers = graph.flatMap((n) => [n.offers ?? []].flat());
-  for (const [name, id] of [['Executive Suite', 'suite'], ['Autopilot (', 'autopilot']]) {
-    const link = `https://app.aplayermode.com/join?plan=${id}`;
-    const html = card(name === 'Autopilot (' ? 'Autopilot &middot;' : name);
-    assert.deepEqual([...html.matchAll(/href="(https:\/\/app\.aplayermode\.com[^"]*)"/g)].map((m) => m[1]), [link], name);
-    const offer = offers.find((o) => o.name === name || (name === 'Autopilot (' && o.name?.startsWith(name)));
-    assert.equal(offer?.url, link, `${name} structured data`);
+  for (const [plan, offered] of [['Executive Suite', /^Executive Suite$/], ['Autopilot &middot;', /^Autopilot \(/]]) {
+    const links = [...card(plan).matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, STORES, `${plan} card links the two stores and nothing else`);
+    const offer = offers.find((o) => offered.test(o.name));
+    assert.ok(offer, `${plan} is in the structured data`);
+    assert.ok(STORES.includes(offer.url), `${plan} structured data points at a store: ${offer.url}`);
   }
 });
