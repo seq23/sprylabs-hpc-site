@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "billionairehighperformancecoach.com",
-  "generated_at": "2026-12-22T18:15:24.066Z",
-  "state": "running",
+  "generated_at": "2026-12-23T18:21:20.413Z",
+  "state": "off",
   "published": 0,
   "indexed": 10,
-  "pace": 10,
+  "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 1885,
+  "ai_bot_hits": 2100,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 70,
+  "held_by_cap": 60,
   "redirected": [],
   "cap": {
     "max_live_pages": 32,
@@ -22,12 +22,10 @@
     "why": "down from 36 to 32: Google impressions fell to 727 in the last 28 days from 1570 in the 28 before"
   },
   "notes": [
-    "BUILD held by the cap: 46 live engine page(s), cap 32 (down from 36 to 32: Google impressions fell to 727 in the last 28 days from 1570 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "strengthen of /questions/is-there-ai-for-personal-coaching/: the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"for a deeper look at how artificial intelligence compares to tradition...\", the page does not)",
-    "strengthen of /questions/how-to-work-through-burnout/ failed the gate, left as it was: invented: unsourced statistic \"Instead of attempting to sustain your usual pace, you must audit your current wo\"",
-    "strengthen of /questions/high-performance-expert/ failed the gate, left as it was: product claim: \"You can review our current offerings and tiers over at BHPC Pricing to see how structured methodologies replace guesswork.\" is not in the site's product facts (Fact 4 states BHPC costs $49 once with no subscription or tiers; the page implies multiple tiers exist.); say only what product.facts says about Billionaire High Performance Coach",
-    "AI misses: strengthened /questions/how-to-stop-being-overwhelmed/ for 1 AI answer miss(es)",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 2 checked, 0 changed"
+    "Search loop is switched off (mode=off)",
+    "site config lowers the mode to off",
+    "BUILD skipped: mode=off",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 2 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -161,15 +159,15 @@
       },
       {
         "id": "191b5adf3f5968188a30cf3ac33a6b8894e2a499",
-        "reason": "a strengthen on this page from 2026-12-19 is still settling (at most one per page per 14 days)"
+        "reason": "mode=off does not strengthen pages"
       },
       {
         "id": "604f2abff51ecba5a397f1855829861ba09fd0b2",
-        "reason": "a strengthen on this page from 2026-12-19 is still settling (at most one per page per 14 days)"
+        "reason": "mode=off does not strengthen pages"
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 29 row(s) (3 already above position 8, left alone)",
@@ -207,5 +205,5 @@
     ],
     "queued": []
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/51133278474"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/51403490813"
 }
