@@ -13,7 +13,7 @@ export const MAX_AGE_HOURS = 6;
 export function expectedSite({ event, schedule, inputSite }) {
   if (event === 'schedule') {
     if (schedule === '41 11 * * *') return 'billionairehighperformancecoach.com';
-    if (schedule === '41 14 * * *') return 'aplayermode.com';
+    if (schedule === '41 14 * * 1,3,5' || schedule === '41 14 * * 0,2,4,6') return 'aplayermode.com';
     return null;
   }
   if (event === 'workflow_dispatch') return inputSite || null;
