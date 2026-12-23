@@ -5,11 +5,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { consolidationRedirect } from '../functions/_lib/host_consolidation.js';
 import { FOLDED_ROUTES } from '../functions/_lib/fold_table.js';
+import { EXCLUDE } from '../scripts/lib/published_surface.cjs';
 
 const ORIGIN = 'https://billionairehighperformancecoach.com';
 const all = JSON.parse(fs.readFileSync('data/content/manual_redirects.json', 'utf8')).redirects;
 const moved = all.filter((r) => r.reason?.startsWith('Folded 2026-12-22:'));
-const movedRoutes = moved.map((r) => '/' + r.source_path.replace(/(\/index)?\.html$/, ''));
+const routeOf = (r) => '/' + r.source_path.replace(/(\/index)?\.html$/, '');
+const movedRoutes = moved.map(routeOf);
+// Older redirects that had followed a moved page, now pointed at the page for their own subject.
+const retargeted = all.filter((r) => r.reason?.includes('Retargeted 2026-12-22'));
 const sitemap = fs.readFileSync('sitemap-bhpc.xml', 'utf8');
 const KEPT = [
   '/answers/phase4/how-can-i-create-a-daily-operating-system-to-reduce-decision-fatigue',
@@ -40,7 +44,8 @@ test('the 42 moved pages answer every spelling with one 301 to their target, on 
 });
 
 test('every target is one hop: a live, indexable, self-canonical page that redirects nowhere', () => {
-  for (const { target } of moved) {
+  assert.ok(retargeted.length > 0, 'no retargeted row read');
+  for (const { target } of [...moved, ...retargeted]) {
     const url = new URL(target, ORIGIN);
     const file = fileFor(url.pathname);
     assert.ok(file, `${target}: no page`);
@@ -83,6 +88,42 @@ test('the sitemap and every page Google is told about hold no link to a moved pa
   }
   assert.ok(links > 1000, `read ${links} links`);
   assert.deepEqual(offences, []);
+});
+
+test('the 42 moved pages are kept, out of the published build', () => {
+  for (const [i, entry] of moved.entries()) {
+    assert.ok(fs.existsSync(`data/retired_pages/${entry.source_path}`), `${entry.source_path}: page not kept`);
+    assert.equal(fileFor(movedRoutes[i]), undefined, `${movedRoutes[i]}: still served`);
+  }
+  assert.ok(EXCLUDE.has('data'), 'data/ would be published');
+});
+
+test('no listed page, hidden page data or llms file still prints a moved address', () => {
+  const files = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => new URL(m[1]).pathname)
+    .map((p) => (p === '/' ? './index.html' : fileFor(p)))
+    .filter(Boolean);
+  assert.ok(files.length > 400, `read ${files.length} pages`);
+  const moved_address = new RegExp(`(?:${movedRoutes.join('|')})(?![a-z0-9-])`);
+  const offences = [...files, 'llms.txt', 'llms-full.txt']
+    .map((f) => [f, fs.readFileSync(f, 'utf8').match(moved_address)?.[0]])
+    .filter(([, hit]) => hit);
+  assert.deepEqual(offences, []);
+});
+
+test('an older redirect answers with the page for its own subject', () => {
+  const lands = (route) => consolidationRedirect(ORIGIN + route);
+  assert.equal(
+    lands('/use-cases/phase4/a-player-mode-for-a-builder-who-is-closing-a-chaotic-week'),
+    `${ORIGIN}/how-to-run-a-weekly-review-with-ai`,
+  );
+  assert.equal(
+    lands('/vs/phase4/billionaire-high-performance-coach-vs-bullet-journal-for-private-journaling-boundaries'),
+    `${ORIGIN}/vs/bullet-journal/`,
+  );
+  for (const entry of retargeted) {
+    assert.equal(lands(routeOf(entry)), new URL(entry.target, ORIGIN).href, entry.source_path);
+  }
 });
 
 test('pages with a view stay, and the slash rule shadows no live folder', () => {

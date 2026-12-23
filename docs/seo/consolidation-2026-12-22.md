@@ -2,8 +2,21 @@
 
 49 `phase4` pages had no Search Console view. 42 are now one permanent 301 each to the
 closest page on the same topic (`data/content/manual_redirects.json`, `served_by: "edge"`,
-reason on each row). None was noindexed: each had a close match. Their source HTML stays in
-the tree, so a page comes back by removing its rows and rebuilding the fold table.
+reason on each row). None was noindexed: each had a close match.
+
+The 42 page files are kept in `data/retired_pages/`, at their old paths under that folder.
+`data/` is never published, so they are not served. Their entries in `llms-full.txt` and in the
+hidden page data of 6 topic pages were removed.
+
+To bring one page back: move its file from `data/retired_pages/` to its old path, delete its row
+in `data/content/manual_redirects.json`, rebuild both tables (below) and add its `<url>` back to
+`sitemap-bhpc.xml`. Reverting the pull request brings all 42 back at once.
+
+Older redirects that had followed one of these pages were re-pointed so they stay one hop. Where
+that landed off the old address's subject, the target was chosen again from the address itself
+(`reason` ends "Retargeted 2026-12-22 to the closest page for its own subject"). Comparisons with
+an online course or a mastermind stay on `/executive-coach-alternative/`: the site has no page
+about either.
 
 7 were kept, not moved, because Search Console shows 1 or 2 impressions under their `.html`
 address:
