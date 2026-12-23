@@ -52,6 +52,7 @@ test('each feature the page sells names its plan and that plan\'s price beside i
   assert.match(between('<div class="call-top">', '</div>'), AUTOPILOT, 'example call');
   assert.match(between('<p class="small muted hero-roles-note">', '</p>'), AUTOPILOT, 'Cindy under the hero');
   assert.match(between('id="five-roles"', '</section>'), ROUNDTABLE, 'five roles');
+  assert.match(between('id="coach-modes"', '</section>'), ROUNDTABLE, 'the modes');
   assert.match(between('id="your-game"', '</section>'), ROUNDTABLE, 'your game');
   assert.match(between('id="why-not-chatgpt"', '</section>'), ROUNDTABLE, 'the chatbot comparison');
 });
@@ -98,4 +99,9 @@ test('nothing on the Executive Suite and Autopilot cards or offers leads to the 
     assert.ok(offer, `${plan} is in the structured data`);
     assert.ok(STORES.includes(offer.url), `${plan} structured data points at a store: ${offer.url}`);
   }
+});
+
+// A mindset role that sounds clinical: the card itself says it is not therapy (her ruling, 23 Dec 2026).
+test('the Cognitive Mindset Coach card says it is not therapy', () => {
+  assert.match(home, /<b>Cognitive Mindset Coach<\/b><span>[^<]*Not therapy\.<\/span>/);
 });

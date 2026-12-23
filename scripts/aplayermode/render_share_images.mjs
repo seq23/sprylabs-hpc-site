@@ -67,7 +67,7 @@ export const PICTURES = [
       `<div class="bar"></div>
        <div class="copy" data-solo="copy"><p class="kick">A Player Mode</p>
          <h1>Billionaires have an executive team. Now you do too.</h1>
-         <ul><li>Executive Coach</li><li>Executive Assistant</li><li>Chief of Staff</li><li>Accountability Partner</li><li>Cognitive Behavioral Mindset Coach</li></ul></div>
+         <ul><li>Executive Coach</li><li>Executive Assistant</li><li>Chief of Staff</li><li>Accountability Partner</li><li>Cognitive Mindset Coach</li></ul></div>
        ${phone({ left: 846, top: 58, width: 236 })}
        <p class="foot" data-solo="foot">aplayermode.com</p>`),
   },
