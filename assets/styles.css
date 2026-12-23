@@ -434,6 +434,12 @@ th, td{
   vertical-align: top;
 }
 th{ background: rgba(0,0,0,0.03); }
+/* Comparison tables fit a phone: equal columns that wrap, never a clipped third column. */
+main table.fit-table{ table-layout: fixed; width: 100%; }
+table.fit-table th, table.fit-table td{ overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+@media (max-width: 560px){
+  table.fit-table th, table.fit-table td{ padding: 7px 6px; font-size: .8rem; line-height: 1.35; }
+}
 /* Anchor spacing */
 [id]{ scroll-margin-top: 86px; }
 
