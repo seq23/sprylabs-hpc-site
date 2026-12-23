@@ -25,7 +25,8 @@ test('a stale or undated report is refused, six hours is the edge', () => {
 test('no expected site is refused, never passed', () => assert.match(checkReport(report(), null, NOW).stop, /SITE_UNKNOWN/));
 test('each schedule and a manual run map to their site; anything else is unknown', () => {
   assert.equal(expectedSite({ event: 'schedule', schedule: '41 11 * * *' }), 'billionairehighperformancecoach.com');
-  assert.equal(expectedSite({ event: 'schedule', schedule: '41 14 * * *' }), APM);
+  assert.equal(expectedSite({ event: 'schedule', schedule: '41 14 * * 1,3,5' }), APM);
+  assert.equal(expectedSite({ event: 'schedule', schedule: '41 14 * * 0,2,4,6' }), APM);
   assert.equal(expectedSite({ event: 'workflow_dispatch', inputSite: APM }), APM);
   assert.equal(expectedSite({ event: 'schedule', schedule: '0 0 * * *' }), null);
   assert.equal(expectedSite({ event: 'workflow_dispatch', inputSite: '' }), null);
