@@ -1188,3 +1188,7 @@ Served by the edge (`functions/_lib/fold_table.js`, from `data/content/manual_re
 | `/whitepapers/state-of-comparison-executive.html` | `/whitepapers/state-of-ai-executive-coaching` | Permanent 301 (edge), folded 8 Nov 2026 |
 | `/whitepapers/state-of-founder-and-workflows.html` | `/whitepapers/state-of-ai-coaching-founder` | Permanent 301 (edge), folded 8 Nov 2026 |
 | `/whitepapers/state-of-how-tracks-work-the-missing-layer-in-most-produc.html` | `/whitepapers/` | Permanent 301 (edge), folded 8 Nov 2026 |
+
+## Folded 22 Dec 2026 (no Search Console views in 100 days)
+
+42 pages, listed with their targets in [seo/consolidation-2026-12-22.md](seo/consolidation-2026-12-22.md).

@@ -39,7 +39,10 @@ export function consolidationRedirect(url) {
   try { parsed = new URL(url); } catch { return null; }
   if (!CONSOLIDATION_HOSTS.includes(parsed.hostname.toLowerCase())) return null;
   const key = routeKeyFor(parsed.pathname);
-  const target = CONSOLIDATED_ROUTES.get(key) || FOLDED_ROUTES.get(key);
+  // /old-page/ is the same folded file page as /old-page. Without this it took two hops (Pages' own
+  // slash redirect, then the 301). tests/bhpc_recovery_fold.test.mjs holds that no live folder is shadowed.
+  const target = CONSOLIDATED_ROUTES.get(key) || FOLDED_ROUTES.get(key)
+    || (key.endsWith('/') ? FOLDED_ROUTES.get(key.slice(0, -1)) : undefined);
   if (!target) return null;
   const out = new URL(target);
   out.search = parsed.search;
