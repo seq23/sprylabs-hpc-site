@@ -16,6 +16,7 @@ import { routeOwnerResponse } from './_lib/route_owner_host.js';
 import { consolidationResponse } from './_lib/host_consolidation.js';
 import { spryRescueResponse } from './_lib/spry_rescue.js';
 import { BUILD_ID } from './_lib/build_id.js';
+import { adminWallResponse } from './_lib/admin_wall.js';
 
 export async function onRequest(context) {
   const { request } = context;
@@ -34,6 +35,9 @@ export async function onRequest(context) {
   if (rescued) return rescued;
   const owner = routeOwnerResponse(request);
   if (owner) return owner;
+  // Admin pages need a signed-in session; see functions/_lib/admin_wall.js.
+  const walled = await adminWallResponse(request, context.env);
+  if (walled) return walled;
   if (!isPagePath(new URL(request.url).pathname)) return context.next();
   return serveWithEdgeCache({
     request,
