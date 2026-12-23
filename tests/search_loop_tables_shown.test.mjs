@@ -24,3 +24,11 @@ test('every table a draft holds is on its published page', () => {
     }
   }
 });
+
+test('the getting-started steps on the virtual assistant page are a list, in the page and its draft', () => {
+  const draft = JSON.parse(fs.readFileSync('data/search-loop-aplayermode/drafts/what-is-virtual-assistant-app.json', 'utf8'));
+  const { bullets = [] } = draft.sections.find((s) => s.heading === 'How do you get started with a digital assistant?');
+  assert.ok(bullets.length >= 3, 'the steps are no longer a list in the draft');
+  const html = fs.readFileSync('aplayermode/questions/what-is-virtual-assistant-app/index.html', 'utf8');
+  for (const step of bullets) assert.ok(html.includes(`<li>${esc(step)}</li>`), `the page lost the step "${step}"`);
+});
