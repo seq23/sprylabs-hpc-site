@@ -106,7 +106,7 @@ test('from 1 February 2027 the BetterUp page says ended, and not a minute before
 
 test('/vs/betterup/ moves once to the sourced comparison, keeps its source, ships no copy, and is listed nowhere', () => {
   const rules = read('_redirects').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/));
-  const first = (p) => rules.find(([from]) => from === p || (from.includes('*') && new RegExp(`^${from.replace('*', '.*')}$`).test(p)));
+  const first = (p) => rules.find(([from]) => from === p || (from.includes('*') && new RegExp(`^${from.replaceAll('*', '.*')}$`).test(p)));
   const to = '/comparisons/bhpc-vs-betterup';
   for (const p of ['/vs/betterup', '/vs/betterup/', '/vs/betterup/index.html']) assert.deepEqual(first(p)?.slice(1), [to, '301'], p);
   assert.equal(first(to), undefined, 'the target redirects again: a loop or a chain');
