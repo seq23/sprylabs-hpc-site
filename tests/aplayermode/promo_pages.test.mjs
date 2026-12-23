@@ -81,6 +81,71 @@ for (const rival of RIVALS) {
   });
 }
 
+// Promo sections on pages that already existed (R2): same rules, scoped to the new section,
+// plus no block anywhere on the page showing a rival's monthly price without their yearly one.
+const SECTIONS = [
+  { route: '/alternatives/daily-planners/', id: 'sunsama-promo-code', name: 'Sunsama', link: 'https://www.sunsama.com/pricing', monthly: ['$22', '$264'], yearly: ['$17', '$204'], yearTotal: 20400, read: '23 December 2026', readIso: '2026-12-23' },
+  { route: '/alternatives/motion/', id: 'motion-promo-code', name: 'Motion', link: 'https://www.usemotion.com/pricing', monthly: ['$49', '$588'], yearly: ['$29', '$348'], yearTotal: 34800, read: '23 December 2026', readIso: '2026-12-23' },
+];
+const has = (said, figures) => figures.some((f) => new RegExp(`\\${f}(?![\\d.])`).test(said));
+
+for (const rival of SECTIONS) {
+  const html = read(pages[rival.route]);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const sections = main.match(/<section[\s\S]*?<\/section>/g) ?? [];
+  const promo = sections.find((s) => s.includes(`id="${rival.id}"`)) ?? '';
+  const said = text(promo);
+
+  test(`${rival.route}: the ${rival.name} section comes first and answers: no code seen, where, when, not affiliated`, () => {
+    assert.equal(sections[0], promo, 'the promo answer is the first section under the title');
+    assert.match(said, /no (promo )?code/i);
+    assert.ok(promo.includes(`href="${rival.link}"`), 'it links the page we read');
+    assert.ok(said.includes(rival.read), 'it dates the reading');
+    assert.ok(said.includes(`not affiliated with ${rival.name}`));
+    assert.match(said, /no free trial/i, 'their trial is not passed off as ours');
+  });
+
+  test(`${rival.route}: the ${rival.name} figures are ours from the price config, theirs never monthly without yearly`, () => {
+    const intro = prices.intro_offers.introductory;
+    const plan = prices.plan_prices.chief_of_staff;
+    const yearOne = intro.monthlyUsdCents * intro.months + intro.thenMonthlyUsdCents * (12 - intro.months);
+    for (const figure of [usd(intro.monthlyUsdCents), usd(intro.thenMonthlyUsdCents), usd(yearOne), usd(plan.monthlyUsdCents * 12), usd(plan.annualUsdCents)]) {
+      assert.ok(said.includes(figure), `missing our figure ${figure}`);
+    }
+    // Where their yearly plan is cheaper than our first year, the section says so.
+    if (rival.yearTotal < yearOne) assert.match(said, new RegExp(`${rival.name} costs less than A Player Mode`));
+    const blocks = [...sections, ...(main.match(/<h1>[\s\S]*?<\/h1>/g) ?? []), ...[...html.matchAll(/(?:content="|"(?:text|description|headline)": ")([^"]*)/g)].map((m) => m[1])];
+    const priced = blocks.filter((b) => has(text(b), rival.monthly));
+    assert.ok(priced.length >= 3, 'the page must actually show the rival price');
+    for (const b of priced) assert.ok(has(text(b), rival.yearly), `monthly without yearly: ${text(b).slice(0, 100)}`);
+    for (const s of sections.filter((x) => has(text(x), rival.monthly) && !x.includes('class="faq"'))) {
+      assert.ok(s.includes(`href="${rival.link}"`), `a rival price with no link: ${text(s).slice(0, 80)}`);
+      assert.ok(text(s).includes(rival.read), `a rival price with no date: ${text(s).slice(0, 80)}`);
+    }
+    for (const sentence of said.split(/(?<=[.!?])\s+/).filter((x) => x.includes('A Player Mode'))) {
+      assert.doesNotMatch(sentence, /e-?mail|inbox/i);
+    }
+  });
+
+  test(`${rival.route}: the ${rival.name} reading warns when old and never fails`, () => {
+    const warning = staleFactWarning(rival, new Date());
+    if (!warning) return;
+    console.warn(`WARNING: ${warning}`);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `WARNING: ${warning}\n`);
+  });
+}
+
+test('the accountability and founder routine pages show the real app screen and lead to the plans', () => {
+  assert.match(read('aplayermode/index.html'), /<section[^>]* id="plans"/, 'the home page has the pricing part we link to');
+  for (const route of ['/accountability-app/', '/routines/founder-daily-routine/']) {
+    const html = read(pages[route]);
+    const first = html.match(/<\/h1>\s*<p class="definition">([\s\S]*?)<\/p>/)?.[1] ?? '';
+    assert.ok(first.includes('href="/#plans"'), `${route}: the first paragraph does not lead to the plans`);
+    const img = html.match(/<img[^>]*src="\/aplayermode\/img\/app-screen\.webp"[^>]*>/)?.[0] ?? '';
+    assert.match(img, /alt="[^"]{40,}"/, `${route}: no app screenshot with a description`);
+  }
+});
+
 test('the old-reading warning starts after 45 days', () => {
   const rival = { name: 'X', route: '/x/', readIso: '2026-12-23' };
   assert.equal(staleFactWarning(rival, new Date('2027-02-06T00:00:00Z')), null);
