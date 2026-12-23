@@ -90,7 +90,9 @@ test('the old-reading warning starts after 45 days', () => {
 test('the BetterUp page stays an unpublished draft until a person has read BetterUp', () => {
   const draft = read('data/drafts/aplayermode/betterup-promo-code.html');
   assert.match(draft, /<meta name="robots" content="noindex/);
-  assert.match(text(draft.replace(/<!--[\s\S]*?-->/g, '')), /couldn't check/i);
+  // The words must be on the page itself, not only in a comment to the next editor.
+  const shown = draft.split('<!--').map((part, i) => (i ? part.slice(part.indexOf('-->') + 3) : part)).join('');
+  assert.match(text(shown), /couldn't check/i);
   assert.ok(!Object.keys(pages).some((r) => r.includes('betterup')), 'no route');
   const published = readdirSync(new URL('aplayermode/', ROOT), { recursive: true }).filter((f) => /\.(html|txt|xml|js)$/.test(f));
   assert.ok(published.length > 20, 'the published files were actually read');
