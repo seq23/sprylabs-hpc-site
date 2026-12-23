@@ -11,7 +11,8 @@ test('the committed config points at the product host and is at rest, or a blitz
   assert.equal(cfg.base_url, 'https://billionairehighperformancecoach.com');
   assert.ok(!JSON.stringify({ ...cfg, blitz: undefined, allowed_link_targets: undefined }).match(/spryexecutiveos\.com/), 'config still targets the sunset host');
   if (!cfg.blitz.ends_on) {
-    assert.equal(cfg.mode, cfg.blitz.off.mode);
+    // A recorded pause (tests/search_loop_pause.test.mjs) holds the mode at off; otherwise the resting mode.
+    assert.equal(cfg.mode, cfg.paused ? 'off' : cfg.blitz.off.mode);
     assert.deepEqual(cfg.cap, cfg.blitz.off.cap);
     assert.ok(apply(cfg, 'status').line.startsWith('blitz off'));
   } else {
