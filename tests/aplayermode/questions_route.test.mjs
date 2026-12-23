@@ -65,11 +65,30 @@ test('a slug with no page is the apex 404, never the Pages project\'s own 404 pa
   assert.doesNotMatch(r.body, /Billionaire High Performance Coach/);
 });
 
-test('a page the engine merged answers 301 to its target on the apex', async () => {
+test('a page the engine merged answers one 301 to its target on the apex, even while the origin still serves the old file', async () => {
   const redirects = { redirects: [{ source: '/questions/old-question/', target: '/questions/new-question/' }] };
-  const r = await serve('/questions/old-question/', (p) => (p === '/aplayermode/questions/redirects.json' ? json(redirects) : p === '/aplayermode/404' ? html(APEX_404) : html(PAGES_404, 404)));
-  assert.equal(r.status, 301);
-  assert.equal(r.location, 'https://aplayermode.com/questions/new-question/');
+  // Cloudflare Pages keeps a deleted file cached for up to a week, so the old page can still answer 200.
+  for (const oldFile of [html(PAGES_404, 404), html('<h1>the deleted page, still cached</h1>')]) {
+    const r = await serve('/questions/old-question/', (p) => (p === '/aplayermode/questions/redirects.json' ? json(redirects) : p === '/aplayermode/404' ? html(APEX_404) : oldFile.clone()));
+    assert.equal(r.status, 301);
+    assert.equal(r.location, 'https://aplayermode.com/questions/new-question/');
+    assert.ok(!r.asked.includes('/aplayermode/questions/old-question/'), 'the removed page is never fetched');
+  }
+});
+
+test('a live question page still answers 200, whether the redirect list names others or cannot be read', async () => {
+  const others = json({ redirects: [{ source: '/questions/old-question/', target: '/questions/ai-planner-app/' }] });
+  for (const list of [others, html('oops', 500)]) {
+    const r = await serve('/questions/ai-planner-app/', (p) => (p === '/aplayermode/questions/redirects.json' ? list.clone() : p === '/aplayermode/questions/ai-planner-app/' ? html('<h1>AI planner app</h1>') : html(PAGES_404, 404)));
+    assert.equal(r.status, 200);
+    assert.match(r.body, /AI planner app/);
+  }
+});
+
+test('no committed question page is also listed as removed (the list wins, so such a page would be unreachable)', () => {
+  const listed = JSON.parse(read('aplayermode/questions/redirects.json')).redirects.map((x) => x.source);
+  assert.ok(listed.includes('/questions/accountability-partner-app/'), 'the merged page is listed');
+  for (const source of listed) assert.ok(!fs.existsSync(path.join(ROOT, 'aplayermode', source, 'index.html')), `${source} is committed and listed as removed`);
 });
 
 test('a redirect list that cannot be read, or names another host, is a 404, never a redirect', async () => {
