@@ -26,7 +26,7 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, '.pages-output');
 
-const { excluded } = require('./lib/published_surface.cjs');
+const { excluded, withholdDrafts } = require('./lib/published_surface.cjs');
 const { completeOrganization, eachNode, ORG_NAME, isOrganizationNode } = require('./lib/organization_node.cjs');
 
 // Search Loop writes the article and its publisher stub. Add the current
@@ -71,6 +71,7 @@ function copyInto(srcDir, outDir, depth) {
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 copyInto(root, out, 0);
+withholdDrafts(out, process.env);
 
 const missing = [];
 for (const name of ['sitemap.xml', 'sitemap-spry.xml', 'sitemap-bhpc.xml']) {
