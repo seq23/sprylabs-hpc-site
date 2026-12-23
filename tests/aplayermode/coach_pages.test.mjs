@@ -160,7 +160,7 @@ test('the three leftovers from the last review stay fixed', () => {
   const queue = JSON.parse(read('aplayermode/data/pinterest/queue.json'));
   const pin = queue.variants.find((p) => p.id === 'founding-100-06');
   assert.doesNotMatch(pin.title, /Ready to Approve/);
-  for (const [slug, gone] of [['how-to-split-mental-load', /these actions/], ['chief-of-staff-claude-skill', /(cannot|can't|does not|doesn't) (access|read|see) your (calendar|email)/i]]) {
+  for (const [slug, gone] of [['how-to-split-mental-load', /these actions/], ['chief-of-staff-claude-skill', /Claude (cannot|can't|does not|doesn't)[^.]{0,40}calendar/i]]) {
     for (const file of [`aplayermode/questions/${slug}/index.html`, `data/search-loop-aplayermode/drafts/${slug}.json`]) {
       assert.doesNotMatch(read(file), gone, file);
     }
