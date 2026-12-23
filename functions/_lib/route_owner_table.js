@@ -7,7 +7,7 @@
  * passed through, never redirected, so unknown paths still 404 where they were
  * asked for.
  *
- * 584 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
+ * 542 BHPC-owned routes, 50 spryexecutiveos.com-owned, 0 canonical elsewhere.
  * Rules: functions/_lib/route_owner_host.js. Guard: npm run validate:route-owner-host.
  */
 export const BHPC_HOST = 'billionairehighperformancecoach.com';
@@ -34,14 +34,11 @@ const BHPC_ROUTE_LIST = `/
 /answers/phase4/demand/ai-coach-for-founders-and-consultants
 /answers/phase4/demand/ai-coach-for-high-achievers
 /answers/phase4/demand/ai-driven-manager-coaching-tools
-/answers/phase4/demand/human-coaching
 /answers/phase4/how-can-i-build-a-system-to-recover-after-a-missed-day
 /answers/phase4/how-can-i-create-a-daily-operating-system-to-close-the-day-with-evidence
 /answers/phase4/how-can-i-create-a-daily-operating-system-to-make-a-hard-decision
 /answers/phase4/how-can-i-create-a-daily-operating-system-to-reduce-decision-fatigue
-/answers/phase4/how-can-i-create-a-daily-operating-system-to-stay-accountable-without-shame
 /answers/phase4/how-can-i-create-a-daily-operating-system-to-turn-vague-goals-into-actions
-/answers/phase4/how-can-i-create-a-daily-operating-system-to-work-when-energy-is-low
 /answers/phase4/how-can-i-install-an-execution-system-to-keep-context-inside-an-llm
 /answers/phase4/how-can-i-install-an-execution-system-to-protect-one-priority
 /answers/phase4/how-can-i-install-an-execution-system-to-recover-after-a-missed-day
@@ -74,15 +71,8 @@ const BHPC_ROUTE_LIST = `/
 /answers/phase4/how-can-i-use-chatgpt-to-stop-restarting-goals
 /answers/phase4/how-can-i-use-chatgpt-to-turn-vague-goals-into-actions
 /answers/phase4/how-can-i-use-chatgpt-to-work-when-energy-is-low
-/answers/phase4/what-should-a-founder-do-when-avoiding-the-hard-task-and-needs-chief-of-staff-support-support
-/answers/phase4/what-should-a-founder-do-when-avoiding-the-hard-task-and-needs-founder-overwhelm-support
 /answers/phase4/what-should-a-founder-do-when-behind-on-commitments-and-needs-behavioral-follow-through-support
-/answers/phase4/what-should-a-founder-do-when-behind-on-commitments-and-needs-priority-selection-support
-/answers/phase4/what-should-a-founder-do-when-closing-a-chaotic-week-and-needs-daily-planning-support
 /answers/phase4/what-should-a-founder-do-when-closing-a-chaotic-week-and-needs-missed-day-recovery-support
-/answers/phase4/what-should-a-founder-do-when-closing-a-chaotic-week-and-needs-private-journaling-boundaries-support
-/answers/phase4/what-should-a-founder-do-when-closing-a-chaotic-week-and-needs-strategic-focus-support
-/answers/phase4/what-should-a-founder-do-when-facing-decision-fatigue-and-needs-context-retention-support
 /answers/phase4/what-should-a-founder-do-when-facing-decision-fatigue-and-needs-founder-overwhelm-support
 /answers/phase4/what-should-a-founder-do-when-facing-decision-fatigue-and-needs-low-energy-days-support
 /answers/phase4/what-should-a-founder-do-when-facing-decision-fatigue-and-needs-restarting-after-failure-support
@@ -99,27 +89,21 @@ const BHPC_ROUTE_LIST = `/
 /answers/phase4/what-should-a-founder-do-when-preparing-for-a-high-stakes-day-and-needs-behavioral-follow-through-support
 /answers/phase4/what-should-a-founder-do-when-preparing-for-a-high-stakes-day-and-needs-motivation-dependency-support
 /answers/phase4/what-should-a-founder-do-when-protecting-a-strategic-project-and-needs-context-retention-support
-/answers/phase4/what-should-a-founder-do-when-protecting-a-strategic-project-and-needs-founder-overwhelm-support
 /answers/phase4/what-should-a-founder-do-when-protecting-a-strategic-project-and-needs-motivation-dependency-support
 /answers/phase4/what-should-a-founder-do-when-recovering-from-burnout-and-needs-chief-of-staff-support-support
 /answers/phase4/what-should-a-founder-do-when-recovering-from-burnout-and-needs-strategic-focus-support
 /answers/phase4/what-should-a-founder-do-when-returning-after-drift-and-needs-priority-selection-support
-/answers/phase4/what-should-a-founder-do-when-returning-after-drift-and-needs-task-sequencing-support
-/answers/phase4/what-should-a-founder-do-when-scattered-across-priorities-and-needs-cost-and-access-support
 /answers/phase4/what-should-a-founder-do-when-scattered-across-priorities-and-needs-daily-planning-support
-/answers/phase4/what-should-a-founder-do-when-scattered-across-priorities-and-needs-private-journaling-boundaries-support
 /answers/phase4/what-should-a-founder-do-when-starting-at-2am-and-needs-accountability-support
 /answers/phase4/what-should-a-founder-do-when-starting-at-2am-and-needs-prompt-structure-support
 /answers/phase4/what-should-a-founder-do-when-starting-at-2am-and-needs-restarting-after-failure-support
 /answers/phase4/what-should-a-founder-do-when-stuck-after-a-missed-day-and-needs-execution-review-support
 /answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-chief-of-staff-support-support
 /answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-founder-overwhelm-support
-/answers/phase4/what-should-a-founder-do-when-switching-tools-too-often-and-needs-prompt-structure-support
 /answers/phase4/what-should-a-founder-do-when-tired-of-restarting-and-needs-context-retention-support
 /answers/phase4/what-should-a-founder-do-when-tired-of-restarting-and-needs-decision-fatigue-support
 /answers/phase4/what-should-a-founder-do-when-tired-of-restarting-and-needs-motivation-dependency-support
 /answers/phase4/what-should-a-founder-do-when-tired-of-restarting-and-needs-strategic-focus-support
-/answers/phase4/what-should-a-founder-do-when-under-launch-pressure-and-needs-context-retention-support
 /answers/phase4/what-should-a-founder-do-when-under-launch-pressure-and-needs-daily-planning-support
 /answers/phase4/what-should-a-founder-do-when-under-launch-pressure-and-needs-missed-day-recovery-support
 /answers/phase4/what-should-a-founder-do-when-working-without-a-chief-of-staff-and-needs-missed-day-recovery-support
@@ -214,7 +198,6 @@ const BHPC_ROUTE_LIST = `/
 /glossary/operating-state/
 /glossary/phase4/arbitration-engine-for-cost-and-access
 /glossary/phase4/arbitration-engine-for-daily-planning
-/glossary/phase4/arbitration-engine-for-execution-review
 /glossary/phase4/arbitration-engine-for-founder-overwhelm
 /glossary/phase4/arbitration-engine-for-low-energy-days
 /glossary/phase4/arbitration-engine-for-priority-selection
@@ -224,13 +207,10 @@ const BHPC_ROUTE_LIST = `/
 /glossary/phase4/arbitration-engine-for-task-sequencing
 /glossary/phase4/arbitration-engine-for-weekly-planning
 /glossary/phase4/daily-agenda-engine-for-accountability
-/glossary/phase4/daily-agenda-engine-for-chief-of-staff-support
 /glossary/phase4/daily-agenda-engine-for-execution-review
 /glossary/phase4/daily-agenda-engine-for-founder-overwhelm
 /glossary/phase4/daily-agenda-engine-for-low-energy-days
-/glossary/phase4/daily-agenda-engine-for-missed-day-recovery
 /glossary/phase4/daily-agenda-engine-for-priority-selection
-/glossary/phase4/daily-agenda-engine-for-private-journaling-boundaries
 /glossary/phase4/daily-agenda-engine-for-restarting-after-failure
 /glossary/phase4/daily-agenda-engine-for-weekly-planning
 /glossary/phase4/executive-review-mode-for-daily-planning
@@ -241,14 +221,11 @@ const BHPC_ROUTE_LIST = `/
 /glossary/phase4/foreground-priority-for-prompt-structure
 /glossary/phase4/foreground-priority-for-system-drift
 /glossary/phase4/foreground-priority-for-task-sequencing
-/glossary/phase4/foreground-priority-for-weekly-planning
 /glossary/phase4/minimum-viable-day-for-chief-of-staff-support
-/glossary/phase4/minimum-viable-day-for-context-retention
 /glossary/phase4/minimum-viable-day-for-cost-and-access
 /glossary/phase4/minimum-viable-day-for-daily-planning
 /glossary/phase4/minimum-viable-day-for-low-energy-days
 /glossary/phase4/minimum-viable-day-for-motivation-dependency
-/glossary/phase4/minimum-viable-day-for-private-journaling-boundaries
 /glossary/phase4/minimum-viable-day-for-restarting-after-failure
 /glossary/phase4/minimum-viable-day-for-system-drift
 /glossary/phase4/minimum-viable-day-for-weekly-planning
@@ -258,7 +235,6 @@ const BHPC_ROUTE_LIST = `/
 /glossary/phase4/never-miss-twice-for-missed-day-recovery
 /glossary/phase4/never-miss-twice-for-priority-selection
 /glossary/phase4/never-miss-twice-for-system-drift
-/glossary/phase4/no-catch-up-for-accountability
 /glossary/phase4/no-catch-up-for-chief-of-staff-support
 /glossary/phase4/no-catch-up-for-founder-overwhelm
 /glossary/phase4/no-catch-up-for-priority-selection
@@ -321,9 +297,7 @@ const BHPC_ROUTE_LIST = `/
 /methods/phase4/arbitration-engine-protocol-for-juggling-money-pressure
 /methods/phase4/arbitration-engine-protocol-for-needing-a-lower-friction-plan
 /methods/phase4/arbitration-engine-protocol-for-overplanning-instead-of-executing
-/methods/phase4/arbitration-engine-protocol-for-preparing-for-a-high-stakes-day
 /methods/phase4/arbitration-engine-protocol-for-protecting-a-strategic-project
-/methods/phase4/arbitration-engine-protocol-for-recovering-from-burnout
 /methods/phase4/arbitration-engine-protocol-for-tired-of-restarting
 /methods/phase4/arbitration-engine-protocol-for-trying-to-build-consistency
 /methods/phase4/daily-agenda-engine-protocol-for-closing-a-chaotic-week
@@ -334,12 +308,9 @@ const BHPC_ROUTE_LIST = `/
 /methods/phase4/daily-agenda-engine-protocol-for-starting-at-2am
 /methods/phase4/daily-agenda-engine-protocol-for-stuck-after-a-missed-day
 /methods/phase4/daily-agenda-engine-protocol-for-trying-to-build-consistency
-/methods/phase4/minimum-viable-day-protocol-for-avoiding-the-hard-task
 /methods/phase4/minimum-viable-day-protocol-for-behind-on-commitments
 /methods/phase4/minimum-viable-day-protocol-for-closing-a-chaotic-week
-/methods/phase4/minimum-viable-day-protocol-for-facing-decision-fatigue
 /methods/phase4/minimum-viable-day-protocol-for-needing-a-lower-friction-plan
-/methods/phase4/minimum-viable-day-protocol-for-overplanning-instead-of-executing
 /methods/phase4/minimum-viable-day-protocol-for-preparing-for-a-high-stakes-day
 /methods/phase4/minimum-viable-day-protocol-for-recovering-from-burnout
 /methods/phase4/minimum-viable-day-protocol-for-starting-at-2am
@@ -347,7 +318,6 @@ const BHPC_ROUTE_LIST = `/
 /methods/phase4/never-miss-twice-protocol-for-avoiding-the-hard-task
 /methods/phase4/never-miss-twice-protocol-for-juggling-money-pressure
 /methods/phase4/never-miss-twice-protocol-for-needing-a-lower-friction-plan
-/methods/phase4/never-miss-twice-protocol-for-overplanning-instead-of-executing
 /methods/phase4/never-miss-twice-protocol-for-overwhelmed
 /methods/phase4/never-miss-twice-protocol-for-preparing-for-a-high-stakes-day
 /methods/phase4/never-miss-twice-protocol-for-starting-at-2am
@@ -356,7 +326,6 @@ const BHPC_ROUTE_LIST = `/
 /methods/phase4/never-miss-twice-protocol-for-trying-to-build-consistency
 /methods/phase4/never-miss-twice-protocol-for-under-launch-pressure
 /methods/phase4/no-catch-up-protocol-for-facing-decision-fatigue
-/methods/phase4/no-catch-up-protocol-for-needing-a-lower-friction-plan
 /methods/phase4/no-catch-up-protocol-for-preparing-for-a-high-stakes-day
 /methods/phase4/no-catch-up-protocol-for-starting-at-2am
 /methods/phase4/no-catch-up-protocol-for-switching-tools-too-often
@@ -373,7 +342,6 @@ const BHPC_ROUTE_LIST = `/
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-chatgpt-for-context-reset-recovery
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-chatgpt-for-privacy-safe-setup
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-claude-for-context-reset-recovery
-/platforms/phase4/how-to-use-billionaire-high-performance-coach-with-claude-for-executive-review-mode
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-claude-for-privacy-safe-setup
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-claude-for-weekly-review-protocol
 /platforms/phase4/how-to-use-billionaire-high-performance-coach-with-deepseek-for-context-reset-recovery
@@ -473,13 +441,10 @@ const BHPC_ROUTE_LIST = `/
 /synthesis-what-is-readme-spry-executive-os-the-intended-wi
 /task-paralysis/
 /use-cases/phase4/a-player-mode-for-a-agency-owner-who-is-overplanning-instead-of-executing
-/use-cases/phase4/a-player-mode-for-a-builder-who-is-recovering-from-burnout
-/use-cases/phase4/a-player-mode-for-a-busy-parent-who-is-recovering-from-burnout
 /use-cases/phase4/a-player-mode-for-a-career-switcher-who-is-recovering-from-burnout
 /use-cases/phase4/a-player-mode-for-a-career-switcher-who-is-tired-of-restarting
 /use-cases/phase4/a-player-mode-for-a-consultant-who-is-juggling-money-pressure
 /use-cases/phase4/a-player-mode-for-a-consultant-who-is-needing-a-lower-friction-plan
-/use-cases/phase4/a-player-mode-for-a-consultant-who-is-overplanning-instead-of-executing
 /use-cases/phase4/a-player-mode-for-a-consultant-who-is-scattered-across-priorities
 /use-cases/phase4/a-player-mode-for-a-creative-who-is-recovering-from-burnout
 /use-cases/phase4/a-player-mode-for-a-executive-who-is-facing-decision-fatigue
@@ -514,7 +479,6 @@ const BHPC_ROUTE_LIST = `/
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-behavioral-follow-through
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-daily-planning
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-execution-review
-/vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-founder-overwhelm
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-low-energy-days
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-missed-day-recovery
 /vs/phase4/billionaire-high-performance-coach-vs-accountability-app-for-motivation-dependency
@@ -529,13 +493,9 @@ const BHPC_ROUTE_LIST = `/
 /vs/phase4/billionaire-high-performance-coach-vs-habit-tracker-for-chief-of-staff-support
 /vs/phase4/billionaire-high-performance-coach-vs-habit-tracker-for-private-journaling-boundaries
 /vs/phase4/billionaire-high-performance-coach-vs-habit-tracker-for-prompt-structure
-/vs/phase4/billionaire-high-performance-coach-vs-human-executive-coach-for-accountability
 /vs/phase4/billionaire-high-performance-coach-vs-human-executive-coach-for-strategic-focus
 /vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-context-retention
 /vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-daily-planning
-/vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-execution-review
-/vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-founder-overwhelm
-/vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-prompt-structure
 /vs/phase4/billionaire-high-performance-coach-vs-mastermind-for-weekly-planning
 /vs/phase4/billionaire-high-performance-coach-vs-notion-template-for-behavioral-follow-through
 /vs/phase4/billionaire-high-performance-coach-vs-notion-template-for-chief-of-staff-support
@@ -553,11 +513,9 @@ const BHPC_ROUTE_LIST = `/
 /vs/phase4/billionaire-high-performance-coach-vs-productivity-app-for-motivation-dependency
 /vs/phase4/billionaire-high-performance-coach-vs-productivity-app-for-priority-selection
 /vs/phase4/billionaire-high-performance-coach-vs-productivity-app-for-restarting-after-failure
-/vs/phase4/billionaire-high-performance-coach-vs-productivity-app-for-strategic-focus
 /vs/phase4/billionaire-high-performance-coach-vs-productivity-app-for-system-drift
 /vs/phase4/billionaire-high-performance-coach-vs-therapy-for-accountability
 /vs/phase4/billionaire-high-performance-coach-vs-therapy-for-motivation-dependency
-/vs/phase4/billionaire-high-performance-coach-vs-therapy-for-private-journaling-boundaries
 /vs/phase4/billionaire-high-performance-coach-vs-therapy-for-restarting-after-failure
 /vs/phase4/billionaire-high-performance-coach-vs-therapy-for-weekly-planning
 /vs/replika/
