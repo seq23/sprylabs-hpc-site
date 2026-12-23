@@ -50,4 +50,11 @@ function withholdDrafts(outDir, env) {
   return DRAFT_DIRS;
 }
 
-module.exports = { EXCLUDE, excluded, DRAFT_DIRS, withholdDrafts };
+// Pages retired onto another page by _redirects: the source stays in the repo, no build ships it
+// (a shipped copy would answer at /<dir>/index.html with a second hop).
+const RETIRED_DIRS = ['vs/betterup'];
+function withholdRetired(outDir) {
+  for (const name of RETIRED_DIRS) fs.rmSync(path.join(outDir, name), { recursive: true, force: true });
+}
+
+module.exports = { EXCLUDE, excluded, DRAFT_DIRS, withholdDrafts, RETIRED_DIRS, withholdRetired };

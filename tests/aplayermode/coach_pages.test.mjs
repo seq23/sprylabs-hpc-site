@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const root = new URL('../../', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
 const require = createRequire(import.meta.url);
-const { withholdDrafts, DRAFT_DIRS } = require('../../scripts/lib/published_surface.cjs');
+const { withholdDrafts, DRAFT_DIRS, withholdRetired, RETIRED_DIRS } = require('../../scripts/lib/published_surface.cjs');
 
 const DRAFT = 'betterup-individual-coaching-ending';
 const cost = read('executive-coach-cost/index.html');
@@ -104,7 +104,7 @@ test('from 1 February 2027 the BetterUp page says ended, and not a minute before
   for (const [, attrs] of ending.matchAll(/<(?:h1|span|p|li)([^>]*)>[^<]*\bends? (?:on )?January 31/g)) assert.match(attrs, /data-after=/);
 });
 
-test('/vs/betterup/ moves once to the sourced comparison, keeps its source, and is listed nowhere', () => {
+test('/vs/betterup/ moves once to the sourced comparison, keeps its source, ships no copy, and is listed nowhere', () => {
   const rules = read('_redirects').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/));
   const first = (p) => rules.find(([from]) => from === p || (from.includes('*') && new RegExp(`^${from.replace('*', '.*')}$`).test(p)));
   const to = '/comparisons/bhpc-vs-betterup';
@@ -112,6 +112,14 @@ test('/vs/betterup/ moves once to the sourced comparison, keeps its source, and 
   assert.equal(first(to), undefined, 'the target redirects again: a loop or a chain');
   assert.ok(fs.existsSync(new URL(`.${to}.html`, root)));
   assert.ok(fs.existsSync(new URL('vs/betterup/index.html', root)), 'source file kept');
+  assert.ok(RETIRED_DIRS.includes('vs/betterup'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'apm2-'));
+  fs.mkdirSync(path.join(out, 'vs/betterup'), { recursive: true });
+  fs.writeFileSync(path.join(out, 'vs/betterup/index.html'), 'x');
+  withholdRetired(out);
+  assert.ok(!fs.existsSync(path.join(out, 'vs/betterup')), 'a retired page would still ship');
+  fs.rmSync(out, { recursive: true, force: true });
+  assert.match(read('scripts/assemble_pages_output.js'), /^withholdRetired\(out\);$/m);
   for (const f of ['sitemap-bhpc.xml', 'llms-full.txt', 'answers.json']) assert.ok(!read(f).includes('/vs/betterup/'), f);
 });
 
