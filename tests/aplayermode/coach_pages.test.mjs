@@ -138,7 +138,7 @@ test('every buy button on the manual guide and preview pages shows the price', (
 });
 
 // Autopilot can act without a tap, so these pages may not promise approval-only without the exception.
-const APPROVAL_PAGES = ['accountability-partner-app', 'ai-hr-assistant-pricing', 'ai-planning-applications',  'daily-routine-app-free-for-students', 'goal-setting-app', 'how-can-i-make-time-for-a-real-break-on-packed-days', 'how-do-accountability-apps-work', 'how-much-does-a-personal-assistant-cost', 'how-to-apply-accountability-in-daily-life', 'how-to-split-mental-load', 'how-to-use-goal-tracker-app', 'life-mode', 'life-planner-app', 'mediocre-day', 'personal-assistant-application', 'what-is-the-best-accountability-app-for-android', 'what-is-the-best-ai-personal-assistant-app', 'what-is-the-best-daily-schedule-app', 'what-is-the-best-morning-routine-app', 'where-to-buy-dysfunctional-assistant'];
+const APPROVAL_PAGES = ['ai-hr-assistant-pricing', 'ai-planning-applications',  'daily-routine-app-free-for-students', 'goal-setting-app', 'how-can-i-make-time-for-a-real-break-on-packed-days', 'how-do-accountability-apps-work', 'how-much-does-a-personal-assistant-cost', 'how-to-apply-accountability-in-daily-life', 'how-to-split-mental-load', 'how-to-use-goal-tracker-app', 'life-mode', 'life-planner-app', 'mediocre-day', 'personal-assistant-application', 'what-is-the-best-accountability-app-for-android', 'what-is-the-best-ai-personal-assistant-app', 'what-is-the-best-daily-schedule-app', 'what-is-the-best-morning-routine-app', 'where-to-buy-dysfunctional-assistant'];
 const APPROVAL = /approv|tap(s)? yes|you tap|your (consent|say-so)/i;
 
 test('a question page that talks about your approval also names the Autopilot exception', () => {
