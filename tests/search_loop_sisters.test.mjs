@@ -11,6 +11,7 @@ import fs from 'node:fs';
 // The only aplayermode.com keys BHPC may lack, each with why. Anything else APM has, BHPC must have.
 export const SITE_ONLY = Object.freeze({
   menu_pages: 'BHPC needs no approval for menu pages (menu_pages_need_approval false), so it lists none',
+  cap: 'each site sets its own publishing limit (aplayermode.com is held to 3 new pages a week); a LOWER daily limit on BHPC is still a gap below',
 });
 const RANK = { off: 0, slow: 1, normal: 2 };
 const PER_DAY_DEFAULT = 10; // search-loop src/defaults.mjs CAP_DEFAULTS.max_per_day
@@ -71,7 +72,7 @@ test('the guard sees each kind of gap (it is never green on nothing)', () => {
     [{ ...APM, new_treatment: true }, BHPC, WF, 'config key "new_treatment"'],
     [APM, { ...BHPC, mode: 'slow' }, WF, 'mode slow below'],
     [APM, { ...without(BHPC, 'paused'), mode: 'off' }, WF, 'mode off below'],
-    [APM, { ...BHPC, cap: { ...BHPC.cap, max_per_day: 3 } }, WF, 'cap.max_per_day 3'],
+    [APM, { ...BHPC, cap: { ...BHPC.cap, max_per_day: 0 } }, WF, 'cap.max_per_day 0'],
     [APM, { ...BHPC, blitz: { ...BHPC.blitz, off: { ...BHPC.blitz.off, mode: 'slow' } } }, WF, 'blitz off returns to slow'],
     [APM, { ...BHPC, seeds: [] }, WF, 'seeds (none)'],
     [APM, { ...BHPC, gate: { ...BHPC.gate, banned_patterns: [] } }, WF, 'gate.banned_patterns'],
