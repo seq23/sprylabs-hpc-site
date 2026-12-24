@@ -81,7 +81,8 @@
  * Guarded by scripts/validators/validate_aplayermode_landing.mjs and
  * tests/edge_cache.test.mjs.
  */
-import { boardsOf, buildPinfeedXml, chicagoDate } from './pinqueue.js';
+import { boardsOf, chicagoDate } from './pinqueue.js';
+import { switchedXml } from './posting-switch.js';
 import contentPages from '../../../config/aplayermode_content_pages.json' with { type: 'json' };
 import { serveWithEdgeCache } from '../../../functions/_lib/edge_cache.js';
 
@@ -251,8 +252,9 @@ async function serveFeed(request, upstreamPath, feedPath = FEED_PATH, origin = O
   const queue = await upstream.json();
   const board = boardsOf(queue).list.find((b) => b.feed === feedPath);
   if (!board) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  const xml = buildPinfeedXml(queue, chicagoDate(new Date()), board);
-  return new Response(request.method === 'HEAD' ? null : xml, { status: 200, headers: { 'content-type': FEED_TYPE, 'cache-control': 'public, max-age=900' } });
+  const { xml, state } = await switchedXml(queue, chicagoDate(new Date()), board);
+  // One minute, so the owner's stop reaches the feed within it (./posting-switch.js).
+  return new Response(request.method === 'HEAD' ? null : xml, { status: 200, headers: { 'content-type': FEED_TYPE, 'cache-control': 'public, max-age=60', 'x-posting-switch': state } });
 }
 
 export const BUILD_ID_PATH = '/build-id.txt';

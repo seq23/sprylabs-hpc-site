@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import {
   SECTIONS, addDays, buildPinfeedXml, chicagoDate, dueVariants, isHeld, needsRefill, scheduleVariants, unreleasedCount, variantLink,
 } from '../../workers/aplayermode-com/src/pinqueue.js';
+import { SWITCH_URL } from '../../workers/aplayermode-com/src/posting-switch.js';
 import worker, { CONTENT_PAGES, pinVisitPoint, route } from '../../workers/aplayermode-com/src/index.js';
 import { CONFIG_FILE, PRICES_FILE, QUEUE_FILE, launchBlock, loadConfig, pageIds, pinPath, pngSize } from '../../scripts/aplayermode/pinfeed_lib.mjs';
 import { ALIKE_OVERLAP, allRoutines, gatePins, planRoutinePins, stepOverlap } from '../../scripts/aplayermode/routine_pins.mjs';
@@ -46,11 +47,12 @@ function preRelease(q) {
 const HELD_FOR_SAMPLE = 47;
 
 /** Run the real Worker against the committed tree as its Pages origin. */
-async function viaWorker(url, { env = {}, ua = 'Mozilla/5.0', method = 'GET', now } = {}) {
+async function viaWorker(url, { env = {}, ua = 'Mozilla/5.0', method = 'GET', now, switchAnswer = () => Response.json({ v: 1, post: true, held: [] }) } = {}) {
   const realFetch = globalThis.fetch;
   const RealDate = globalThis.Date;
   globalThis.fetch = async (input) => {
     const u = new URL(typeof input === 'string' ? input : input.url);
+    if (u.href === SWITCH_URL) return switchAnswer();
     let rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     if (!fs.existsSync(path.join(root, rel)) && fs.existsSync(path.join(root, `${rel}.html`))) rel += '.html'; // Pages serves /x for x.html

@@ -42,6 +42,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadConfig, launchBlock, pngSize, QUEUE_FILE, PIN_WIDTH, PIN_HEIGHT } from '../aplayermode/pinfeed_lib.mjs';
 import { addDays, buildPinfeedXml, chicagoDate } from '../../workers/aplayermode-com/src/pinqueue.js';
 import { softMin } from '../lib/soft_limit.mjs';
+import { SWITCH_URL } from '../../workers/aplayermode-com/src/posting-switch.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const META = '<meta name="p:domain_verify" content="d7a730694bec0d2a36fc4d789e496d5e"/>';
@@ -53,6 +54,8 @@ const fail = (m) => errors.push(m);
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (input) => {
   const u = new URL(typeof input === 'string' ? input : input.url);
+  // The owner's posting switch is stubbed "on": this checks the feed, not her switch.
+  if (u.href === SWITCH_URL) return Response.json({ v: 1, post: true, held: [] });
   let rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   // Pages serves /x for x.html (the Worker asks for the extensionless form, originPath).
