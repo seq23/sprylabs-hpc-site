@@ -1,0 +1,33 @@
+{
+ "node": "22.23.5",
+ "install": true,
+ "base": "HEAD~2",
+ "baseline": [
+  [
+   "node",
+   "--test",
+   "--test-reporter=dot",
+   "tests/aplayermode/posting_switch.test.mjs",
+   "tests/aplayermode/pinqueue.test.mjs",
+   "tests/aplayermode/origin_override.test.mjs"
+  ],
+  [
+   "node",
+   "scripts/validators/validate_aplayermode_pinterest.mjs"
+  ]
+ ],
+ "mutants": {
+  "P1": [
+   "status check removed",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "if (!res.ok) return null;",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ]
+ }
+}
