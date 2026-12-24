@@ -119,3 +119,25 @@ test('a script that closes as </script > does not hide the priced button after i
   const out = words.stamp(page, 'a.html');
   assert.match(out, /Get it for \$49<\/a><\/p><p class="refund-line"/);
 });
+
+test('aplayermode pages publish every link to our other domains with nofollow; the coach domain keeps its own followed', () => {
+  const page = `<body><div class="cta-row">${buy('Get BHPC · $49')}</div><footer></footer></body>`;
+  const inside = /<a ([^<>]*)href="https:\/\/billionairehighperformancecoach\.com\/#inside"/g;
+  const apm = [...words.stamp(page, 'aplayermode/pages/founders.html').matchAll(inside)];
+  assert.equal(apm.length, 2, 'beside the button and in the footer');
+  assert.ok(apm.every((m) => m[1].includes('rel="nofollow"')));
+  const coach = [...words.stamp(page, 'download.html').matchAll(inside)];
+  assert.equal(coach.length, 2);
+  assert.ok(coach.every((m) => !m[1].includes('nofollow')));
+
+  const followed = [];
+  let links = 0;
+  for (const f of published.filter((p) => p.startsWith('aplayermode/') && p.endsWith('.html'))) {
+    for (const [tag] of words.stamp(read(f), f).matchAll(/<a\s[^<>]*href="https:\/\/(?:www\.)?(?:billionairehighperformancecoach|spryexecutiveos)\.com[^"]*"[^<>]*>/g)) {
+      links += 1;
+      if (!/\srel="[^"]*\bnofollow\b/.test(tag)) followed.push(`${f}: ${tag}`);
+    }
+  }
+  assert.ok(links >= 25, `read ${links} links; the scan is looking in the wrong place`);
+  assert.deepEqual(followed, []);
+});

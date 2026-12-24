@@ -87,10 +87,16 @@ function inFooter(html) {
   return html.slice(0, end) + PARAGRAPH + html.slice(end);
 }
 
+// aplayermode/ pages are served on aplayermode.com, another of our domains, so
+// there the link carries nofollow (owner, 24 Dec 2026). On the coach domain it
+// is an internal link and stays followed.
+const OTHER_DOMAIN_LINE_HTML = BUTTON_LINE_HTML.replace('<a ', '<a rel="nofollow" ');
+
 /** `rel` is the page's path inside the published site. */
 function stamp(html, rel) {
   if (!new RegExp(BUY_LINK.source, 'i').test(visible(html))) return html;
-  return inFooter(besideButtons(html, rel === 'download.html'));
+  const out = inFooter(besideButtons(html, rel === 'download.html'));
+  return rel.startsWith('aplayermode/') ? out.split(BUTTON_LINE_HTML).join(OTHER_DOMAIN_LINE_HTML) : out;
 }
 
 module.exports = { SENTENCE, INSIDE_URL, BUTTON_LINE_TEXT, BUTTON_LINE_HTML, FAQ_ANSWER, LEGAL_REFUNDS, BUY_LINK, stamp };
