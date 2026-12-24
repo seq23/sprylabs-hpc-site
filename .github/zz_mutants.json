@@ -1,0 +1,165 @@
+{
+ "node": "22.23.5",
+ "install": true,
+ "base": "HEAD~2",
+ "baseline": [
+  [
+   "node",
+   "--test",
+   "--test-reporter=dot",
+   "tests/aplayermode/posting_switch.test.mjs",
+   "tests/aplayermode/pinqueue.test.mjs",
+   "tests/aplayermode/origin_override.test.mjs"
+  ],
+  [
+   "node",
+   "scripts/validators/validate_aplayermode_pinterest.mjs"
+  ]
+ ],
+ "mutants": {
+  "P1": [
+   "status check removed",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "if (!res.ok) return null;",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P2": [
+   "window shape check removed",
+   "workers/aplayermode-com/src/posting-switch.js",
+   " || !a.held.every(isWindow)",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P3": [
+   "time limit stretched to 60 s",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "AbortSignal.timeout(timeoutMs)",
+   "AbortSignal.timeout(60000)",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P4": [
+   "sender floor removed",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "[from > OBEYS_FROM ? from : OBEYS_FROM, to]",
+   "[from, to]",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P5": [
+   "'may not post' with no window ignored",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "if (!answer.post && !out.some(([, to]) => to === null)) out.push([OBEYS_FROM, null]);",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P6": [
+   "no slide after a lift",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "out = addDays(out, daysBetween(from, to));",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P7": [
+   "launch items not held",
+   "workers/aplayermode-com/src/posting-switch.js",
+   "return { ...queue, variants, launch };",
+   "return { ...queue, variants };",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P8": [
+   "unreadable serves the full queue",
+   "workers/aplayermode-com/src/posting-switch.js",
+   ": { ...queue, variants: [], launch: [] };",
+   ": queue;",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P9": [
+   "empty feed throws again",
+   "workers/aplayermode-com/src/pinqueue.js",
+   " && !allowEmpty",
+   "",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P10": [
+   "release ignores the moved day",
+   "workers/aplayermode-com/src/pinqueue.js",
+   "outDate(v) <= today",
+   "v.release_date <= today",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P11": [
+   "cache back to 15 min",
+   "workers/aplayermode-com/src/index.js",
+   "public, max-age=60",
+   "public, max-age=900",
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ],
+  "P12": [
+   "Worker route back to main's",
+   "workers/aplayermode-com/src/index.js",
+   null,
+   null,
+   [
+    "node",
+    "--test",
+    "--test-reporter=dot",
+    "tests/aplayermode/posting_switch.test.mjs"
+   ]
+  ]
+ }
+}
