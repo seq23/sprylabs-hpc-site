@@ -33,11 +33,14 @@ export function addDays(isoDate, days) {
 /** A held variant (a `held` block) is never dated and never in a feed until it is released (scripts/aplayermode/release_held_pins.mjs). */
 export const isHeld = (v) => Boolean(v && v.held);
 
+/** The day a pin goes out: out_on when the owner's switch moved it (./posting-switch.js), else the day it was written for. */
+export const outDate = (v) => v.out_on ?? v.release_date;
+
 /** Variants released on or before `today`, newest first (id breaks ties), at most `max`. Held variants never. */
 export function dueVariants(variants, today, max = 50) {
   return variants
-    .filter((v) => !isHeld(v) && typeof v.release_date === 'string' && v.release_date <= today && v.image)
-    .sort((a, b) => (a.release_date === b.release_date ? (a.id < b.id ? 1 : -1) : a.release_date < b.release_date ? 1 : -1))
+    .filter((v) => !isHeld(v) && typeof v.release_date === 'string' && outDate(v) <= today && v.image)
+    .sort((a, b) => (outDate(a) === outDate(b) ? (a.id < b.id ? 1 : -1) : outDate(a) < outDate(b) ? 1 : -1))
     .slice(0, max);
 }
 
@@ -91,7 +94,7 @@ export const launchLink = (item) => `${SITE}?${PIN_UTM}&utm_content=${item.slug}
 export const imageUrl = (rel) => new URL(`/${rel.replace(/^\/+/, '')}`, SITE).toString();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // 06:00 America/Chicago in daylight time (05:00 in standard time) on the release day.
-export const variantPubDate = (v) => new Date(`${v.release_date}T11:00:00Z`).toUTCString();
+export const variantPubDate = (v) => new Date(`${outDate(v)}T11:00:00Z`).toUTCString();
 
 /** Feed entries due on `today` (YYYY-MM-DD, America/Chicago): drip + launch, newest first, at most max_feed_items. */
 // Topic boards (owner-approved 1 Nov 2026): queue.boards.list, one feed per board; a
@@ -125,7 +128,7 @@ export function feedEntries(queue, today, board = boardsOf(queue).list[0]) {
   const mine = queue.variants.filter((v) => v.release_date && inBoardFeed(queue, board, v));
   const drip = dueVariants(mine, today, max).map((v) => ({
     guid: `aplayermode-pin-${v.id}`, title: v.release_date >= split ? pinTitle(v.title, board) : v.title, link: variantLink(v), description: v.description,
-    date: Date.parse(`${v.release_date}T11:00:00Z`), image: v.image,
+    date: Date.parse(`${outDate(v)}T11:00:00Z`), image: v.image,
   }));
   const launch = board.slug !== list[0].slug ? [] : [...queue.launch].sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate)).map((i) => ({
     guid: `aplayermode-pin-${i.slug}`, title: i.title, link: launchLink(i), description: i.description,
@@ -135,11 +138,11 @@ export function feedEntries(queue, today, board = boardsOf(queue).list[0]) {
 }
 
 /** RSS 2.0 with media:content, the exact shape #136 shipped for the launch items. */
-export function buildPinfeedXml(queue, today, board = boardsOf(queue).list[0]) {
+export function buildPinfeedXml(queue, today, board = boardsOf(queue).list[0], { allowEmpty = false } = {}) {
   const entries = feedEntries(queue, today, board);
   const main = board.slug === boardsOf(queue).list[0].slug;
   // Rule 0 for the first board's feed; a topic board is empty only before its first pin day.
-  if (!entries.length && main) throw new Error('Rule 0: the pin feed has no items');
+  if (!entries.length && main && !allowEmpty) throw new Error('Rule 0: the pin feed has no items');
   const out = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">',
