@@ -1,4 +1,4 @@
-// Six search pages answer the person who searched and send them to both stores (ranking pass, 23 Dec 2026).
+// Search pages answer the person who searched and send them to both stores (ranking pass, 23 Dec 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,6 +11,8 @@ const PAGES = {
   'founder-daily-routine': 'aplayermode/pages/routines-founder-daily-routine.html',
   'life-os': 'aplayermode/pages/life-os.html',
   'alternatives-motion': 'aplayermode/pages/alternatives-motion.html',
+  'alternatives-daily-planners': 'aplayermode/pages/alternatives-daily-planners.html',
+  'akiflow-promo-code': 'aplayermode/pages/akiflow-promo-code.html',
   'accountability-app-with-friends-free': FRIENDS,
 };
 const OLD = '/questions/accountability-partner-app/';
