@@ -1,0 +1,32 @@
+name: tmp own links mutation proof
+# One-off, never merged: the nofollow test with the fix, then with the fix undone (must go red).
+on:
+  push:
+    branches: ['tmp/own-links-proof*']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mutant: [none, undone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: with the fix
+        if: matrix.mutant == 'none'
+        run: node --test --test-reporter=tap tests/refund_words.test.mjs tests/bhpc_download_pin.test.mjs
+      - name: fix undone, test must go red
+        if: matrix.mutant == 'undone'
+        run: |
+          sed -i 's/out\.split(BUTTON_LINE_HTML)\.join(OTHER_DOMAIN_LINE_HTML) : out/out : out/' scripts/lib/refund_words.cjs
+          if git diff --quiet scripts/lib/refund_words.cjs; then echo "mutation not applied"; exit 1; fi
+          if node --test --test-reporter=tap tests/refund_words.test.mjs > /tmp/out.tap 2>&1; then echo SURVIVED; exit 1; fi
+          grep -E '^ *not ok' /tmp/out.tap
+          grep -E '^ *not ok' /tmp/out.tap | grep -q 'aplayermode pages publish' || { echo "red, but not on the expected test"; exit 1; }
