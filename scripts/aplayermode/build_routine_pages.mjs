@@ -82,7 +82,7 @@ export function render(page, all) {
   };
   const ol = (steps) => `<ol class="routine-steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`;
   const versions = rest.map((r) => `  <section class="section-q" id="${esc(r.id)}">
-    <h2>${esc(r.title)}</h2>
+    <h2>${esc(r.question)}</h2>
     ${ol(r.steps)}
   </section>`).join('\n\n');
   const related = all.filter((p) => p.slug !== page.slug).map((p) => `<li><a href="${routeFor(p)}">${esc(p.h1.split(':')[0])} ›</a></li>`).join('');
@@ -129,12 +129,12 @@ ${HEADER}
   <p class="definition">${esc(page.definition)}${page.dayTable && page.planLink ? ` <a href="${page.planLink[0]}">${esc(page.planLink[1])}</a>.` : ''}</p>${dayTable(page, main)}${storeBlock(page.storeCampaign)}${!page.dayTable && page.planLink ?`\n  <p class="plan-link"><a class="text-link" href="${page.planLink[0]}">${esc(page.planLink[1])} &rarr;</a></p>` : ''}
 
   <section class="section-q">
-    <h2>Quick answer</h2>
+    <h2>What is the short answer?</h2>
     <p class="quick-answer">${esc(page.quick)}</p>
   </section>
 
   <section class="section-q" id="${esc(main.id)}">
-    <h2>${esc(main.title)}</h2>
+    <h2>${esc(main.question)}</h2>
     ${ol(main.steps)}${page.appShot ? `\n    <figure class="app-shot">\n      <img class="shot" src="/aplayermode/img/app-screen.webp" width="480" height="1039" loading="lazy" alt="${esc(page.appShot.alt)}">\n      <figcaption class="small">${esc(page.appShot.caption)}</figcaption>\n    </figure>` : ''}
   </section>
 
@@ -152,7 +152,7 @@ ${page.faq.map(([q, a]) => `    <details class="faq"><summary>${esc(q)}</summary
   </aside>
 
   <nav class="related" aria-label="Related routines">
-    <h2>More routines</h2>
+    <h2>Which other routines can you use?</h2>
     <ul class="arrow-list">${related}<li><a href="/">A Player Mode home ›</a></li></ul>
   </nav>
 
