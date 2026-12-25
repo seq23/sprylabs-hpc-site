@@ -439,6 +439,13 @@ a.choice-cta { text-decoration: none; }
 .next-step { margin-top: var(--apm-space-xxl); padding: var(--apm-space-lg); border-radius: var(--apm-radius-lg); background: var(--apm-surface); border: 1px solid var(--apm-line); }
 .next-step .btn { width: 100%; margin-top: var(--apm-space-sm); }
 .next-step .btn + .btn { margin-top: var(--apm-space-sm); }
+/* The app ask after the answer and at the end (scripts/aplayermode/ask_block.mjs): the two store
+   buttons sit side by side where they fit and stack on a narrow phone. */
+.apm-ask { margin: var(--apm-space-xl) 0; padding: var(--apm-space-lg); border-radius: var(--apm-radius-lg); background: var(--apm-surface); border: 1px solid var(--apm-line-strong); }
+.apm-ask > :last-child { margin-bottom: 0; }
+.apm-ask-line { font-weight: 700; }
+.apm-ask .btn-row, [data-apm-ask="end"] .btn-row { margin: var(--apm-space-sm) 0; }
+.apm-ask .store-btn, [data-apm-ask="end"] .store-btn { flex: 1 1 130px; width: auto; padding-inline: 14px; }
 .byline { margin-top: var(--apm-space-xl); font-size: var(--apm-size-small); color: var(--apm-ink-muted); }
 .crumbs { font-size: var(--apm-size-small); color: var(--apm-ink-muted); margin: 0 0 var(--apm-space-sm); }
 .crumbs a { color: var(--apm-ink-muted); }

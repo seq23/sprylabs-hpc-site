@@ -10,9 +10,9 @@
  * Writes aplayermode/pages/routines-<slug>.html, adds each /routines/<slug>/ route to
  * config/aplayermode_content_pages.json (read by the Worker and the dual-domain policy),
  * then re-derives aplayermode/sitemap.xml (scripts/aplayermode_sitemap_lastmod.mjs).
- * Planning routines only: no medical, psychological or financial advice, no price on the
- * page body, no app pitch before the routines (a page with a dayTable may carry the two store
- * links directly under that table and its plans link at the end of the first paragraph, 23 Dec
+ * Planning routines only: no medical, psychological or financial advice. The app ask sits after
+ * the short answer and at the end, with the price (scripts/aplayermode/ask_block.mjs, her ask 25 Dec
+ * 2026; a page with a dayTable keeps its two store links under that table, 23 Dec
  * 2026). Pages outside /routines/ are never touched.
  */
 import fs from 'node:fs';
@@ -21,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { routeFor } from './routine_pins.mjs';
 import { tagHtml, addBeacon } from '../tracking/tag_buy_links.mjs';
+import { stampAsk } from './ask_block.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://aplayermode.com';
@@ -176,7 +177,7 @@ function main() {
     if (!check) { fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, text); }
   };
   // Buy links name the page and button, and the page loads the Web Analytics beacon (docs/operations/link-tracking.md).
-  for (const page of cfg.pages) put(fileFor(page), addBeacon(tagHtml(render(page, cfg.pages), fileFor(page)), 'aplayermode.com'));
+  for (const page of cfg.pages) put(fileFor(page), stampAsk(addBeacon(tagHtml(render(page, cfg.pages), fileFor(page)), 'aplayermode.com'), routeFor(page), root));
   // Item b7 (no orphans): the homepage links every routine page, so each is one click deep.
   const homeRel = 'aplayermode/index.html';
   const home = fs.readFileSync(path.join(root, homeRel), 'utf8');
