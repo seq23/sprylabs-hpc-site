@@ -2,15 +2,15 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-24T20:15:57.229Z",
+  "generated_at": "2026-12-25T20:07:26.062Z",
   "state": "running",
-  "published": 5,
-  "indexed": 21,
+  "published": 6,
+  "indexed": 22,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 158,
+  "ai_bot_hits": 150,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
-  "wins": 5,
+  "wins": 6,
   "undone": 0,
   "merged": 1,
   "held_by_cap": 8,
@@ -24,11 +24,15 @@
   ],
   "cap": {
     "max_live_pages": 35,
-    "live": 34,
-    "room": 1,
+    "live": 35,
+    "room": 0,
     "why": "up from 31 to 35: Google impressions 961 in the last 28 days beat 278 in the 28 before"
   },
-  "notes": [],
+  "notes": [
+    "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 961 in the last 28 days beat 278 in the 28 before); 0 more page(s) today would have gone over it, those searches stay queued",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+  ],
   "lanes": {
     "ratio": {
       "can_be_one": 2,
@@ -41,8 +45,8 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 25,
-      "measured": 13,
+      "pages": 26,
+      "measured": 14,
       "top3": 0,
       "hit_rate": 0
     },
@@ -84,7 +88,13 @@
   },
   "seeds": {
     "configured": 5,
-    "built": [],
+    "built": [
+      {
+        "query": "app that turns big goals into a daily plan",
+        "url": "https://aplayermode.com/questions/app-that-turns-big-goals-into-a-daily-plan/",
+        "at": "2026-12-25"
+      }
+    ],
     "strengthened": [],
     "answered_by": [],
     "refused": [
@@ -99,10 +109,6 @@
         "reason": "on this week's list for BUILD"
       },
       {
-        "query": "app that turns big goals into a daily plan",
-        "reason": "on this week's list for BUILD"
-      },
-      {
         "query": "high performance coaching app for ambitious people",
         "reason": "on this week's list for BUILD"
       },
@@ -112,5 +118,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/51659425488"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/51840732982"
 }

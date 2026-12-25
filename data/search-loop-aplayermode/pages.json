@@ -1430,8 +1430,25 @@
           "after_hash": "4e23271d4a79c4d00d39d6363586b095d206ce4c29fa1b8c1cac9bb0a0d185fb"
         }
       ],
-      "checks": {},
-      "indexnow_at": "2026-12-13"
+      "checks": {
+        "w2": {
+          "at": "2026-12-25",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-13",
+      "inspected_at": "2026-12-25",
+      "indexed": true,
+      "indexed_at": "2026-12-25",
+      "winner": "2026-12-25"
     },
     {
       "slug": "life-mode",
@@ -2120,6 +2137,56 @@
       ],
       "checks": {},
       "indexnow_at": "2026-12-24"
+    },
+    {
+      "slug": "app-that-turns-big-goals-into-a-daily-plan",
+      "query": "app that turns big goals into a daily plan",
+      "lane": "striking",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "aplayermode/questions/app-that-turns-big-goals-into-a-daily-plan/index.html",
+      "route": "/questions/app-that-turns-big-goals-into-a-daily-plan/",
+      "url": "https://aplayermode.com/questions/app-that-turns-big-goals-into-a-daily-plan/",
+      "published_at": "2026-12-25",
+      "status": "live",
+      "hash": "e92336dc8c6784760ebcce4f333d691b63bbb2c49d5d725d61a2b6a37141862c",
+      "model": "free-route",
+      "facts": [
+        "https://aplayermode.com/",
+        "https://aplayermode.com/disclaimer/"
+      ],
+      "linked_from": [
+        {
+          "rel": "aplayermode/questions/what-is-the-best-daily-schedule-app/index.html",
+          "route": "/questions/what-is-the-best-daily-schedule-app/",
+          "before_hash": "4009cbf65d4893be100be963f90b940292e6e7b9a5773327372f980d74199039",
+          "after_hash": "717bae84b60b1b421e2785436adb617a56f3b96c5c937562245fe618b2864b42"
+        },
+        {
+          "rel": "aplayermode/questions/life-planner-app/index.html",
+          "route": "/questions/life-planner-app/",
+          "before_hash": "770275c1067a888b405d4f93f1d2066d64fa2d0ef2cec01c76e5fd6fdabe735c",
+          "after_hash": "069e0bf28245b2d83eb19f5c0a3e012cd2668d2bc25d4ad3428cf37174b7e921"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
+      ]
     }
   ],
   "dropped": [
