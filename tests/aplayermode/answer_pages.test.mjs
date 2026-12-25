@@ -16,7 +16,8 @@ const coachMonthly = `$${(coaching.plans.virtual_coach.monthlyUsdCents / 100).to
 const BETTERUP = '/alternatives/betterup/';
 const PAGES = [BETTERUP, '/accountability-app/', '/coaching/'];
 
-const questions = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+const JSONLD = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+const questions = (html) => [...html.matchAll(JSONLD)]
   .flatMap((m) => [JSON.parse(m[1])].flat())
   .flatMap((node) => node['@graph'] ?? [node])
   .filter((node) => node['@type'] === 'FAQPage')
@@ -72,7 +73,8 @@ test('the live voice coach is priced as its own plan wherever BetterUp or a huma
 test('every question in the schema is on the page with the same answer (BetterUp page and the missed day)', () => {
   const check = (route, wanted) => {
     const html = read(pages[route]);
-    const shown = plain(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+    // split on the captured schema blocks: the odd pieces are the schema itself, never "visible"
+    const shown = plain(html.split(JSONLD).filter((_, i) => i % 2 === 0).join(' '));
     const asked = questions(html).filter(wanted);
     assert.ok(asked.length > 0, `${route}: no question to check`);
     for (const q of asked) {
