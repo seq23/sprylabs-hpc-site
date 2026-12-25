@@ -34,3 +34,13 @@ test('public pages are never walled', async () => {
   for (const p of ['/', '/administrator-tips', '/about.html', '/api/admin/login']) assert.equal(isAdminPath(p), false, p);
   assert.equal(await adminWallResponse(req('/'), { APP_SESSION_SECRET: SECRET }), null);
 });
+
+test('coded letters, doubled slashes and capitals do not get round the wall', async () => {
+  for (const p of ['/%61dmin', '/%61dmin/', '//admin', '//admin/', '/admin%2f', '/admin%2findex.html', '/admin%2ehtml',
+    '/%2561dmin', '/x/..%2fadmin', '/admin%5cindex.html', '/ADMIN/', '/%41dmin']) {
+    const r = await adminWallResponse(req(p), { APP_SESSION_SECRET: SECRET });
+    assert.equal(r?.status, 401, p);
+    assert.doesNotMatch(await r.text(), /Command Center|owned surfaces/, p);
+  }
+  for (const p of ['/api/%61dmin/login', '/administrator%2dtips', '/blog/admin', '/100%', '/%E2%9C%93']) assert.equal(isAdminPath(p), false, p);
+});
