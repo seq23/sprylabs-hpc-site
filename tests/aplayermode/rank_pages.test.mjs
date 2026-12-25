@@ -11,6 +11,7 @@ const PAGES = {
   'founder-daily-routine': 'aplayermode/pages/routines-founder-daily-routine.html',
   'life-os': 'aplayermode/pages/life-os.html',
   'alternatives-motion': 'aplayermode/pages/alternatives-motion.html',
+  'alternatives-betterup': 'aplayermode/pages/alternatives-betterup.html',
   'alternatives-daily-planners': 'aplayermode/pages/alternatives-daily-planners.html',
   'akiflow-promo-code': 'aplayermode/pages/akiflow-promo-code.html',
   'accountability-app-with-friends-free': FRIENDS,
