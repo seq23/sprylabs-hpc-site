@@ -23,7 +23,15 @@ const NO_ASK = {
 const OURS = /href="(https:\/\/apps\.apple\.com\/[^"]*a-player-mode[^"]*|https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.aplayermode\.app[^"]*|https:\/\/app\.aplayermode\.com\/join[^"]*)"/;
 const ANY_STORE = /href="https:\/\/(apps\.apple\.com|play\.google\.com\/store)\/[^"]*"/g;
 
-const mainOf = (html) => (/<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '').replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '');
+const mainOf = (html) => {
+  let main = /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
+  // Until nothing changes, so a removal can never leave a new script or comment behind.
+  for (let before = ''; before !== main;) {
+    before = main;
+    main = main.replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '');
+  }
+  return main;
+};
 const words = (s) => (s.replace(/<[^>]+>/g, ' ').match(/\S+/g) ?? []).length;
 const fileOf = (route) => {
   assert.ok(routes[route], `${route} is in the sitemap but askRoutes() does not know its file`);
