@@ -182,13 +182,15 @@ test('the old-reading warning starts after a week', () => {
   assert.match(staleFactWarning(rival, new Date('2026-12-31T00:00:00Z')), /8 days ago/);
 });
 
-test('the BetterUp page stays an unpublished draft until a person has read BetterUp', () => {
+test('the BetterUp promo code page stays an unpublished draft until a person has read BetterUp', () => {
   const draft = read('data/drafts/aplayermode/betterup-promo-code.html');
   assert.match(draft, /<meta name="robots" content="noindex/);
   // The words must be on the page itself, not only in a comment to the next editor.
   const shown = draft.split('<!--').map((part, i) => (i ? part.slice(part.indexOf('-->') + 3) : part)).join('');
   assert.match(text(shown), /couldn't check/i);
-  assert.ok(!Object.keys(pages).some((r) => r.includes('betterup')), 'no route');
+  // The one public BetterUp page is the alternative page (25 Dec 2026); the promo code draft has no route.
+  assert.deepEqual(Object.keys(pages).filter((r) => r.includes('betterup')), ['/alternatives/betterup/']);
+  assert.ok(!Object.values(pages).some((f) => f.includes('betterup-promo-code')), 'no route serves the draft');
   const published = readdirSync(new URL('aplayermode/', ROOT), { recursive: true }).filter((f) => /\.(html|txt|xml|js)$/.test(f));
   assert.ok(published.length > 20, 'the published files were actually read');
   for (const file of published) assert.doesNotMatch(read(`aplayermode/${file}`), /betterup-promo-code/, `${file} points at the draft`);
