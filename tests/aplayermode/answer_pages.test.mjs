@@ -31,14 +31,17 @@ test('the BetterUp page is served, listed in the sitemap and llms.txt, and linke
   assert.ok(read('aplayermode/index.html').includes(`href="${BETTERUP}"`), 'home link');
 });
 
-test('the BetterUp page answers in its first 60 words and states no date we could not read', () => {
+test('the BetterUp page answers in its first 60 words, with their own FAQ linked beside the end date', () => {
   const html = read(pages[BETTERUP]);
   const first = plain(html.match(/<\/h1>\s*<p class="definition">([\s\S]*?)<\/p>/)?.[1] ?? '');
   const opening = first.split(' ').slice(0, 60).join(' ');
   for (const part of ['A Player Mode', '$9.99', 'human coach']) assert.ok(opening.includes(part), `the opening does not say ${part}`);
   assert.match(opening, /not a human coach/);
-  // BetterUp's help page asked us to sign in on 25 Dec 2026, so no end date of theirs is ours to state.
-  assert.doesNotMatch(plain(html), /2027|31 Jan|January 31/);
+  // The end date is BetterUp's to state: it stands beside the link to their own FAQ, and no other 2027 date appears.
+  // Read on their FAQ 5 Dec 2026; the page asked for a sign-in on 25 Dec, when a search copy of it said the same.
+  const lead = html.match(/<p class="definition">([\s\S]*?)<\/p>/)[1];
+  assert.match(lead, /31 January 2027, says <a href="https:\/\/support\.betterup\.com\//);
+  assert.doesNotMatch(plain(html).replaceAll('31 January 2027', ''), /2027|31 Jan|January 31/);
 });
 
 test('every rival price row links where it was read, and the page says when', () => {
