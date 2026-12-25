@@ -35,7 +35,7 @@ test('the command fixes a folder of pages and the repo validator then passes it'
 test('the Search Loop post-build runs it before the index and sitemap, and every committed question page passes', () => {
   const sh = fs.readFileSync('.github/scripts/search_loop_aplayermode_post_build.sh', 'utf8');
   const run = sh.split('\n').filter((l) => /^node /.test(l));
-  assert.deepEqual(run.map((l) => l.split('/').pop()), ['ensure_cindy_line.mjs', 'build_questions_index.mjs', 'aplayermode_sitemap_lastmod.mjs']);
+  assert.deepEqual(run.map((l) => l.split('/').pop()), ['ensure_cindy_line.mjs', 'build_questions_index.mjs', 'ask_block.mjs', 'aplayermode_sitemap_lastmod.mjs']);
   const real = spawnSync('git', ['ls-files', 'aplayermode/questions'], { encoding: 'utf8' }).stdout.split('\n').filter((x) => x.endsWith('.html'));
   for (const p of real) { const h = fs.readFileSync(p, 'utf8'); assert.ok(!h.includes('Cindy') || h.includes(CINDY_LINE), p); }
 });

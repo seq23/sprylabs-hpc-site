@@ -22,6 +22,7 @@ import path from 'node:path';
 import { CONTENT_PAGES, QUESTION_SLUG_RE } from '../../workers/aplayermode-com/src/index.js';
 import { stripTags } from '../lib/html_text.mjs';
 import { organizationNode, ORG_ID } from '../lib/organization_node.cjs';
+import { stampAsk } from './ask_block.mjs';
 
 export const OUT = 'aplayermode/questions/index.html';
 const ORIGIN = 'https://aplayermode.com';
@@ -61,6 +62,10 @@ export function questionEntries(root = process.cwd()) {
 }
 
 export function render(entries) {
+  return stampAsk(page(entries), '/questions/');
+}
+
+function page(entries) {
   const url = `${ORIGIN}/questions/`;
   const graph = {
     '@context': 'https://schema.org',
