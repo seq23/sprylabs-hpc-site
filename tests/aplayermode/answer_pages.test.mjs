@@ -47,8 +47,10 @@ test('every rival price row links where it was read, and the page says when', ()
     for (const name of names) {
       const row = [...html.matchAll(/<tr><td>(?:<b>)?([\s\S]*?)<\/tr>/g)].map((m) => m[1]).find((r) => plain(r).startsWith(name));
       assert.ok(row, `${route}: no row for ${name}`);
-      assert.match(row, /\$\d/, `${route}: ${name} has no price`);
-      assert.match(row, /href="https:\/\/(?!aplayermode|app\.aplayermode)[^"]+"/, `${route}: ${name} price has no source link`);
+      // The link has to sit in the cell that states the price, not somewhere else on the row.
+      const priced = row.split(/<td[^>]*>/).filter((cell) => /\$\d/.test(cell));
+      assert.ok(priced.length > 0, `${route}: ${name} has no price`);
+      assert.match(priced[0], /href="https:\/\/(?!aplayermode|app\.aplayermode)[^"]+"/, `${route}: ${name} price has no source link`);
     }
   };
   rows(BETTERUP, ['A human coach on a marketplace', 'One hour with a coach', 'ChatGPT']);
