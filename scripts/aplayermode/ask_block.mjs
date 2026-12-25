@@ -65,7 +65,8 @@ export function askFor(route, html, root = HERE) {
   let query = '';
   const ledger = path.join(root, 'data/search-loop-aplayermode/pages.json');
   if (fs.existsSync(ledger)) query = (JSON.parse(fs.readFileSync(ledger, 'utf8')).pages ?? []).find((p) => p.route === route)?.query ?? '';
-  query ||= (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '').replace(/<[^>]+>/g, '').trim();
+  // Split on "<" and drop up to each ">": no opening bracket can be left, however the tags are nested.
+  query ||= (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '').split('<').map((part, i) => (i ? part.slice(part.indexOf('>') + 1) : part)).join('').trim();
   query = query.replace(/[<>]/g, ''); // it goes into the page's HTML: no half-stripped tag may survive
   if (!query) throw new Error(`ASK_NO_LINE: ${route} has no line, no search question and no h1`);
   return { line: `For “${query}”: A Player Mode puts your next step on today’s plan and follows up until it is done.` };
