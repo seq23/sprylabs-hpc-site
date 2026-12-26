@@ -53,3 +53,15 @@ test('the two Virtual AI Coach plans on the home page buy only in the store apps
   assert.equal(offers.length, 2);
   for (const [, name, url] of offers) assert.equal(url, googlePlay, name);
 });
+
+// The daily page writer repeats product.facts and product.lacks. Until 25 Dec 2026 one lacks line
+// still said the app was in neither store, beside a fact saying it was in both.
+test('the page writer is told the stores the way aplayermode/config.js has them', () => {
+  const { facts, lacks } = JSON.parse(read('search-loop.aplayermode.config.json')).product;
+  const HOW = 'change product.facts and product.lacks in search-loop.aplayermode.config.json to match APM_LINKS.stores in aplayermode/config.js, then correct any page or draft that says otherwise';
+  for (const [app, store, url] of [['iPhone app', 'App Store', appStore], ['Android app', 'Google Play', googlePlay]]) {
+    const said = facts.some((line) => new RegExp(`the ${app} is on (the )?${store}`, 'i').test(line));
+    assert.equal(said, Boolean(url), `${store} is ${url ? 'live' : 'not live'} but product.facts ${said ? 'says' : 'does not say'} "the ${app} is on ${store}": ${HOW}`);
+    if (url) assert.deepEqual(lacks.filter((line) => line.includes(store)), [], `${store} is live, yet a lacks line names it: ${HOW}`);
+  }
+});
