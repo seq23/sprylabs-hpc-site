@@ -69,10 +69,10 @@ export function pages(p) {
       },
       sections: [
         { h2: 'Is there a Motion promo code right now?', answer: `We saw none on Motion's pricing page on 28 December 2026. {s:motion-price}`, body: [`If Motion runs an offer, look for it on that page or at checkout. We cannot vouch for a code that only a coupon site shows: check the total before you pay.`] },
-        { h2: 'What Motion costs without a code', answer: `For one person, Pro AI is $49 a month, or $29 a month billed yearly, which is $348. {s:motion-price}`, body: [`Business AI is $69 a month, or $39 billed yearly. The pricing page opens on team prices per seat, so choose Individuals to see these.`] },
+        { h2: 'What Motion costs without a code', answer: `For one person, Pro AI is $49 a month, or $29 a month billed yearly, which is $348. {s:motion-price}`, body: [`Business AI is $69 a month, or $39 billed yearly. The pricing page opens on team prices per seat, so choose Individuals to see these.`, `{a:/questions/is-motion-free/|Is Motion free?} covers the trial and the free version.`] },
         { h2: 'How to cancel Motion', steps: [`On the web, open app.usemotion.com, then the gear, then Manage Plan.`, `Choose Cancel Plan, then Continue, give a reason and press Cancel Subscription.`, `Bought on an iPhone? Use Settings, then Subscriptions, then Motion.`], body: [`Motion says purchases are non-refundable, though it may refund at its own discretion. {s:motion-cancel}`] },
         { h2: 'What is in A Player Mode', answer: `On the ${p.std} plan you get an agenda, follow-up on the promises you add, goals turned into daily steps, and coaching.`, body: [`It connects one Google, Outlook or phone calendar and warns you when the day is overloaded. It does not read your email, import tasks or run team projects. There is no free plan or trial.`], card: true },
-        { h2: 'When Motion is the better choice', bullets: [`You run projects with a team and want capacity planning. {s:motion-price}`, `You want every task placed on your calendar without paying for our ${p.auto} plan. {s:motion-calendar}`] },
+        { h2: 'When Motion is the better choice', body: ['Comparing day to day instead of price? {a:/alternatives/motion/|Motion or A Player Mode} goes through it.'], bullets: [`You run projects with a team and want capacity planning. {s:motion-price}`, `You want every task placed on your calendar without paying for our ${p.auto} plan. {s:motion-calendar}`] },
       ],
       faqs: [
         ['Is there a Motion discount code?', `We saw no discount code on Motion's pricing page on 28 December 2026. Paying yearly is the lower price it shows: $348 against $588 across twelve monthly payments.`],
@@ -92,7 +92,7 @@ export function pages(p) {
       definition: `Both were on Akiflow's own site on 28 December 2026. {s:akiflow-home} We did not test them at checkout. Comparing? Three months here are ${p.quarter}; Akiflow monthly is $102. After that we are ${p.std} a month.`,
       notAffiliated: `We don't sell Akiflow codes. A Player Mode is not affiliated with Akiflow.`,
       table: {
-        h2: `Like Akiflow? Get your day planned, plus more, for ${p.intro} a month`,
+        h2: `Like Akiflow? Get your day planned, plus more: ${p.intro} a month for 3 months, then ${p.std}`,
         priceLine: then,
         columns: ['What you get', 'A Player Mode', 'Akiflow'],
         rows: [
@@ -142,7 +142,7 @@ export function pages(p) {
       definition: `We saw no public code on Sunsama's site on 28 December 2026. It does give a $22 referral credit, and student and nonprofit prices if you ask. {s:sunsama-billing} Here you pay ${introThen}; Sunsama is $22 a month throughout.`,
       notAffiliated: `We don't sell Sunsama codes. A Player Mode is not affiliated with Sunsama.`,
       table: {
-        h2: `Like Sunsama? Get your day planned, plus more, for ${p.intro} a month`,
+        h2: `Like Sunsama? Get your day planned, plus more: ${p.intro} a month for 3 months, then ${p.std}`,
         priceLine: then,
         columns: ['What you get', 'A Player Mode', 'Sunsama'],
         rows: [
@@ -214,12 +214,13 @@ export function pages(p) {
       description: `For one person, a year of A Player Mode is ${p.year} against $348 for Motion. See which fits the day you actually have.`,
       h1: `Motion alternative for one person: your day planned for ${p.year} a year`,
       definition: `Motion is built to schedule tasks and projects, for teams as well as individuals. A Player Mode plans one person's day and follows up. Paid yearly it is ${p.year}; Motion's individual plan is $348. {s:motion-price}`,
+      notAffiliated: `We don't sell Motion codes. A Player Mode is not affiliated with Motion.`,
       table: {
         h2: 'Motion or A Player Mode: which fits a day like yours?',
         columns: ['The moment', 'A Player Mode', 'Motion'],
         rows: [
           ['A morning with six meetings', 'The agenda arrives with one priority first and flags the overload', 'Schedules tasks around your meetings {s:motion-calendar}'],
-          ['A promise you forgot', 'Radar catches it, once you have added it', 'Notetaker lists action items from a meeting {s:motion-notes}'],
+          ['A promise you forgot', 'Radar catches it, once you have added it', 'Alerts you to at-risk deadlines {s:motion-calendar} and lists action items from a meeting {s:motion-notes}'],
           ['The day falls apart', `A minimum day, no catch-up. Autopilot (${p.auto}) moves flexible items`, 'Re-plans your day {s:motion-calendar}'],
           ['A decision you are stuck on', 'Coaching by text, one question at a time', 'AI Chat works with your tasks {s:motion-chat}'],
           ['Bills, birthdays, appointments', `On Suite (${p.suite} a month)`, 'Tasks you create, placed on your calendar {s:motion-calendar}'],
@@ -246,6 +247,7 @@ export function pages(p) {
       description: 'We saw no free plan on Motion’s pricing page on 28 December 2026. After the trial one person pays $49 a month or $348 a year.',
       h1: 'Is Motion free? There is a trial, then $49 a month or $348 a year',
       definition: `Motion offers a free trial. We saw no free plan on its pricing page on 28 December 2026. {s:motion-price} After the trial, one person pays $49 a month, or $348 for a year.`,
+      notAffiliated: `We don't sell Motion codes. A Player Mode is not affiliated with Motion.`,
       table: {
         h2: `What a year costs one person: Motion $348 or $588, A Player Mode ${p.year} or ${p.firstYearMonthly}`,
         columns: ['What you compare', 'A Player Mode', 'Motion'],

@@ -120,6 +120,8 @@ test('wherever the intro price or its three-month total is said, the later price
     check(`${page.route} title`, html.match(/<title>([^<]*)<\/title>/)[1]);
     for (const [, content] of html.matchAll(/<meta [^>]*content="([^"]*)"/g)) check(`${page.route} meta`, content);
     check(`${page.route} opening`, text(main.slice(main.indexOf('<h1>'), main.indexOf('<section'))));
+    // A heading is read on its own: the later price in the text under it does not count.
+    for (const [heading] of main.matchAll(/<h([1-3])[\s>][\s\S]*?<\/h\1>/g)) check(`${page.route} heading`, text(heading));
     for (const [block] of main.matchAll(/<(section|aside)[\s\S]*?<\/\1>/g)) check(`${page.route} block`, text(block));
     for (const q of graph(html).find((n) => n['@type'] === 'FAQPage').mainEntity) check(`${page.route} FAQ`, q.acceptedAnswer.text);
   }
