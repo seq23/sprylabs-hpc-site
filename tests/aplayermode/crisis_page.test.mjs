@@ -21,7 +21,7 @@ test('the page says the settled words, and nothing about a yearly count yet', ()
   for (const sentence of [
     'A Player Mode is an AI coach, not a human coach, therapist or crisis service. It is for adults 18 and over. This page says what happens when a message is about suicide, self-harm, an eating disorder or danger.',
     'If you are in immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline, any time, free. Outside the United States, findahelpline.com lists free lines in many countries.',
-    'A safety check in our own code reads each message you type to your coach before any AI model writes an answer.',
+    'A safety check in our own code reads each message you type to your coach before any AI model writes an answer. An AI model may also read it for signs of danger, and coaching stops the same way.',
     'In a live voice or video call, our code does not read what you say. The AI is instructed to stop coaching and point you to 988, emergency services or a clinician when it hears signs of danger.',
     'The messages you type to your coach, and the replies, are saved in your account. In the app, Settings, then Delete my account, erases your account and everything in it, those messages included, within 24 hours.',
     'When it recognizes signs of suicide, self-harm or abuse, coaching stops and you see crisis lines, in fixed words, not written by AI in the moment.',
