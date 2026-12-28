@@ -18,6 +18,7 @@ const links = storeLinks(ROOT);
 // No ask is required here. Everything else in the sitemap must ask early.
 const NO_ASK = {
   '/disclaimer/': 'legal page: no sales ask',
+  '/crisis/': 'safety page: a person in trouble reads it, so no sales ask',
   '/digital-product/': 'sells a different product (BHPC): its own buy button is the ask',
 };
 const OURS = /href="(https:\/\/apps\.apple\.com\/[^"]*a-player-mode[^"]*|https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.aplayermode\.app[^"]*|https:\/\/app\.aplayermode\.com\/join[^"]*)"/;

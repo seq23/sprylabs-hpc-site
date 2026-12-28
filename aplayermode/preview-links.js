@@ -22,6 +22,7 @@
     '/students/': '/aplayermode/pages/students',
     '/creators/': '/aplayermode/pages/creators',
     '/disclaimer/': '/aplayermode/pages/disclaimer',
+    '/crisis/': '/aplayermode/pages/crisis',
     '/life-os/': '/aplayermode/pages/life-os',
     '/ai-coach/': '/aplayermode/pages/ai-coach',
     '/talk-to-an-ai-coach/': '/aplayermode/pages/talk-to-an-ai-coach',
