@@ -148,7 +148,7 @@ test('the claims that were wrong stay gone, and the search loop refuses to write
     .map((f) => [`aplayermode/${f}`, read(`aplayermode/${f}`)]);
   assert.ok(published.length > 40, 'the published files were read');
   const gate = JSON.parse(read('search-loop.aplayermode.config.json')).gate.banned_patterns.map((p) => new RegExp(p, 'i'));
-  for (const claim of ['No human reads your data.', 'No one reads your personal data.', 'No person ever reads your messages.', 'Your entries are never read by staff.']) {
+  for (const claim of ['No human reads your data.', 'No one reads your personal data.', 'No person ever reads your messages.', 'Your entries are never read by staff.', 'Nothing you type is read by any human.']) {
     assert.ok(gate.some((re) => re.test(claim)), `the writer's gate would publish: ${claim}`);
   }
   for (const [file, body] of published) {
