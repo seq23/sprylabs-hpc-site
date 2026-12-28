@@ -71,6 +71,13 @@ The lane runs `scripts/aplayermode/release_held_pins.mjs` (gate again, clear eve
 and `hold_new_pins`), then `pin_queue.mjs` dates them 3 a day from tomorrow (Central), and the
 push helper commits the queue. `NOTHING_HELD` means there was nothing to release.
 
+## A Player Mode rival pages (promo code, compare, is it free)
+
+Six pages are rendered from one data file: edit `scripts/aplayermode/rival_data.mjs`, then run
+`node scripts/aplayermode/rival_pages.mjs` (`--check` fails when a page is stale). Never edit the
+six HTML files by hand. Rival prices and facts carry their source and the day it was read; open
+each source again in a real browser before changing `READ` or any of them.
+
 ## The download page is protected
 - `download.html` is the conversion page behind the portfolio's only two verified real sales
   (`data/entity/conversion_evidence.json`; both carry `full_price_status: unverified`, so never call
