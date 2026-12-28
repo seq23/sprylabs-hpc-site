@@ -449,6 +449,25 @@ a.choice-cta { text-decoration: none; }
 .byline { margin-top: var(--apm-space-xl); font-size: var(--apm-size-small); color: var(--apm-ink-muted); }
 .crumbs { font-size: var(--apm-size-small); color: var(--apm-ink-muted); margin: 0 0 var(--apm-space-sm); }
 .crumbs a { color: var(--apm-ink-muted); }
+/* The comparison pages (scripts/aplayermode/rival_pages.mjs): the answer and the store buttons
+   share the first phone screen, and every rival cell carries its dated source link. */
+.rival-page .src { font-size: var(--apm-size-label); font-weight: 600; white-space: nowrap; color: var(--apm-ink-muted); }
+.rival-page .notaff { margin: calc(-1 * var(--apm-space-md)) 0 var(--apm-space-sm); color: var(--apm-ink-muted); }
+.rival-page .next-step .store-btn { flex: 1 1 130px; width: auto; padding-inline: 14px; }
+.rival-page .sources li, .rival-page .sources a { overflow-wrap: anywhere; font-size: var(--apm-size-small); }
+@media (max-width: 480px) {
+  .rival-page.section { padding-top: var(--apm-space-md); }
+  .rival-page .crumbs { margin-bottom: var(--apm-space-xs); }
+  .rival-page h1 { font-size: 24px; line-height: 1.2; margin-bottom: var(--apm-space-sm); }
+  .rival-page .definition { font-size: 15px; line-height: 1.4; margin-bottom: var(--apm-space-sm); }
+  .rival-page .notaff { margin: 0 0 var(--apm-space-xs); font-size: var(--apm-size-label); line-height: 1.35; }
+  .rival-page .apm-ask { margin-top: var(--apm-space-sm); padding: var(--apm-space-md); }
+  .rival-page .apm-ask-line { margin: 0; font-size: 15px; line-height: 1.35; }
+  .rival-page .apm-ask .btn-row { flex-wrap: nowrap; gap: var(--apm-space-sm); }
+  .rival-page .apm-ask .store-btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; align-items: center; text-align: center; }
+  .rival-page .apm-ask .store-btn .sub { display: none; }
+  .content-page.rival-page table.phone-cards td.row-name { font-weight: 700; }
+}
 @media (max-width: 480px) {
   .content-page table.phone-cards, .content-page table.phone-cards tbody { display: block; }
   .content-page table.phone-cards thead { display: none; }
