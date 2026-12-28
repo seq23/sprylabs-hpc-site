@@ -93,6 +93,15 @@ test('the build stops on an unsourced rival cell, a missing url or a missing rea
   assert.throws(() => source('a', { a: { readOn: '2026-12-28' } }), /RIVAL_SOURCE_MISSING/);
 });
 
+test('the accountability and time blocking pages link the Sunsama and Akiflow promo pages in their text', () => {
+  for (const file of ['aplayermode/pages/accountability-app.html', 'aplayermode/pages/routines-time-blocking-for-busy-days.html']) {
+    const prose = mainOf(read(file)).replace(/<nav[\s\S]*?<\/nav>/g, '');
+    for (const route of ['/sunsama-promo-code/', '/akiflow-promo-code/']) {
+      assert.ok(prose.includes(`href="${route}"`), `${file} does not link ${route} in its text`);
+    }
+  }
+});
+
 test('every link off our own sites to a rival page is nofollow', () => {
   const hosts = new Set(Object.values(SOURCES).map((s) => new URL(s.url).host));
   let seen = 0;
