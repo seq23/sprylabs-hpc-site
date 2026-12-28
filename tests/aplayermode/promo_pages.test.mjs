@@ -125,6 +125,7 @@ test('wherever the intro price or its three-month total is said, the later price
   }
   assert.equal(llmsLines().length, ROUTES.length, 'llms.txt has one line per page');
   for (const line of llmsLines()) check('llms.txt', line);
+  check('the students free-app answer', text(read('aplayermode/questions/daily-routine-app-free-for-students/index.html').match(/<p class="direct-answer">[\s\S]*?<\/p>/)[0]));
   assert.ok(seen > 30, `only ${seen} intro prices were read`);
 });
 
