@@ -131,7 +131,7 @@ ${HEADER}
 
   <section class="section-q">
     <h2>What is the short answer?</h2>
-    <p class="quick-answer">${esc(page.quick)}</p>
+    <p class="quick-answer">${esc(page.quick)}</p>${page.quickNote ? `\n    <p>${page.quickNote.map((s) => (Array.isArray(s) ? `<a href="${s[0]}">${esc(s[1])}</a>` : esc(s))).join('')}</p>` : ''}
   </section>
 
   <section class="section-q" id="${esc(main.id)}">
