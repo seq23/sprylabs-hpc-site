@@ -219,6 +219,7 @@ export function pages(p) {
         h2: 'Motion or A Player Mode: which fits a day like yours?',
         columns: ['The moment', 'A Player Mode', 'Motion'],
         rows: [
+          ['What one person pays', `${p.year} a year, or ${introThen}`, '$348 a year, or $49 month to month {s:motion-price}'],
           ['A morning with six meetings', 'The agenda arrives with one priority first and flags the overload', 'Schedules tasks around your meetings {s:motion-calendar}'],
           ['A promise you forgot', 'Radar catches it, once you have added it', 'Alerts you to at-risk deadlines {s:motion-calendar} and lists action items from a meeting {s:motion-notes}'],
           ['The day falls apart', `A minimum day, no catch-up. Autopilot (${p.auto}) moves flexible items`, 'Re-plans your day {s:motion-calendar}'],
