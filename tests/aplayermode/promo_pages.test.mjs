@@ -155,6 +155,7 @@ test('the claims that were wrong stay gone, and the search loop refuses to write
   for (const [file, body] of published) {
     assert.doesNotMatch(body, /\bno\s+(?:human|person|one)\b[^.]{0,30}\b(?:reads|sees|reviews)\b|\bread by any human\b|\bnever\s+read\s+by\b/i, file);
     assert.doesNotMatch(body, /planner you fill in yourself/i, `${file}: Akiflow schedules for you`);
+    assert.doesNotMatch(body, /Plus: dropped promises/, `${file}: the rivals follow up too (Motion deadline alerts, Aki reminders)`);
   }
   const assistant = read('aplayermode/pages/compare-ai-vs-human-executive-assistant.html');
   assert.doesNotMatch(assistant, /inbox follow-ups|less than two hours/i);
