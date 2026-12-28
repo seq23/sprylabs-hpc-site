@@ -173,6 +173,7 @@ export function pages(p) {
       route: '/alternatives/daily-planners/',
       file: 'aplayermode/pages/alternatives-daily-planners.html',
       crumb: 'Daily planners compared',
+      notAffiliated: 'A Player Mode is not affiliated with any other product named on this page.',
       published: '2026-11-21',
       shared: true,
       title: 'Daily planner apps compared: Motion, Akiflow, Sunsama prices',

@@ -71,7 +71,7 @@ test('every rival cell in every table carries a dated source link', () => {
 });
 
 test('a rival page says who we are not and shows our later price in its table; the Motion code page links the other Motion pages in its text', () => {
-  for (const route of [...Object.keys(PROMO), '/alternatives/motion/', '/questions/is-motion-free/']) {
+  for (const route of [...Object.keys(PROMO), '/alternatives/motion/', '/alternatives/daily-planners/', '/questions/is-motion-free/']) {
     const main = mainOf(htmlOf(route));
     const table = main.match(/<table[\s\S]*?<\/table>/)[0];
     assert.match(text(main.slice(0, main.indexOf('<table'))), /not affiliated/, `${route}: no "not affiliated" line above the table`);
