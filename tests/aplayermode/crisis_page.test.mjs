@@ -21,7 +21,9 @@ test('the page says the settled words, and nothing about a yearly count yet', ()
   for (const sentence of [
     'A Player Mode is an AI coach, not a human coach, therapist or crisis service. It is for adults 18 and over. This page says what happens when a message is about suicide, self-harm, an eating disorder or danger.',
     'If you are in immediate danger, call 911. In the United States, call or text 988 for the Suicide & Crisis Lifeline, any time, free. Outside the United States, findahelpline.com lists free lines in many countries.',
-    'A safety check in our own code looks at each message before any AI model writes an answer.',
+    'A safety check in our own code reads each message you type to your coach before any AI model writes an answer.',
+    'In a live voice or video call, our code does not read what you say. The AI is instructed to stop coaching and point you to 988, emergency services or a clinician when it hears signs of danger.',
+    'The messages you type to your coach, and the replies, are saved in your account. In the app, Settings, then Delete my account, erases your account and everything in it, those messages included.',
     'When it recognizes signs of suicide, self-harm or abuse, coaching stops and you see crisis lines, in words written by people.',
     'When it recognizes signs of an eating disorder, such as making yourself throw up or going days without food, coaching stops and you see 988 and are asked to see a doctor.',
     'The check looks for words and phrases. No check catches everything. If you are in danger, call or text 988 or call 911, even if the app shows you nothing.',
@@ -29,6 +31,8 @@ test('the page says the settled words, and nothing about a yearly count yet', ()
     'Effective: 28 December 2026',
     'support@aplayermode.com',
   ]) assert.ok(main.includes(sentence), `missing: ${sentence}`);
+  // The code reads typed coach messages only, so the page claims no more than that.
+  assert.doesNotMatch(main, /(looks at|reads) each message before/);
   assert.doesNotMatch(main, /How often crisis lines were shown|\[NUMBER\]|\[DATE/, 'the count section waits for the real number');
   assert.doesNotMatch(main, /evidence-based|compliant with|approved by/i);
 });
