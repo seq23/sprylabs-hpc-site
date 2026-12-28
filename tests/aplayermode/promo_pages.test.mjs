@@ -70,6 +70,20 @@ test('every rival cell in every table carries a dated source link', () => {
   assert.ok(cells > 40, `only ${cells} rival cells were read`);
 });
 
+test('a rival page says who we are not and shows our later price in its table; the Motion code page links the other Motion pages in its text', () => {
+  for (const route of [...Object.keys(PROMO), '/alternatives/motion/', '/questions/is-motion-free/']) {
+    const main = mainOf(htmlOf(route));
+    const table = main.match(/<table[\s\S]*?<\/table>/)[0];
+    assert.match(text(main.slice(0, main.indexOf('<table'))), /not affiliated/, `${route}: no "not affiliated" line above the table`);
+    assert.ok(text(table).includes(PRICES.std), `${route}: the table does not show ${PRICES.std}`);
+  }
+  // A link in the menu under the page does not count: a reader and a search engine follow the text.
+  const prose = mainOf(htmlOf('/motion-promo-code/')).replace(/<nav[\s\S]*?<\/nav>/g, '');
+  for (const route of ['/questions/is-motion-free/', '/alternatives/motion/']) {
+    assert.ok(prose.includes(`href="${route}"`), `/motion-promo-code/ does not link ${route} in its text`);
+  }
+});
+
 test('the build stops on an unsourced rival cell, a missing url or a missing read date', () => {
   const page = { route: '/x/' };
   assert.throws(() => checkRows(page, { columns: ['What', 'A Player Mode', 'Motion', 'Akiflow'], rows: [['Price', '$1', '$2 {s:motion-price}', '$3']] }), /RIVAL_CELL_UNSOURCED/);
