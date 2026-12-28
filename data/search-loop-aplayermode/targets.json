@@ -1,68 +1,19 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "aplayermode.com",
-  "week": "2026-W52",
-  "generated_at": "2026-12-21T22:15:26.367Z",
+  "week": "2026-W53",
+  "generated_at": "2026-12-28T14:43:38.693Z",
   "sources": {
-    "search_console": "ok: 112 rows",
+    "search_console": "ok: 187 rows",
     "comparison_pull": "ok: 5 row(s)",
-    "bing_webmaster": "ok: 4 rows",
-    "easy_wins": "ok: 2 easy win(s) in Search Console",
+    "bing_webmaster": "ok: 8 rows",
+    "easy_wins": "ok: 19 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 54 of 131 (free model)",
-    "top10": "ok: 15 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 63 of 127 (free model)",
+    "top10": "ok: 5 top-10 read(s) via brave"
   },
   "targets": [
-    {
-      "query": "ai personal assistant vs human",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 30,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
-        "comparison_pull": true,
-        "comparison_position": 30,
-        "comparison_impressions": 1,
-        "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
-        "neighbour": {
-          "sim": 0.5,
-          "of": "ai executive assistant pricing",
-          "why": "top 2 with 1 impressions"
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 3
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 14,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "comparison search: Search Console shows people choosing between options here (position 30, 1 impressions); built after AI answer misses, before other searches",
-        "easy-win neighbour of \"ai executive assistant pricing\" (top 2 with 1 impressions)",
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 3 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ],
-      "comparison": true
-    },
     {
       "query": "akiflow alternative",
       "variants": [],
@@ -102,21 +53,7 @@
           "parts_best_position": 5,
           "parts_rows": 5
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "seed": {
         "query": "ai life coach app for goals and accountability",
@@ -136,38 +73,7 @@
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "no site page answers this 6-word question, and the site holds its parts at position 5",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-      ]
-    },
-    {
-      "query": "app that turns big goals into a daily plan",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "app that turns big goals into a daily plan",
-        "wants": [
-          "breaks goals into daily tasks",
-          "accountability",
-          "coach"
-        ],
-        "key": "app big daily goal into plan turn"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
+        "no site page answers this 6-word question, and the site holds its parts at position 5"
       ]
     },
     {
@@ -231,149 +137,122 @@
       ]
     },
     {
-      "query": "a play mode",
-      "variants": [
-        "player mode"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 34,
-        "gsc_page": "https://app.aplayermode.com/",
-        "neighbour": {
-          "sim": 1,
-          "of": "player mode",
-          "why": "top 3 with 2 impressions"
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 2,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 4
-          },
-          "reasons": [
-            "top 10: 0 directories, 2 forums, 0 off-target national, 1 thin or old, 4 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 60,
-        "can_be_one": 51
-      },
-      "score": 51,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "easy-win neighbour of \"player mode\" (top 3 with 2 impressions)",
-        "weak top 10 (0.15): 0 directories, 2 forums, 0 off-target national, 1 thin or old, 4 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "where to buy dysfunctional assistant",
+      "query": "where to buy unaccountable adaptation",
       "variants": [],
       "signals": {
         "words": 5,
         "question": true,
         "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://aplayermode.com/amazon/executive-dysfunction/",
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 6,
-          "parts_rows": 2
+          "parts_best_position": 2,
+          "parts_rows": 24
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.23,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 1,
+            "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 0,
+            "thin_or_old": 2,
             "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 59.5,
-        "can_be_one": 46
+        "striking": 57.2,
+        "can_be_one": 74.5
       },
-      "score": 59.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (2 impressions)",
-        "can-be-#1 score 46 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "ai life coach app free",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 4
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 46
-      },
-      "score": 46,
+      "score": 74.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 4 answer the exact question",
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "weak top 10 (0.23): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "where to buy unaccountable routine",
+      "query": "where to buy unaccountable deadline",
       "variants": [],
       "signals": {
         "words": 5,
         "question": true,
-        "gsc_position": 12,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/accountability-app/",
+        "gsc_position": 8,
+        "gsc_impressions": 3,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 6,
-          "parts_rows": 2
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 2,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 63,
+        "can_be_one": 71.7
+      },
+      "score": 63,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (3 impressions)",
+        "can-be-#1 score 71.7 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable discipline",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 8,
+        "gsc_impressions": 2,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
         },
         "top10": {
           "provider": "brave",
@@ -392,15 +271,386 @@
         }
       },
       "scores": {
-        "striking": 51.7,
-        "can_be_one": 43.2
+        "striking": 61.3,
+        "can_be_one": 69.1
       },
-      "score": 43.2,
+      "score": 69.1,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 6",
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
         "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable viability",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 2,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 59.5,
+        "can_be_one": 69.1
+      },
+      "score": 69.1,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable mentor",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 59,
+        "can_be_one": 66.3
+      },
+      "score": 59,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (1 impressions)",
+        "can-be-#1 score 66.3 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable phase",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 66.3
+      },
+      "score": 66.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable player",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 26
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 66.3
+      },
+      "score": 66.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable subscription",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 66.3
+      },
+      "score": 57.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)",
+        "can-be-#1 score 66.3 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable questioner",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 66.3
+      },
+      "score": 66.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy unaccountable timeline",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 12,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy unaccountable habit",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 25
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 51.7,
+        "can_be_one": 66.3
+      },
+      "score": 66.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy unaccountable habit\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy dysfunctional attendant",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-dysfunctional-assistant/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy dysfunctional assistant",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 36.3
+      },
+      "score": 57.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)",
+        "can-be-#1 score 36.3 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "where to buy quick accountability",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/accountability-app/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "where to buy dysfunctional assistant",
+          "why": "top 2 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 57.5
+      },
+      "score": 57.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy dysfunctional assistant\" (top 2 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where to buy troubled executive",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/amazon/executive-dysfunction/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "where to buy dysfunctional assistant",
+          "why": "top 2 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 2,
+          "parts_rows": 24
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 57.5
+      },
+      "score": 57.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"where to buy dysfunctional assistant\" (top 2 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 2",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -413,105 +663,395 @@
         "gsc_position": 9,
         "gsc_impressions": 1,
         "gsc_page": "https://aplayermode.com/questions/how-to-split-mental-load/",
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 2,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 1 directories, 2 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 57.2,
-        "can_be_one": 19.2
+        "can_be_one": 0
       },
       "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 19.2 too (taken by the striking lane's turn)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
-      "query": "how to share the mental load with your spouse",
+      "query": "where to buy dysfunctional execution",
       "variants": [],
       "signals": {
-        "words": 9,
+        "words": 5,
         "question": true,
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.54,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 4,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 1 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question"
-          ]
-        }
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/amazon/executive-dysfunction/",
+        "neighbour": {
+          "sim": 0.75,
+          "of": "where to buy dysfunctional assistant",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 30,
-        "can_be_one": 31.6
+        "striking": 53.5,
+        "can_be_one": 36.3
       },
-      "score": 31.6,
+      "score": 36.3,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "weak top 10 (0.54): 1 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question",
+        "easy-win neighbour of \"where to buy dysfunctional assistant\" (top 2 with 1 impressions)",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "accountability partner app",
+      "query": "what is unaccountable method",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 27.5
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "ai personal assistant vs human",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 30,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
+        "comparison_pull": true,
+        "comparison_position": 30,
+        "comparison_impressions": 1,
+        "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "ai executive assistant pricing",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 14,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"ai executive assistant pricing\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "apm mode",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 28,
+        "gsc_impressions": 1,
+        "gsc_page": "https://app.aplayermode.com/privacy",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "player mode",
+          "why": "top 2 with 3 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 7.6,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"player mode\" (top 2 with 3 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is unaccountable player",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "player mode",
+          "why": "top 2 with 3 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 27.5
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "dysfunctional attendant",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-dysfunctional-assistant/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "dysfunctional aide",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40.4,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"dysfunctional aide\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "unaccountable calendar",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 42.2,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"unaccountable routine\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is unaccountable time",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 27.5
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "unaccountable consistency",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 42.2,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"unaccountable routine\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "unaccountable pace",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40.4,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"unaccountable routine\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "unaccountable player near me",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 52.2,
+        "can_be_one": 0
+      },
+      "score": 52.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "unaccountable preparation",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 44,
+        "can_be_one": 27.5
+      },
+      "score": 27.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "easy-win neighbour of \"unaccountable routine\" (top 2 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "delay accountability online",
       "variants": [],
       "signals": {
         "words": 3,
         "question": false,
-        "gsc_position": 17.3,
-        "gsc_impressions": 15,
-        "gsc_page": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
-        "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 6
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 6 answer the exact question"
-          ]
-        }
+        "gsc_position": 8.5,
+        "gsc_impressions": 4,
+        "gsc_page": "https://aplayermode.com/accountability-app/",
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 54.1,
-        "can_be_one": 16
+        "striking": 48.4,
+        "can_be_one": 0
       },
-      "score": 54.1,
+      "score": 48.4,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 17.3 in Search Console (15 impressions)",
-        "can-be-#1 score 16 too (taken by the striking lane's turn)"
+        "already ranks 8.5 in Search Console (4 impressions)"
+      ]
+    },
+    {
+      "query": "minimum daily",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 42.2,
+        "can_be_one": 0
+      },
+      "score": 42.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -520,96 +1060,50 @@
       "signals": {
         "words": 2,
         "question": false,
-        "gsc_position": 20.8,
-        "gsc_impressions": 5,
+        "gsc_position": 18.5,
+        "gsc_impressions": 6,
         "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/",
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.38,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 2,
-            "off_target_national": 0,
-            "thin_or_old": 4,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 2 forums, 0 off-target national, 4 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 27.1,
-        "can_be_one": 25.2
+        "striking": 32.1,
+        "can_be_one": 0
       },
-      "score": 25.2,
+      "score": 32.1,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "weak top 10 (0.38): 0 directories, 2 forums, 0 off-target national, 4 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "already ranks 18.5 in Search Console (6 impressions)"
       ]
     },
     {
-      "query": "how to create a life operating system",
+      "query": "what is the best ai app to use as a personal assistant",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 12,
         "question": true,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 30,
-        "can_be_one": 16
+        "can_be_one": 0
       },
       "score": 30,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 16 too (taken by the striking lane's turn)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "what is virtual assistant app",
-      "variants": [
-        "what is the best virtual assistant app"
-      ],
+      "query": "how to divide mental load",
+      "variants": [],
       "signals": {
         "words": 5,
         "question": true,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 30,
@@ -619,32 +1113,37 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "how much does a personal assistant cost",
+      "query": "how to make a goal plan",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to become a chief of staff",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 30,
@@ -654,8 +1153,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -665,21 +1163,7 @@
         "words": 5,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
@@ -689,8 +1173,7 @@
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (0 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -702,32 +1185,17 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 7
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 7 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 13.2
+        "can_be_one": 0
       },
       "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 evidence too thin (13.2 < 15)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -853,88 +1321,6 @@
       ]
     },
     {
-      "query": "accountability apps for couples",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "personal assistant app for iphone",
-      "variants": [
-        "what is the best personal assistant app for iphone"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "personal assistant apps for android",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "personal assistant app free",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "daily routine app free for android",
       "variants": [],
       "signals": {
@@ -1015,29 +1401,7 @@
       ]
     },
     {
-      "query": "ai chief of staff agent",
-      "variants": [
-        "what is a chief of staff ai agent"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "ai chief of staff copilot",
+      "query": "app to track daily goals",
       "variants": [],
       "signals": {
         "words": 5,
@@ -1057,10 +1421,50 @@
       ]
     },
     {
-      "query": "ai chief of staff chatgpt",
+      "query": "best ai personal assistant app for iphone",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 7,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "best ai personal assistant app for android",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "best ai personal assistant app free",
+      "variants": [],
+      "signals": {
+        "words": 6,
         "question": false,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -1078,46 +1482,6 @@
     },
     {
       "query": "life operating system ai",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "life operating system dashboard",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "life operating system claude",
       "variants": [],
       "signals": {
         "words": 4,
@@ -1157,129 +1521,7 @@
       ]
     },
     {
-      "query": "accountability partner app with friends",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "accountability partner app for phone",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "accountability buddy app free",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "workout accountability partner app",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "gym accountability partner app",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "ai chief of staff tools",
-      "variants": [
-        "best ai tools for chief of staff"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "chief of staff aps",
       "variants": [],
       "signals": {
         "words": 4,
@@ -1318,28 +1560,6 @@
       "lane": "striking",
       "reasons": [
         "already ranks 24 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "chatgpt chief of staff",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/ai-chief-of-staff/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 17.6,
-        "can_be_one": 0
-      },
-      "score": 17.6,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 28 in Search Console (1 impressions)"
       ]
     },
     {
@@ -1407,26 +1627,6 @@
       ]
     },
     {
-      "query": "weekly routine app",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 15,
-        "can_be_one": 0
-      },
-      "score": 15,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
       "query": "accountability buddy app",
       "variants": [],
       "signals": {
@@ -1445,54 +1645,74 @@
       "reasons": [
         "autocomplete demand (google/bing)"
       ]
-    }
-  ],
-  "strengthen": [
-    {
-      "query": "how to split mood",
-      "page": "/questions/how-to-split-mental-load/",
-      "url": "https://aplayermode.com/questions/how-to-split-mental-load/",
-      "score": 57.2,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-21"
     },
     {
-      "query": "accountability app free",
+      "query": "ai live coach cards",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 30,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/coach-call-ai/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 14,
+        "can_be_one": 0
+      },
+      "score": 14,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 30 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "founder productivity system",
       "variants": [],
       "signals": {
         "words": 3,
         "question": false,
-        "gsc_position": 8,
+        "gsc_position": 29,
         "gsc_impressions": 1,
-        "gsc_page": "https://aplayermode.com/questions/accountability-app-with-friends-free/",
-        "google_suggest": true
+        "gsc_page": "https://aplayermode.com/routines/founder-daily-routine/",
+        "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 59,
+        "striking": 5.8,
         "can_be_one": 0
       },
-      "score": 59,
-      "page": "/questions/accountability-app-with-friends-free/"
-    },
+      "score": 5.8,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 29 in Search Console (1 impressions)"
+      ]
+    }
+  ],
+  "strengthen": [
     {
-      "query": "what is a life os",
-      "variants": [
-        "what is life os"
-      ],
+      "query": "what is unaccountable builder",
+      "variants": [],
       "signals": {
-        "words": 5,
+        "words": 4,
         "question": true,
-        "gsc_position": 10.7,
-        "gsc_impressions": 3,
-        "gsc_page": "https://aplayermode.com/life-os/"
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/questions/where-to-buy-unaccountable-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        }
       },
       "scores": {
-        "striking": 58.1,
-        "can_be_one": 0
+        "striking": 57.2,
+        "can_be_one": 27.5
       },
-      "score": 58.1,
-      "page": "/life-os/"
+      "score": 57.2,
+      "page": "/questions/where-to-buy-unaccountable-routine/"
     },
     {
       "query": "the daily routine founder",
@@ -1512,6 +1732,23 @@
       "page": "/routines/founder-daily-routine/"
     },
     {
+      "query": "minimum day",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "gsc_position": 11.4,
+        "gsc_impressions": 5,
+        "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/"
+      },
+      "scores": {
+        "striking": 44.2,
+        "can_be_one": 0
+      },
+      "score": 44.2,
+      "page": "/routines/minimum-day-after-a-bad-day/"
+    },
+    {
       "query": "morning schedule app",
       "variants": [],
       "signals": {
@@ -1527,23 +1764,6 @@
       },
       "score": 41.8,
       "page": "/questions/what-is-the-best-morning-routine-app/"
-    },
-    {
-      "query": "minimum day",
-      "variants": [],
-      "signals": {
-        "words": 2,
-        "question": false,
-        "gsc_position": 12.8,
-        "gsc_impressions": 4,
-        "gsc_page": "https://aplayermode.com/routines/minimum-day-after-a-bad-day/"
-      },
-      "scores": {
-        "striking": 40.6,
-        "can_be_one": 0
-      },
-      "score": 40.6,
-      "page": "/routines/minimum-day-after-a-bad-day/"
     },
     {
       "query": "daily accountability",
@@ -1565,17 +1785,37 @@
       "page": "/questions/how-to-apply-accountability-in-daily-life/"
     },
     {
+      "query": "life os meaning",
+      "variants": [
+        "what is a life os",
+        "what is life os"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 12,
+        "gsc_impressions": 2,
+        "gsc_page": "https://aplayermode.com/life-os/"
+      },
+      "scores": {
+        "striking": 39.1,
+        "can_be_one": 0
+      },
+      "score": 39.1,
+      "page": "/life-os/"
+    },
+    {
       "query": "ai assistant vs human assistant cost",
       "variants": [],
       "signals": {
         "words": 6,
         "question": false,
-        "gsc_position": 25.2,
-        "gsc_impressions": 11,
+        "gsc_position": 27,
+        "gsc_impressions": 14,
         "gsc_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
         "comparison_pull": true,
-        "comparison_position": 25.2,
-        "comparison_impressions": 11,
+        "comparison_position": 27,
+        "comparison_impressions": 14,
         "comparison_page": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
         "neighbour": {
           "sim": 0.5,
@@ -1584,10 +1824,10 @@
         }
       },
       "scores": {
-        "striking": 33.1,
+        "striking": 31.1,
         "can_be_one": 27.5
       },
-      "score": 33.1,
+      "score": 31.1,
       "page": "/compare/ai-vs-human-executive-assistant/"
     },
     {
@@ -1606,67 +1846,44 @@
       "page": "/questions/how-to-share-mental-load-with-partner/"
     },
     {
-      "query": "how to build ai chief of staff",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/ai-chief-of-staff/"
-    },
-    {
       "query": "how to daily routine",
-      "variants": [
-        "what is daily routine",
-        "what is daily routine meaning"
-      ],
+      "variants": [],
       "signals": {
         "words": 4,
         "question": true,
-        "google_suggest": true
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        }
       },
       "scores": {
         "striking": 30,
-        "can_be_one": 0
+        "can_be_one": 27.5
       },
       "score": 30,
       "page": "/routines/founder-daily-routine/"
     },
     {
-      "query": "what is a personal assistant",
-      "variants": [],
+      "query": "weekly planning routine",
+      "variants": [
+        "weekly routine planner"
+      ],
       "signals": {
-        "words": 5,
-        "question": true,
+        "words": 3,
+        "question": false,
+        "gsc_position": 30,
+        "gsc_impressions": 5,
+        "gsc_page": "https://aplayermode.com/routines/weekly-planning-routine/",
         "google_suggest": true
       },
       "scores": {
-        "striking": 30,
+        "striking": 25.3,
         "can_be_one": 0
       },
-      "score": 30,
-      "page": "/questions/personal-assistant-application/"
-    },
-    {
-      "query": "what is daily routine of student",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "page": "/questions/daily-routine-app-free-for-students/"
+      "score": 25.3,
+      "page": "/routines/weekly-planning-routine/"
     },
     {
       "query": "accountability app with friends",
@@ -1701,8 +1918,7 @@
     {
       "query": "daily routine app free",
       "variants": [
-        "daily routine apps free",
-        "what is the best daily routine app for free"
+        "daily routine apps free"
       ],
       "signals": {
         "words": 4,
@@ -1732,25 +1948,6 @@
       "page": "/questions/daily-routine-app-free-for-students/"
     },
     {
-      "query": "ai chief of staff",
-      "variants": [
-        "how i ai chief of staff",
-        "what is ai chief of staff",
-        "what does ai chief of staff do"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/ai-chief-of-staff/"
-    },
-    {
       "query": "life operating system notion",
       "variants": [],
       "signals": {
@@ -1766,9 +1963,26 @@
       "page": "/questions/life-operating-system-notion-template/"
     },
     {
+      "query": "ai live coach",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 27.9,
+        "gsc_impressions": 11,
+        "gsc_page": "https://aplayermode.com/questions/coach-call-ai/"
+      },
+      "scores": {
+        "striking": 18.2,
+        "can_be_one": 0
+      },
+      "score": 18.2,
+      "page": "/questions/coach-call-ai/"
+    },
+    {
       "query": "goal tracker app",
       "variants": [
-        "what is the best goal tracker app"
+        "apps to track goals"
       ],
       "signals": {
         "words": 3,
@@ -1783,10 +1997,23 @@
       "page": "/questions/how-to-use-goal-tracker-app/"
     },
     {
+      "query": "accountability app free",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/questions/accountability-app-with-friends-free/"
+    },
+    {
       "query": "personal assistant app",
-      "variants": [
-        "what is the best personal assistant app"
-      ],
+      "variants": [],
       "signals": {
         "words": 3,
         "question": false,
@@ -1803,9 +2030,10 @@
       "query": "mental load",
       "variants": [
         "mental load definition",
+        "mental load examples",
+        "mental load explained",
         "how to reduce mental load",
-        "how to manage mental load",
-        "what is mental load"
+        "how to manage mental load"
       ],
       "signals": {
         "words": 2,
@@ -1820,10 +2048,24 @@
       "page": "/parents/"
     },
     {
+      "query": "mental load checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "score": 15,
+      "page": "/questions/mental-load-checklist-for-couples/"
+    },
+    {
       "query": "daily routine app",
       "variants": [
-        "app for daily routine",
-        "what is the best daily routine app"
+        "app for daily routine"
       ],
       "signals": {
         "words": 3,
@@ -1840,9 +2082,7 @@
     {
       "query": "life operating system",
       "variants": [
-        "life operating system examples",
-        "what is life operating system",
-        "end of life operating system"
+        "life operating system examples"
       ],
       "signals": {
         "words": 3,
@@ -1857,19 +2097,47 @@
       "page": "/life-os/"
     },
     {
-      "query": "weekly routine planner",
+      "query": "planning routine",
       "variants": [],
       "signals": {
-        "words": 3,
+        "words": 2,
         "question": false,
-        "google_suggest": true
+        "gsc_position": 28,
+        "gsc_impressions": 1,
+        "gsc_page": "https://aplayermode.com/routines/weekly-planning-routine/",
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        }
       },
       "scores": {
-        "striking": 15,
-        "can_be_one": 0
+        "striking": 7.6,
+        "can_be_one": 27.5
       },
-      "score": 15,
+      "score": 7.6,
       "page": "/routines/weekly-planning-routine/"
+    },
+    {
+      "query": "routine founder",
+      "variants": [],
+      "signals": {
+        "words": 2,
+        "question": false,
+        "bing_impressions": 1,
+        "bing_position": 8,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "unaccountable routine",
+          "why": "top 2 with 1 impressions"
+        }
+      },
+      "scores": {
+        "striking": 3,
+        "can_be_one": 17.5
+      },
+      "score": 3,
+      "page": "/routines/founder-daily-routine/"
     },
     {
       "query": "akiflow vs sunsama",
@@ -1882,7 +2150,7 @@
         "comparison_only": true,
         "comparison_pull": true,
         "comparison_position": 49,
-        "comparison_impressions": 1,
+        "comparison_impressions": 2,
         "comparison_page": "https://aplayermode.com/alternatives/daily-planners/"
       },
       "scores": {
