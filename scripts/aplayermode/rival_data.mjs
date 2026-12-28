@@ -122,7 +122,7 @@ export function pages(p) {
         { h2: 'What Akiflow costs without a code', answer: '$34 a month billed monthly. The yearly plan showed $19 struck through to $16 a month, billed yearly. {s:akiflow-price}', body: ['There is a 7-day trial that asks for a card, and no free plan. Akiflow says payments are non-refundable, with a 14-day right of withdrawal in the EU. {s:akiflow-terms}'] },
         { h2: 'How to cancel Akiflow', answer: `We found no step-by-step cancel instructions on the Akiflow pages we read.`, body: ['Cancel before the trial or the renewal date: look in your account settings, or write to Akiflow support and keep the reply.'] },
         { h2: 'What is in A Player Mode', answer: `Each morning the ${p.std} plan hands you a prioritized agenda. You add your promises, and Radar keeps watch on them.`, body: ['A goal becomes a plan with daily steps, and coaching is there when you are stuck. It does not import tasks from other tools, and it has no free plan or trial.'], card: true },
-        { h2: 'When Akiflow is the better choice', bullets: [`You want the lowest yearly bill: Akiflow showed $194 to $228 a year against our ${p.year}. {s:akiflow-price}`, 'You want tasks pulled in from the other tools you already use. {s:akiflow-price}'] },
+        { h2: 'When Akiflow is the better choice', bullets: [`If price for a year is the only question, take Akiflow yearly: it showed $194 to $228 against our ${p.year}. {s:akiflow-price}`, 'You want tasks pulled in from the other tools you already use. {s:akiflow-price}'] },
       ],
       faqs: [
         ['Is there an Akiflow discount code?', `Akiflow's site showed THANKYOU25 (25% off) and 1HOUR (15% off the yearly plan) on 28 December 2026. We did not test them.`],
