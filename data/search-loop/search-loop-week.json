@@ -1,19 +1,19 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W52",
+  "week": "2026-W53",
   "site": "billionairehighperformancecoach.com",
-  "generated_at": "2026-12-27T11:44:42.770Z",
+  "generated_at": "2026-12-28T11:44:30.892Z",
   "state": "off",
   "published": 0,
-  "indexed": 10,
+  "indexed": 11,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 1682,
+  "ai_bot_hits": 1617,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 20,
+  "held_by_cap": 10,
   "redirected": [],
   "cap": {
     "max_live_pages": 32,
@@ -25,7 +25,8 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed"
+    "CHECK learning: can-be-#1 weight \"unanswered\" 19.7 -> 17.7 (0% of 7 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 26.3 -> 23.7 (0% of 9 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -46,8 +47,8 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 19.7,
-      "weak_top10": 26.3,
+      "unanswered": 17.7,
+      "weak_top10": 23.7,
       "demand": 10
     },
     "weight_changes": [
@@ -105,6 +106,20 @@
         "signal": "weak_top10",
         "from": 29.2,
         "to": 26.3,
+        "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W53",
+        "signal": "unanswered",
+        "from": 19.7,
+        "to": 17.7,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W53",
+        "signal": "weak_top10",
+        "from": 26.3,
+        "to": 23.7,
         "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
       }
     ],
@@ -188,5 +203,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52103425437"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52287878031"
 }
