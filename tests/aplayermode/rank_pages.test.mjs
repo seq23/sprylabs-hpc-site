@@ -36,7 +36,7 @@ test('the accountability app page answers the partner search, without a free pla
 
 test('the friends page says there is no free plan or friends feature and points at the partner page', () => {
   const page = read(FRIENDS);
-  const title = 'Free accountability app with friends? Read this first | A Player Mode';
+  const title = 'Free accountability app with friends? | A Player Mode';
   assert.ok(page.includes(`<title>${title}</title>`));
   for (const meta of ['property="og:title"', 'name="twitter:title"']) assert.ok(page.includes(`content="${title}" ${meta}`), meta);
   assert.match(page, /does not offer a free plan or social accountability with friends/);
