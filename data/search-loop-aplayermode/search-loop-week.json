@@ -2,18 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W53",
   "site": "aplayermode.com",
-  "generated_at": "2026-12-28T14:43:38.693Z",
-  "state": "slow",
-  "published": 4,
-  "indexed": 22,
+  "tier": "own",
+  "generated_at": "2026-12-29T14:43:32.307Z",
+  "state": "running",
+  "published": 2,
+  "indexed": 30,
   "pace": 1,
   "ai_visitors": 2,
-  "ai_bot_hits": 147,
+  "ai_bot_hits": 172,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
-  "wins": 6,
+  "wins": 2,
   "undone": 0,
   "merged": 1,
-  "held_by_cap": 8,
+  "held_by_cap": 0,
   "redirected": [],
   "cap": {
     "max_live_pages": 39,
@@ -22,11 +23,8 @@
     "why": "up from 35 to 39: Google impressions 1239 in the last 28 days beat 402 in the 28 before"
   },
   "notes": [
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 35 to 39: Google impressions 1239 in the last 28 days beat 402 in the 28 before",
-    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set; gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run); gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); gemini_free:gemini-3.6-flash: timed out after 90s (skipped this run) (gemini_free:gemini-3.5-flash-lite:http_503, gemini_free:gemini-3-flash-preview:http_503, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-27",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "reshape: /questions/high-performance-coaching-app-for-ambitious-people/ re-rendered (filler)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 36 -> 32.4 (0% of 9 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -35,20 +33,20 @@
     },
     "can_be_one": {
       "pages": 10,
-      "measured": 8,
+      "measured": 9,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
       "pages": 27,
-      "measured": 14,
-      "top3": 0,
-      "hit_rate": 0
+      "measured": 21,
+      "top3": 1,
+      "hit_rate": 0.05
     },
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
-      "weak_top10": 36,
+      "weak_top10": 32.4,
       "demand": 10
     },
     "weight_changes": [
@@ -58,6 +56,13 @@
         "from": 40,
         "to": 36,
         "why": "0% of 8 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W53",
+        "signal": "weak_top10",
+        "from": 36,
+        "to": 32.4,
+        "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 5 top-10 read(s) via brave"
@@ -113,5 +118,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52317862717"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52544081622"
 }
