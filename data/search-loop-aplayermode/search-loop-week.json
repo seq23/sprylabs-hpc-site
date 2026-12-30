@@ -3,28 +3,38 @@
   "week": "2026-W53",
   "site": "aplayermode.com",
   "tier": "own",
-  "generated_at": "2026-12-29T14:43:32.307Z",
+  "generated_at": "2026-12-30T14:43:18.904Z",
   "state": "running",
-  "published": 2,
+  "published": 3,
   "indexed": 30,
   "pace": 1,
   "ai_visitors": 2,
-  "ai_bot_hits": 172,
+  "ai_bot_hits": 242,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 2,
   "undone": 0,
-  "merged": 1,
+  "merged": 0,
   "held_by_cap": 0,
-  "redirected": [],
+  "redirected": [
+    {
+      "query": "competitor alternatives",
+      "strengthen": "https://aplayermode.com/compare/ai-vs-human-executive-assistant/",
+      "matched_by": "the search data names this page as already ranking for it",
+      "at": "2026-12-30"
+    }
+  ],
   "cap": {
     "max_live_pages": 39,
-    "live": 36,
-    "room": 3,
+    "live": 37,
+    "room": 2,
     "why": "up from 35 to 39: Google impressions 1239 in the last 28 days beat 402 in the 28 before"
   },
   "notes": [
-    "reshape: /questions/high-performance-coaching-app-for-ambitious-people/ re-rendered (filler)",
-    "CHECK learning: can-be-#1 weight \"weak_top10\" 36 -> 32.4 (0% of 9 can-be-#1 pages picked on it reached the top 3)"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
+    "FIND top10: not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
+    "BUILD distinct gate: 1 search(es) are already answered by an existing page (same intent, or the search data names it as ranking) and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -32,7 +42,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 10,
+      "pages": 11,
       "measured": 9,
       "top3": 0,
       "hit_rate": 0
@@ -65,29 +75,35 @@
         "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "ok: 5 top-10 read(s) via brave"
+    "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
     "week": "2026-W52",
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 0
+    "could_not_tell": 1
   },
   "comparison": {
-    "pulled": "ok: 5 row(s)",
-    "candidates": 2,
-    "confirmed": 1,
+    "pulled": "ok: 8 row(s) (1 already above position 8, left alone)",
+    "candidates": 4,
+    "confirmed": 2,
     "queued": [
+      "competitor alternatives",
       "akiflow alternative"
     ]
   },
   "seeds": {
     "configured": 5,
     "built": [
+      {
+        "query": "ai life coach app for goals and accountability",
+        "url": "https://aplayermode.com/questions/ai-life-coach-app-for-goals-and-accountability/",
+        "at": "2026-12-30"
+      },
       {
         "query": "app that turns big goals into a daily plan",
         "url": "https://aplayermode.com/questions/app-that-turns-big-goals-into-a-daily-plan/",
@@ -101,22 +117,17 @@
     ],
     "strengthened": [],
     "answered_by": [],
-    "refused": [
-      {
-        "query": "ai assistant app that never sends emails or spends money on its own",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      }
-    ],
+    "refused": [],
     "queued": [
       {
-        "query": "ai life coach app for goals and accountability",
+        "query": "ai planner app that plans your whole day automatically",
         "reason": "on this week's list for BUILD"
       },
       {
-        "query": "ai planner app that plans your whole day automatically",
+        "query": "ai assistant app that never sends emails or spends money on its own",
         "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52544081622"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/52772607927"
 }

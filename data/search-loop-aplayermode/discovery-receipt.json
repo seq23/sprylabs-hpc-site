@@ -2,7 +2,7 @@
   "schema": "search-loop-discovery-v1",
   "site": "aplayermode.com",
   "week": "2026-W53",
-  "generated_at": "2026-12-28T14:43:38.693Z",
+  "generated_at": "2026-12-30T14:43:18.904Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,51 +19,52 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 77,
-      "ok": 77,
+      "calls": 40,
+      "ok": 40,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 3,
-      "ok": 0,
-      "failed": 3,
+      "calls": 40,
+      "ok": 40,
+      "failed": 0,
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 5,
-      "ok": 5,
+      "calls": 0,
+      "ok": 0,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 187 rows",
-    "comparison_pull": "ok: 5 row(s)",
+    "search_console": "ok: 232 rows",
+    "comparison_pull": "ok: 8 row(s) (1 already above position 8, left alone)",
     "bing_webmaster": "ok: 8 rows",
-    "easy_wins": "ok: 19 easy win(s) in Search Console",
+    "easy_wins": "ok: 21 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 63 of 127 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "api.bing.com": "ok",
+    "relevance_screen": "ok: kept 32 of 150 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "seeds": {
-    "planned": 238,
-    "asked": 77,
+    "planned": 240,
+    "asked": 40,
     "topics": 10,
     "topics_asked": 10,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (77 of 238 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (40 of 240 planned questions asked)"
   ],
-  "competition": "ok: 5 top-10 read(s) via brave",
+  "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
   "comparison": {
-    "pulled": "ok: 5 row(s)",
-    "candidates": 2,
-    "confirmed": 1,
+    "pulled": "ok: 8 row(s) (1 already above position 8, left alone)",
+    "candidates": 4,
+    "confirmed": 2,
     "queued": [
+      "competitor alternatives",
       "akiflow alternative"
     ]
   },
@@ -72,20 +73,20 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 18,
-    "striking": 45,
+    "can_be_one": 12,
+    "striking": 20,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
-      "weak_top10": 36,
+      "weak_top10": 32.4,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 183,
-    "targets": 63,
-    "strengthen_candidates": 26,
-    "dropped_shared_audience": 2
+    "candidates": 311,
+    "targets": 32,
+    "strengthen_candidates": 35,
+    "dropped_shared_audience": 4
   },
   "seeds_given": {
     "configured": 5,
