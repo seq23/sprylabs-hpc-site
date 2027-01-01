@@ -1626,7 +1626,7 @@
         }
       },
       "indexnow_at": "2026-12-13",
-      "inspected_at": "2026-12-25",
+      "inspected_at": "2027-01-01",
       "indexed": true,
       "indexed_at": "2026-12-25",
       "winner": "2026-12-25",
@@ -2738,6 +2738,64 @@
         "before_hash": "a5b0836b59d1f861316b060ae26260eabd40c6cbaefc67629febdf77143d22a3",
         "after_hash": "89b2d8411cb0e802598a1cf730f266913ecb37d16c234b431a15ecc1ed0ab23c"
       }
+    },
+    {
+      "slug": "ai-assistant-app-that-never-sends-emails-or-spends-money-on-its-own",
+      "query": "ai assistant app that never sends emails or spends money on its own",
+      "lane": "can_be_one",
+      "seed": true,
+      "score": 30,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 30
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "no site page answers this 10-word question, and the site holds its parts at position 2"
+      ],
+      "signals": {
+        "words": 13,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 10,
+          "covered": 0.3,
+          "parts_best_position": 2,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "rel": "aplayermode/questions/ai-assistant-app-that-never-sends-emails-or-spends-money-on-its-own/index.html",
+      "route": "/questions/ai-assistant-app-that-never-sends-emails-or-spends-money-on-its-own/",
+      "url": "https://aplayermode.com/questions/ai-assistant-app-that-never-sends-emails-or-spends-money-on-its-own/",
+      "published_at": "2027-01-01",
+      "status": "live",
+      "hash": "4c2360f9d6cdce58cab287c0b4a11a3bbfc84a2adb9c448876db92458e8f122e",
+      "model": "free-route",
+      "facts": [
+        "https://aplayermode.com/",
+        "https://aplayermode.com/",
+        "https://aplayermode.com/disclaimer/"
+      ],
+      "linked_from": [
+        {
+          "rel": "aplayermode/questions/what-is-the-best-ai-personal-assistant-app/index.html",
+          "route": "/questions/what-is-the-best-ai-personal-assistant-app/",
+          "before_hash": "e7dad97189d86c448527b87649fd8524d3c90bf298998346a20775efbe16bc4a",
+          "after_hash": "b9ea68fc687db2e753ca4921b1e7f56534af4f4ad839748f802f129fc94e285a"
+        },
+        {
+          "rel": "aplayermode/questions/what-is-virtual-assistant-app/index.html",
+          "route": "/questions/what-is-virtual-assistant-app/",
+          "before_hash": "5944a0432ca8c90c24c6df663cda7f9367f0b5fdf13e4741a986ecad1c84e879",
+          "after_hash": "59e5b4440e6dafa9fa55c876d964e2f5215a72aefd0ddc937b9197db7a95eaa9"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "b1 title does not put the search first",
+        "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
+      ]
     }
   ],
   "dropped": [
