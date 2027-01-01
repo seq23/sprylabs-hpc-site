@@ -105,3 +105,14 @@ test('nothing on the Executive Suite and Autopilot cards or offers leads to the 
 test('the Cognitive Mindset Coach card says it is not therapy', () => {
   assert.match(home, /<b>Cognitive Mindset Coach<\/b><span>[^<]*Not therapy\.<\/span>/);
 });
+
+// The headline and kicker sit above the $9.99 Join button, and $9.99 has no talking coach
+// (customer walk, 1 Jan 2027). They lead with her settled line and say the team is AI.
+test('the headline above the $9.99 button promises the executive team, says it is AI, and no coach you talk to', () => {
+  const h1 = home.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+  const kicker = home.match(/<p class="kicker">([\s\S]*?)<\/p>\s*<h1>/)[1];
+  assert.equal(h1, 'Billionaires have an executive team. Now you do too.');
+  assert.match(kicker, /\bAI\b/);
+  assert.match(kicker, /five-person/i);
+  assert.doesNotMatch(`${kicker} ${h1}`, /\btalk|\bvoice|\bcall|Cindy/i);
+});
