@@ -16,7 +16,7 @@ test('/crisis, the address the app prints, reaches the committed page', () => {
 });
 
 // Safety text, settled by the panel: pinned word for word.
-test('the page says the settled words, and nothing about a yearly count yet', () => {
+test('the page says the settled words and the 2026 count', () => {
   const main = visible(read('/aplayermode/pages/crisis.html').match(/<main[\s\S]*<\/main>/)[0]).replace(/ ([.,])/g, '$1');
   for (const sentence of [
     'A Player Mode is an AI coach, not a human coach, therapist or crisis service. It is for adults 18 and over. This page says what happens when a message is about suicide, self-harm, an eating disorder or danger.',
@@ -28,12 +28,17 @@ test('the page says the settled words, and nothing about a yearly count yet', ()
     'When it recognizes signs of an eating disorder, such as making yourself throw up or going days without food, coaching stops and you see 988 and are asked to see a doctor.',
     'The check looks for words and phrases. No check catches everything. If you are in danger, call or text 988 or call 911, even if the app shows you nothing.',
     'We record that a safety stop happened and which kind it was. That record does not hold your words.',
-    'Effective: 28 December 2026',
+    'Effective: 1 January 2027',
+    'How often a safety stop was recorded',
+    'In 2026, A Player Mode recorded 0 safety stops, the moments when coaching stops and shows crisis lines.',
+    'We began recording them on October 6, 2026. Our own test accounts are not counted.',
+    'The total does not include times when crisis lines were shown and no record was made.',
+    'We update this page every year.',
     'support@aplayermode.com',
   ]) assert.ok(main.includes(sentence), `missing: ${sentence}`);
   // The code reads typed coach messages only, so the page claims no more than that.
   assert.doesNotMatch(main, /(looks at|reads) each message before/);
-  assert.doesNotMatch(main, /How often crisis lines were shown|\[NUMBER\]|\[DATE/, 'the count section waits for the real number');
+  assert.doesNotMatch(main, /\[NUMBER\]|\[DATE/, 'no placeholder reaches the page');
   assert.doesNotMatch(main, /evidence-based|compliant with|approved by/i);
 });
 
