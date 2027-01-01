@@ -105,3 +105,13 @@ test('nothing on the Executive Suite and Autopilot cards or offers leads to the 
 test('the Cognitive Mindset Coach card says it is not therapy', () => {
   assert.match(home, /<b>Cognitive Mindset Coach<\/b><span>[^<]*Not therapy\.<\/span>/);
 });
+
+// The headline and kicker sit above the $9.99 Join button, and $9.99 has no talking coach
+// (customer walk, 1 Jan 2027). They lead with the five roles, which every plan includes.
+test('the headline above the $9.99 button promises the five roles, not a coach you talk to', () => {
+  const h1 = home.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+  assert.match(h1, /five executive roles/i);
+  assert.doesNotMatch(h1, /\btalk|\bvoice|\bcall|Cindy/i);
+  const kicker = home.match(/<p class="kicker">([\s\S]*?)<\/p>\s*<h1>/)[1];
+  assert.match(kicker, /^Five Executive Roles/);
+});
