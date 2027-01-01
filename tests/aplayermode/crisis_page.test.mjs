@@ -16,7 +16,7 @@ test('/crisis, the address the app prints, reaches the committed page', () => {
 });
 
 // Safety text, settled by the panel: pinned word for word.
-test('the page says the settled words, and nothing about a yearly count yet', () => {
+test('the page says the settled words and the 2026 count', () => {
   const main = visible(read('/aplayermode/pages/crisis.html').match(/<main[\s\S]*<\/main>/)[0]).replace(/ ([.,])/g, '$1');
   for (const sentence of [
     'A Player Mode is an AI coach, not a human coach, therapist or crisis service. It is for adults 18 and over. This page says what happens when a message is about suicide, self-harm, an eating disorder or danger.',
@@ -27,13 +27,18 @@ test('the page says the settled words, and nothing about a yearly count yet', ()
     'When it recognizes signs of suicide, self-harm or abuse, coaching stops and you see crisis lines, in fixed words, not written by AI in the moment.',
     'When it recognizes signs of an eating disorder, such as making yourself throw up or going days without food, coaching stops and you see 988 and are asked to see a doctor.',
     'The check looks for words and phrases. No check catches everything. If you are in danger, call or text 988 or call 911, even if the app shows you nothing.',
-    'We record that a safety stop happened and which kind it was. That record does not hold your words.',
-    'Effective: 28 December 2026',
+    'When we record a safety stop, the record says that it happened and which kind it was. It does not hold your words, and it is erased when your account is.',
+    'Effective: 1 January 2027',
+    'Safety stops in 2026',
+    'A Player Mode reached the App Store in December 2026, and our records show no members used its coach that year. So our count for 2026 is 0 safety stops, the moments when coaching stops and you are shown where to get help.',
+    'This counts the records we hold today.',
+    'It leaves out our test and app review accounts, accounts that have since been deleted, and help lines shown outside a recorded stop, such as during setup or when our service was slow.',
+    'We update this page every year.',
     'support@aplayermode.com',
   ]) assert.ok(main.includes(sentence), `missing: ${sentence}`);
   // The code reads typed coach messages only, so the page claims no more than that.
   assert.doesNotMatch(main, /(looks at|reads) each message before/);
-  assert.doesNotMatch(main, /How often crisis lines were shown|\[NUMBER\]|\[DATE/, 'the count section waits for the real number');
+  assert.doesNotMatch(main, /\[NUMBER\]|\[DATE/, 'no placeholder reaches the page');
   assert.doesNotMatch(main, /evidence-based|compliant with|approved by/i);
 });
 
