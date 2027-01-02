@@ -1,6 +1,21 @@
 {
   "schema": "search-loop-ai-misses-v1",
-  "weeks": {},
+  "weeks": {
+    "2026-W53": {
+      "116f68a9cc41d8b54cb92be0b9ea34b25cfd5085": {
+        "action": "skipped",
+        "page_url": "https://aplayermode.com/questions/ai-planning-applications/",
+        "at": "2027-01-02",
+        "reason": "failed the gate, left as it was: b5 FAQ answer is 29 words (aim 40-60): \"Can the AI perform financial transactions for me?\""
+      },
+      "4460463c0217194c3e9650b65e004050e5497fac": {
+        "action": "skipped",
+        "page_url": "https://aplayermode.com/questions/how-to-use-ai-as-chief-of-staff/",
+        "at": "2027-01-02",
+        "reason": "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"integrating ai into your daily workflow\", the page does not)"
+      }
+    }
+  },
   "reads": [
     {
       "at": "2026-11-27T20:56:48.283Z",
@@ -229,6 +244,13 @@
       "status": "could_not_tell",
       "week": "2026-W52",
       "reason": "Boss OS did not read AI answers in 2026-W52 (status not_read)"
+    },
+    {
+      "at": "2027-01-02T14:44:05.383Z",
+      "status": "read",
+      "week": "2026-W53",
+      "misses": 2,
+      "rejected": 0
     }
   ]
 }
