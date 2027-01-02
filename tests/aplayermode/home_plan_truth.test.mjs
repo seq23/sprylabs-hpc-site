@@ -101,6 +101,15 @@ test('nothing on the Executive Suite and Autopilot cards or offers leads to the 
   }
 });
 
+// The team is five AI roles, and a line that counts them as persons says AI, so nobody
+// reads it as five hired humans. Both places an AI or a search engine takes the definition from.
+test('both home definitions call it a five-person AI executive team', () => {
+  const structured = [...home.matchAll(/"description": "([^"]*)"/g)].map((m) => m[1]).filter((d) => /executive team/.test(d));
+  const visible = home.match(/data-definition>([\s\S]*?)<\/p>/)[1];
+  assert.ok(structured.length >= 1, 'the structured data describes the team');
+  for (const text of [...structured, visible]) assert.match(text, /five-person AI executive team/);
+});
+
 // A mindset role that sounds clinical: the card itself says it is not therapy (her ruling, 23 Dec 2026).
 test('the Cognitive Mindset Coach card says it is not therapy', () => {
   assert.match(home, /<b>Cognitive Mindset Coach<\/b><span>[^<]*Not therapy\.<\/span>/);

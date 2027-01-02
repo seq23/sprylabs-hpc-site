@@ -50,7 +50,7 @@ export const PICTURES = [
       .sub{font:400 24px/1.5 'Nunito Sans';color:#655F57}`,
       `<div class="bar"></div>
        <div class="copy" data-solo="copy"><p class="kick">A Player Mode</p>
-         <h1>Your five-person executive team. Two ways to get it.</h1>
+         <h1>Your five-person AI executive team. Two ways to get it.</h1>
          <p class="sub">The app runs your day for you, or install the same five roles into the AI you use.</p></div>
        ${phone({ left: 626, top: 64, width: 232 })}
        ${bookCard({ left: 880, top: 132, width: 286, height: 384, scale: 0.75, dx: -74, dy: -22 })}
