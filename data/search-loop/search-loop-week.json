@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "billionairehighperformancecoach.com",
   "tier": "own",
-  "generated_at": "2027-01-01T11:44:20.364Z",
+  "generated_at": "2027-01-02T11:44:07.300Z",
   "state": "off",
   "published": 0,
   "indexed": 11,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 997,
+  "ai_bot_hits": 990,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -25,8 +25,10 @@
   "notes": [
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
-    "BUILD skipped: mode=off"
+    "BUILD skipped: mode=off",
+    "AI misses: /questions/chief-of-staff-personal/ is still left out of 1 AI answer(s) in 2026-W53",
+    "AI misses: /questions/betterup-competitors/ is no longer listed as missed in 2026-W53",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -126,12 +128,29 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
-    "week": "2026-W52",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W53",
+    "misses": 4,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "0bd1756477c8f99b0ad84418b3e528ed5561c261",
+        "reason": "mode=off does not strengthen pages"
+      },
+      {
+        "id": "604f2abff51ecba5a397f1855829861ba09fd0b2",
+        "reason": "mode=off does not strengthen pages"
+      },
+      {
+        "id": "b07ab41a5c6704e820b1d4020d54f0ff7c716af9",
+        "reason": "mode=off does not strengthen pages"
+      },
+      {
+        "id": "db7079ac803d25bb93917f59c8b6c7d0a43c9eb7",
+        "reason": "mode=off does not strengthen pages"
+      }
+    ],
     "rejected": [],
     "could_not_tell": 3
   },
@@ -176,5 +195,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/53133668390"
+  "run_url": "https://github.com/seq23/sprylabs-hpc-site/actions/runs/53292545925"
 }
